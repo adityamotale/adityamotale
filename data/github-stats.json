@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T12:00:35.322Z",
+  "generated_at": "2026-12-01T19:42:57.098Z",
   "period": {
     "from": "2021-01-01T00:00:00Z",
     "to": "2026-11-23T18:10:17.928Z"
@@ -10,15 +10,15 @@
   },
   "categories": {
     "personal": {
-      "repositories_count": 28,
-      "commits": 2892,
+      "repositories_count": 29,
+      "commits": 2955,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 1605742,
-      "deletions": 990444,
-      "net_lines": 615298,
-      "total_contributions": 2892
+      "additions": 1610568,
+      "deletions": 995113,
+      "net_lines": 615455,
+      "total_contributions": 2955
     },
     "organization": {
       "repositories_count": 21,
@@ -44,8 +44,8 @@
     }
   },
   "contributions": {
-    "total": 5147,
-    "commits": 4912,
+    "total": 5210,
+    "commits": 4975,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 93,
@@ -53,9 +53,9 @@
     "private": 0
   },
   "lines_of_code": {
-    "total_additions": 1939823,
-    "total_deletions": 1167317,
-    "net_lines": 772506
+    "total_additions": 1944649,
+    "total_deletions": 1171986,
+    "net_lines": 772663
   },
   "repositories": {
     "total": 28,
@@ -89,25 +89,25 @@
     {
       "name": "Rust",
       "color": "#dea584",
-      "loc": 1210159,
-      "percentage": 62.4
+      "loc": 1210241,
+      "percentage": 62.3
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "loc": 307598,
-      "percentage": 15.9
+      "loc": 310845,
+      "percentage": 16
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "loc": 81271,
+      "loc": 81680,
       "percentage": 4.2
     },
     {
       "name": "Astro",
       "color": "#ff5a03",
-      "loc": 71332,
+      "loc": 72206,
       "percentage": 3.7
     },
     {
@@ -131,7 +131,7 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "loc": 21162,
+      "loc": 21230,
       "percentage": 1.1
     },
     {
@@ -155,13 +155,13 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "loc": 12536,
-      "percentage": 0.6
+      "loc": 12660,
+      "percentage": 0.7
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "loc": 9549,
+      "loc": 9572,
       "percentage": 0.5
     },
     {
@@ -269,14 +269,14 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Portfolio website",
-      "commits": 947,
+      "commits": 1002,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 296737,
-      "deletions": 258246,
-      "net_lines": 38491,
-      "total_contributions": 947,
+      "additions": 301325,
+      "deletions": 262777,
+      "net_lines": 38548,
+      "total_contributions": 1002,
       "languages": [
         {
           "name": "TypeScript",
@@ -513,14 +513,14 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
-      "commits": 264,
+      "commits": 268,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 43851,
-      "deletions": 8359,
-      "net_lines": 35492,
-      "total_contributions": 264,
+      "additions": 44067,
+      "deletions": 8496,
+      "net_lines": 35571,
+      "total_contributions": 268,
       "languages": [
         {
           "name": "JavaScript",
@@ -1991,6 +1991,35 @@
       "latest_release": null
     },
     {
+      "repository": "adityamotale/manas",
+      "tier": "personal",
+      "is_private": false,
+      "is_fork": false,
+      "is_archived": false,
+      "description": null,
+      "commits": 4,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 22,
+      "deletions": 1,
+      "net_lines": 21,
+      "total_contributions": 4,
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "bytes": 45,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "Rust",
+        "color": "#dea584"
+      },
+      "latest_release": null
+    },
+    {
       "repository": "parag1902/atleave",
       "tier": "organization",
       "is_private": true,
@@ -2508,76 +2537,6 @@
   ],
   "monthly_history": [
     {
-      "label": "Jun '26",
-      "month": 6,
-      "period": {
-        "from": "2026-06-01T00:00:00Z",
-        "to": "2026-06-30T23:59:59Z"
-      },
-      "commits": 135,
-      "lines_of_code": {
-        "total_additions": 64528,
-        "total_deletions": 36366,
-        "net_lines": 28162
-      },
-      "pull_requests": {
-        "total": 9,
-        "merged": 9,
-        "closed_unmerged": 0,
-        "open": 0,
-        "merge_rate_percentage": 97.4
-      },
-      "repositories": {
-        "total": 5,
-        "public": 4,
-        "private": 1,
-        "org": 3
-      },
-      "streaks_and_consistency": {
-        "longest_streak_days": 8,
-        "current_streak_days": 3,
-        "active_days_count": 20,
-        "total_days_in_period": 30,
-        "activity_rate_percentage": 66.67,
-        "busiest_day": {
-          "date": "2026-06-03",
-          "count": 18
-        }
-      },
-      "languages": [
-        {
-          "name": "Rust",
-          "color": "#dea584",
-          "loc": 1159423,
-          "percentage": 72.6
-        },
-        {
-          "name": "TypeScript",
-          "color": "#3178c6",
-          "loc": 130341,
-          "percentage": 8.2
-        },
-        {
-          "name": "Assembly",
-          "color": "#6E4C13",
-          "loc": 63958,
-          "percentage": 4
-        },
-        {
-          "name": "Python",
-          "color": "#3572A5",
-          "loc": 56685,
-          "percentage": 3.6
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "loc": 47614,
-          "percentage": 3
-        }
-      ]
-    },
-    {
       "label": "Jul '26",
       "month": 7,
       "period": {
@@ -2926,18 +2885,100 @@
           "percentage": 3
         }
       ]
+    },
+    {
+      "label": "Dec '26",
+      "month": 12,
+      "period": {
+        "from": "2026-12-01T00:00:00Z",
+        "to": "2026-12-01T23:59:59Z"
+      },
+      "commits": 63,
+      "lines_of_code": {
+        "total_additions": 4826,
+        "total_deletions": 4669,
+        "net_lines": 157
+      },
+      "pull_requests": {
+        "total": 0,
+        "merged": 0,
+        "closed_unmerged": 0,
+        "open": 0,
+        "merge_rate_percentage": 0
+      },
+      "repositories": {
+        "total": 3,
+        "public": 3,
+        "private": 0,
+        "org": 0
+      },
+      "streaks_and_consistency": {
+        "longest_streak_days": 2,
+        "current_streak_days": 1,
+        "active_days_count": 3,
+        "total_days_in_period": 8,
+        "activity_rate_percentage": 37.5,
+        "busiest_day": {
+          "date": "2026-11-24",
+          "count": 53
+        }
+      },
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "loc": 2801,
+          "percentage": 58
+        },
+        {
+          "name": "Astro",
+          "color": "#ff5a03",
+          "loc": 1348,
+          "percentage": 27.9
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "loc": 402,
+          "percentage": 8.3
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "loc": 102,
+          "percentage": 2.1
+        },
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "loc": 91,
+          "percentage": 1.9
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "loc": 63,
+          "percentage": 1.3
+        },
+        {
+          "name": "Shell",
+          "color": "#89e051",
+          "loc": 19,
+          "percentage": 0.4
+        }
+      ]
     }
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-11-23T00:00:00Z",
-      "to": "2026-11-30T23:59:59Z"
+      "from": "2026-11-24T00:00:00Z",
+      "to": "2026-12-01T23:59:59Z"
     },
-    "commits": 97,
+    "commits": 63,
     "lines_of_code": {
-      "total_additions": 14145,
-      "total_deletions": 7981,
-      "net_lines": 6164
+      "total_additions": 4826,
+      "total_deletions": 4669,
+      "net_lines": 157
     },
     "pull_requests": {
       "total": 0,
@@ -2947,14 +2988,14 @@
       "merge_rate_percentage": 0
     },
     "repositories": {
-      "total": 2,
-      "public": 2,
+      "total": 3,
+      "public": 3,
       "private": 0,
       "org": 0
     },
     "streaks_and_consistency": {
-      "longest_streak_days": 3,
-      "current_streak_days": 0,
+      "longest_streak_days": 2,
+      "current_streak_days": 1,
       "active_days_count": 3,
       "total_days_in_period": 8,
       "activity_rate_percentage": 37.5,
@@ -2967,44 +3008,44 @@
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 6650,
-        "percentage": 47
+        "loc": 2801,
+        "percentage": 58
       },
       {
         "name": "Astro",
         "color": "#ff5a03",
-        "loc": 3200,
-        "percentage": 22.6
+        "loc": 1348,
+        "percentage": 27.9
       },
       {
         "name": "JavaScript",
         "color": "#f1e05a",
-        "loc": 2010,
-        "percentage": 14.2
-      },
-      {
-        "name": "Rust",
-        "color": "#dea584",
-        "loc": 1044,
-        "percentage": 7.4
-      },
-      {
-        "name": "HTML",
-        "color": "#e34c26",
-        "loc": 955,
-        "percentage": 6.7
+        "loc": 402,
+        "percentage": 8.3
       },
       {
         "name": "CSS",
         "color": "#663399",
-        "loc": 241,
-        "percentage": 1.7
+        "loc": 102,
+        "percentage": 2.1
+      },
+      {
+        "name": "Rust",
+        "color": "#dea584",
+        "loc": 91,
+        "percentage": 1.9
+      },
+      {
+        "name": "HTML",
+        "color": "#e34c26",
+        "loc": 63,
+        "percentage": 1.3
       },
       {
         "name": "Shell",
         "color": "#89e051",
-        "loc": 45,
-        "percentage": 0.3
+        "loc": 19,
+        "percentage": 0.4
       }
     ]
   },
