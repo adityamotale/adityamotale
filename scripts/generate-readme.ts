@@ -11,7 +11,6 @@ interface RepoStat {
   is_private?: boolean;
   is_fork?: boolean;
   description?: string;
-  has_banner?: boolean;
   primary_language?: {
     name: string;
     color?: string;
@@ -69,6 +68,10 @@ interface YearlyContribution {
 
 interface GithubStats {
   metadata?: Record<string, unknown>;
+  period?: {
+    from: string;
+    to: string;
+  };
   lines_of_code: {
     total_additions: number;
     total_deletions: number;
@@ -76,14 +79,17 @@ interface GithubStats {
   };
   categories?: {
     organization?: {
+      repositories_count?: number;
       commits?: number;
       total_contributions?: number;
     };
     personal?: {
+      repositories_count?: number;
       commits?: number;
       total_contributions?: number;
     };
     external_oss?: {
+      repositories_count?: number;
       total_contributions?: number;
     };
   };
@@ -392,8 +398,10 @@ function generateLanguagesSvg(languages: LanguageStat[]): string {
 </svg>`;
 }
 
-function generateContributionsSvg(yearlyData: YearlyContribution[]): string {
-  const currentYear = new Date().getFullYear();
+function generateContributionsSvg(
+  yearlyData: YearlyContribution[],
+  currentYear: number = new Date().getUTCFullYear(),
+): string {
   const width = 680;
   const height = 216;
   const padLeft = 32;
@@ -856,9 +864,7 @@ export async function generateReadme(
   };
 
   const projects = (stats.repositories_contributed_to || [])
-    .filter(
-      (r) => !r.is_private && (r.has_banner || BANNER_REPOS.has(r.repository)),
-    )
+    .filter((r) => !r.is_private && BANNER_REPOS.has(r.repository))
     .sort((a, b) => (b.total_contributions || 0) - (a.total_contributions || 0))
     .slice(0, 1)
     .map((r) => {
@@ -884,57 +890,55 @@ export async function generateReadme(
   const totalDel = stats.lines_of_code.total_deletions;
   const netLines = stats.lines_of_code.net_lines;
 
-  const totalReposContributed = stats.repositories_contributed_to?.length || 0;
-  const publicRepos = stats.repositories.public;
-  const privateRepos = stats.repositories.private;
-  const orgRepos = Math.max(
-    0,
-    totalReposContributed - (publicRepos + privateRepos),
-  );
+  const personalRepos = stats.categories?.personal?.repositories_count ?? 0;
+  const orgRepos = stats.categories?.organization?.repositories_count ?? 0;
+  const ossRepos = stats.categories?.external_oss?.repositories_count ?? 0;
+  const totalReposContributed = personalRepos + orgRepos + ossRepos;
+  const repoDetail = [
+    `${personalRepos} personal`,
+    `${orgRepos} org`,
+    ...(ossRepos > 0 ? [`${ossRepos} oss`] : []),
+  ].join(" · ");
 
-  const totalCommits =
-    stats.repositories_contributed_to?.reduce(
-      (sum, r) => sum + (r.commits || 0),
-      0,
-    ) || stats.contributions.commits;
+  const totalCommits = stats.contributions?.commits ?? 0;
 
   const prMergeRate = stats.pull_requests.merge_rate_percentage;
 
-  const orgCommits =
-    stats.categories?.organization?.commits ??
-    stats.categories?.organization?.total_contributions ??
-    2218;
-  const personalCommits =
-    stats.categories?.personal?.commits ??
-    stats.categories?.personal?.total_contributions ??
-    1550;
-  const totalScope = orgCommits + personalCommits || 1;
-  const orgPct = Math.round((orgCommits / totalScope) * 100);
-  const personalPct = Math.round((personalCommits / totalScope) * 100);
+  const orgCommits = stats.categories?.organization?.commits ?? 0;
+  const personalCommits = stats.categories?.personal?.commits ?? 0;
+  const totalScopeCommits = orgCommits + personalCommits;
+  const orgPct =
+    totalScopeCommits > 0
+      ? Math.round((orgCommits / totalScopeCommits) * 100)
+      : 0;
+  const personalPct = totalScopeCommits > 0 ? 100 - orgPct : 0;
 
   const commitsCompact =
     totalCommits >= 1000
       ? formatCompact(totalCommits)
       : totalCommits.toString();
   const activeDaysFormatted =
-    stats.streaks_and_consistency.active_days_count?.toLocaleString() ||
-    "1,036";
+    stats.streaks_and_consistency.active_days_count?.toLocaleString() || "0";
+
+  const periodYear = stats.period?.to
+    ? new Date(stats.period.to).getUTCFullYear()
+    : NaN;
+  const currentYear = !Number.isNaN(periodYear)
+    ? periodYear
+    : new Date().getUTCFullYear();
 
   const yearlyData = stats.yearly_contributions || [];
   if (yearlyData.length > 0) {
     writeFileSync(
       path.join(assetsDir, "contributions.svg"),
-      generateContributionsSvg(yearlyData),
+      generateContributionsSvg(yearlyData, currentYear),
       "utf-8",
     );
   }
 
-  const latestRelease = (stats.releases || []).find((rel) => {
-    const info = stats.repositories_contributed_to?.find(
-      (r) => r.repository === rel.repo,
-    );
-    return info?.has_banner || BANNER_REPOS.has(rel.repo);
-  });
+  const latestRelease = (stats.releases || []).find((rel) =>
+    BANNER_REPOS.has(rel.repo),
+  );
   let latestReleaseBlock = "";
   if (latestRelease) {
     const repoInfo = stats.repositories_contributed_to?.find(
@@ -1084,7 +1088,7 @@ ${badges}`;
         icon: "layers",
         label: "Repositories",
         value: `${totalReposContributed} contributed`,
-        detail: `${publicRepos} pub · ${privateRepos} pri · ${orgRepos} org`,
+        detail: repoDetail,
       },
       {
         icon: "globe",
