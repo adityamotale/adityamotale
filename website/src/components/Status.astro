@@ -8,33 +8,43 @@ const formatCompact = (num: number) => {
   return `${num}`;
 };
 
-// Scope distribution
-const orgCommits = stats.categories?.organization?.commits ?? 2218;
-const personalCommits = stats.categories?.personal?.commits ?? 1550;
-const ossContribs = stats.categories?.external_oss?.total_contributions ?? 0x0b;
-const totalScope = orgCommits + personalCommits + ossContribs || 1;
-const orgPct = Math.round((orgCommits / totalScope) * 100);
-const personalPct = Math.round((personalCommits / totalScope) * 100);
+// Scope distribution (org vs personal commits, summing to 100%)
+const orgCommits = stats.categories?.organization?.commits ?? 0;
+const personalCommits = stats.categories?.personal?.commits ?? 0;
+const totalScopeCommits = orgCommits + personalCommits;
+const orgPct =
+  totalScopeCommits > 0
+    ? Math.round((orgCommits / totalScopeCommits) * 100)
+    : 0;
+const personalPct = totalScopeCommits > 0 ? 100 - orgPct : 0;
 
 // PR pipeline
 const prData = stats.pull_requests || {
-  total: 234,
-  merged: 228,
-  merge_rate_percentage: 97.4,
+  total: 0,
+  merged: 0,
+  merge_rate_percentage: 0,
 };
-const prMergeRate = (prData.merge_rate_percentage ?? 97.4).toFixed(1);
-const prMerged = prData.merged ?? 228;
+const prMergeRate = (prData.merge_rate_percentage ?? 0).toFixed(1);
+const prMerged = prData.merged ?? 0;
 
-// Languages
-const languages = stats.languages || [];
-const getLangPct = (name: string, fallback: number) => {
-  const found = languages.find((l) => l.name === name);
-  return found ? Math.round(found.percentage) : fallback;
+// Languages (dynamic top 4 from stats.languages)
+const LANG_ABBR: Record<string, string> = {
+  TypeScript: 'TS',
+  JavaScript: 'JS',
+  Assembly: 'Asm',
 };
-const rustPct = getLangPct('Rust', 68);
-const cPct = getLangPct('C', 7);
-const tsPct = getLangPct('TypeScript', 8);
-const asmPct = getLangPct('Assembly', 4);
+const topLanguages = [...(stats.languages || [])]
+  .sort(
+    (a, b) =>
+      (b.percentage ?? 0) - (a.percentage ?? 0) || (b.loc ?? 0) - (a.loc ?? 0)
+  )
+  .slice(0, 4)
+  .map((l) => ({
+    label: LANG_ABBR[l.name] ?? l.name,
+    pct: Math.round(l.percentage),
+  }));
+const primaryLang = topLanguages[0];
+const secondaryLangs = topLanguages.slice(1);
 
 // Churn
 const loc = stats.lines_of_code || {
@@ -55,11 +65,11 @@ const streaks = stats.streaks_and_consistency || {
 const currentStreak = streaks.current_streak_days ?? 11;
 const longestStreak = streaks.longest_streak_days ?? 112;
 
-// Repositories
-const reposContributed =
-  stats.repositories_contributed_to?.length || stats.repositories?.total || 53;
-const reposPublic = stats.repositories?.public ?? 17;
-const reposPrivate = stats.repositories?.private ?? 11;
+// Repositories (tracked/contributed breakdown from stats.categories)
+const personalRepos = stats.categories?.personal?.repositories_count ?? 0;
+const orgRepos = stats.categories?.organization?.repositories_count ?? 0;
+const ossRepos = stats.categories?.external_oss?.repositories_count ?? 0;
+const totalTrackedRepos = personalRepos + orgRepos + ossRepos;
 ---
 
 <section
@@ -190,11 +200,25 @@ const reposPrivate = stats.repositories?.private ?? 11;
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
           <span class="text-rp-subtle w-14 shrink-0">stack:</span>
-          <span class="text-rp-text font-medium">Rust {rustPct}%</span>
-          <span class="text-rp-muted">·</span>
-          <span class="truncate">
-            TS {tsPct}% · C {cPct}% · Asm {asmPct}%
-          </span>
+          {primaryLang ? (
+            <>
+              <span class="text-rp-text font-medium">
+                {primaryLang.label} {primaryLang.pct}%
+              </span>
+              {secondaryLangs.length > 0 && (
+                <>
+                  <span class="text-rp-muted">·</span>
+                  <span class="truncate">
+                    {secondaryLangs
+                      .map((l) => `${l.label} ${l.pct}%`)
+                      .join(' · ')}
+                  </span>
+                </>
+              )}
+            </>
+          ) : (
+            <span class="text-rp-muted">--</span>
+          )}
         </div>
 
         <div class="flex items-center gap-2 min-w-0">
@@ -212,10 +236,11 @@ const reposPrivate = stats.repositories?.private ?? 11;
           </svg>
           <span class="text-rp-subtle w-14 shrink-0">repos:</span>
           <span class="text-rp-text font-medium">
-            {reposContributed} tracked
+            {totalTrackedRepos} tracked
           </span>
           <span class="text-rp-muted text-[11px]">
-            ({reposPublic} pub · {reposPrivate} pri)
+            ({personalRepos} personal · {orgRepos} org
+            {ossRepos > 0 ? ` · ${ossRepos} oss` : ''})
           </span>
         </div>
       </div>

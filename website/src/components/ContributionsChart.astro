@@ -8,8 +8,14 @@ interface YearSeries {
   days?: number[];
 }
 
-const currentYear = new Date().getFullYear();
-const yearlyData: YearSeries[] = (stats as any).yearly_contributions || [];
+const periodTo = (stats as any).period?.to;
+const parsedPeriodYear = periodTo ? new Date(periodTo).getUTCFullYear() : NaN;
+const currentYear = !Number.isNaN(parsedPeriodYear)
+  ? parsedPeriodYear
+  : new Date().getUTCFullYear();
+const yearlyData: YearSeries[] = [
+  ...((stats as any).yearly_contributions || []),
+].sort((a, b) => a.year - b.year);
 
 // Dimensions & Padding
 const width = 680;
@@ -128,6 +134,7 @@ const getYearOpacity = (yr: number) => {
         viewBox={`0 0 ${width} ${height}`}
         class="w-full h-auto overflow-visible select-none cursor-crosshair"
         data-yearly={JSON.stringify(yearlyData)}
+        data-current-year={String(currentYear)}
       >
         {/* Horizontal Guidelines & Y-Axis Labels */}
         {gridValues.map((val) => {
@@ -310,6 +317,10 @@ const getYearOpacity = (yr: number) => {
   try {
     yearlyData = JSON.parse(svg?.getAttribute('data-yearly') || '[]');
   } catch {}
+  const currentYear = svg?.getAttribute('data-current-year') || '';
+  const recentSeries = [...yearlyData]
+    .sort((a, b) => b.year - a.year)
+    .slice(0, 3);
 
   if (svg && crosshair && hud) {
     const padLeft = 30;
@@ -335,15 +346,13 @@ const getYearOpacity = (yr: number) => {
         });
         const dayOfMonth = approxDate.getUTCDate();
 
-        // Extract values across recent years
-        const y26 = yearlyData.find((y) => y.year === 2026)?.days?.[dayIdx];
-        const y25 = yearlyData.find((y) => y.year === 2025)?.days?.[dayIdx];
-        const y24 = yearlyData.find((y) => y.year === 2024)?.days?.[dayIdx];
-
         let readout = `// ${monthName} ${dayOfMonth} (day ${dayIdx + 1})`;
-        if (y26 !== undefined) readout += ` · '26: ${y26.toLocaleString()}`;
-        if (y25 !== undefined) readout += ` · '25: ${y25.toLocaleString()}`;
-        if (y24 !== undefined) readout += ` · '24: ${y24.toLocaleString()}`;
+        for (const s of recentSeries) {
+          const val = s.days?.[dayIdx];
+          if (val !== undefined) {
+            readout += ` · '${String(s.year).slice(2)}: ${val.toLocaleString()}`;
+          }
+        }
 
         hud.textContent = readout;
       } else {
@@ -360,7 +369,7 @@ const getYearOpacity = (yr: number) => {
         const text = g.querySelector('text');
         const base = line?.getAttribute('data-base-opacity') || '0.25';
         line?.setAttribute('stroke-opacity', base);
-        if (text && !g.getAttribute('data-year')?.endsWith('2026')) {
+        if (text && g.getAttribute('data-year') !== currentYear) {
           text.setAttribute(
             'class',
             'text-[8.5px] fill-rp-muted/50 font-mono select-none transition-all duration-150'
