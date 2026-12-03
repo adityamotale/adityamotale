@@ -10,6 +10,7 @@ import type {
   StreaksAndConsistency,
   TierMetrics,
   ViewerRepoNode,
+  YearlyContributionItem,
 } from "./types.ts";
 
 export function classifyRepoTier(
@@ -253,12 +254,25 @@ export function calculateRepositorySummary(
   };
 }
 
+const MS_PER_DAY = 86_400_000;
+
+/**
+ * Computes streak and consistency metrics over every UTC calendar day in
+ * `dateRange` (inclusive), treating missing keys as 0 and granting a 1-day
+ * grace period when the final day has 0 contributions.
+ */
 export function calculateStreaks(
   dailyContributions: Record<string, number>,
   dateRange: DateRange,
 ): StreaksAndConsistency {
-  const sortedDates = Object.keys(dailyContributions).sort();
-  if (sortedDates.length === 0) {
+  const fromDayStr = dateRange.from.slice(0, 10);
+  const toDayStr = dateRange.to.slice(0, 10);
+  const [fy, fm, fd] = fromDayStr.split("-").map(Number);
+  const [ty, tm, td] = toDayStr.split("-").map(Number);
+  const startMs = Date.UTC(fy, fm - 1, fd);
+  const endMs = Date.UTC(ty, tm - 1, td);
+
+  if (Number.isNaN(startMs) || Number.isNaN(endMs) || startMs > endMs) {
     return {
       longest_streak_days: 0,
       current_streak_days: 0,
@@ -271,12 +285,24 @@ export function calculateStreaks(
 
   let longestStreak = 0;
   let currentRun = 0;
+  let prevRun = 0;
   let activeDays = 0;
   let busiestDate = "";
   let busiestCount = 0;
+  let endCount = 0;
+  let prevDayCount = 0;
+  const totalDays = Math.floor((endMs - startMs) / MS_PER_DAY) + 1;
 
-  for (const date of sortedDates) {
+  for (let ms = startMs; ms <= endMs; ms += MS_PER_DAY) {
+    const date = new Date(ms).toISOString().slice(0, 10);
     const count = dailyContributions[date] || 0;
+    if (ms === endMs - MS_PER_DAY) {
+      prevDayCount = count;
+    }
+    if (ms === endMs) {
+      endCount = count;
+    }
+
     if (count > 0) {
       activeDays += 1;
       currentRun += 1;
@@ -288,15 +314,16 @@ export function calculateStreaks(
         busiestDate = date;
       }
     } else {
+      if (ms === endMs) {
+        prevRun = currentRun;
+      }
       currentRun = 0;
     }
   }
 
-  const latestDate = sortedDates[sortedDates.length - 1];
   const currentStreak =
-    (dailyContributions[latestDate] || 0) > 0 ? currentRun : 0;
+    endCount > 0 ? currentRun : prevDayCount > 0 ? prevRun : 0;
 
-  const totalDays = sortedDates.length;
   const activityRate =
     totalDays > 0 ? parseFloat(((activeDays / totalDays) * 100).toFixed(2)) : 0;
 
@@ -311,6 +338,76 @@ export function calculateStreaks(
       count: busiestCount,
     },
   };
+}
+
+/**
+ * Builds a cumulative `YearlyContributionItem` for `year` in UTC up to `now`.
+ */
+export function buildYearlyContributionItem(
+  year: number,
+  daily: Record<string, number>,
+  now: Date = new Date(),
+): YearlyContributionItem {
+  const currentYear = now.getUTCFullYear();
+  const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const numDays = isLeap ? 366 : 365;
+  const days: number[] = [];
+  const weeks: number[] = [];
+  let runningTotal = 0;
+
+  for (let d = 0; d < numDays; d++) {
+    const cur = new Date(Date.UTC(year, 0, 1 + d));
+    if (year === currentYear && cur > now) {
+      break;
+    }
+    const dateStr = cur.toISOString().slice(0, 10);
+    const count = daily[dateStr] || 0;
+    runningTotal += count;
+    days.push(runningTotal);
+    if (d % 7 === 0 || d === numDays - 1) {
+      weeks.push(runningTotal);
+    }
+  }
+
+  return {
+    year,
+    total: runningTotal,
+    weeks,
+    days,
+  };
+}
+
+/**
+ * Reconstructs a `YYYY-MM-DD -> count` map from cumulative `yearly_contributions`.
+ */
+export function reconstructDailyFromYearly(
+  yearlyContributions: YearlyContributionItem[],
+): Record<string, number> {
+  const daily: Record<string, number> = {};
+  for (const yc of yearlyContributions) {
+    for (let d = 0; d < yc.days.length; d++) {
+      const cur = new Date(Date.UTC(yc.year, 0, 1 + d));
+      const dateStr = cur.toISOString().slice(0, 10);
+      const prev = d === 0 ? 0 : yc.days[d - 1];
+      daily[dateStr] = Math.max(0, yc.days[d] - prev);
+    }
+  }
+  return daily;
+}
+
+/**
+ * Inserts or replaces a year's entry in `yearly_contributions`, sorted ascending.
+ */
+export function upsertYearlyContribution(
+  existing: YearlyContributionItem[],
+  item: YearlyContributionItem,
+): YearlyContributionItem[] {
+  const map = new Map<number, YearlyContributionItem>();
+  for (const yc of existing) {
+    map.set(yc.year, yc);
+  }
+  map.set(item.year, item);
+  return Array.from(map.values()).sort((a, b) => a.year - b.year);
 }
 
 export function buildRepositoryActivities(params: {

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  buildYearlyContributionItem,
   extractReleases,
   mergeWeeklyDelta,
   type GitHubStatsOutput,
@@ -298,5 +299,261 @@ describe("mergeWeeklyDelta", () => {
     assert.equal(result.weekly_summary?.commits, 15);
     assert.equal(result.releases?.length, 1);
     assert.equal(result.releases?.[0].tag_name, "v0.5.0");
+  });
+
+  it("is idempotent on repeated/overlapping windows and updates period.to, streaks, yearly_contributions, reviews/issues, PR states, and monthly_history", () => {
+    const now = new Date("2026-09-19T23:59:59Z");
+    const existingYearly = [
+      buildYearlyContributionItem(
+        2026,
+        {
+          "2026-09-01": 3,
+          "2026-09-11": 4,
+          "2026-09-12": 2,
+        },
+        new Date("2026-09-12T23:59:59Z"),
+      ),
+    ];
+
+    const existing: GitHubStatsOutput = {
+      generated_at: "2026-09-12T23:59:59Z",
+      period: { from: "2026-01-01T00:00:00Z", to: "2026-09-12T23:59:59Z" },
+      user: { login: "adityamotale", name: "Aditya" },
+      categories: {
+        personal: {
+          repositories_count: 1,
+          commits: 10,
+          pull_requests: 1,
+          issues: 1,
+          reviews: 0,
+          additions: 100,
+          deletions: 20,
+          net_lines: 80,
+          total_contributions: 12,
+        },
+        organization: {
+          repositories_count: 0,
+          commits: 0,
+          pull_requests: 0,
+          issues: 0,
+          reviews: 0,
+          additions: 0,
+          deletions: 0,
+          net_lines: 0,
+          total_contributions: 0,
+        },
+        external_oss: {
+          repositories_count: 0,
+          commits: 0,
+          pull_requests: 0,
+          issues: 0,
+          reviews: 0,
+          additions: 0,
+          deletions: 0,
+          net_lines: 0,
+          total_contributions: 0,
+        },
+      },
+      contributions: {
+        total: 12,
+        commits: 10,
+        pull_requests: 1,
+        reviews: 0,
+        issues: 1,
+        public: 10,
+        private: 0,
+      },
+      lines_of_code: {
+        total_additions: 100,
+        total_deletions: 20,
+        net_lines: 80,
+      },
+      repositories: {
+        total: 1,
+        public: 1,
+        private: 0,
+        org: 0,
+        total_stars: 5,
+        total_forks: 1,
+      },
+      pull_requests: {
+        total: 1,
+        merged: 1,
+        closed_unmerged: 0,
+        open: 0,
+        merge_rate_percentage: 100,
+      },
+      streaks_and_consistency: {
+        longest_streak_days: 2,
+        current_streak_days: 2,
+        active_days_count: 3,
+        total_days_in_period: 255,
+        activity_rate_percentage: 1.18,
+        busiest_day: { date: "2026-09-11", count: 4 },
+      },
+      languages: [
+        { name: "Rust", color: "#dea584", loc: 100, percentage: 100 },
+      ],
+      repositories_contributed_to: [
+        {
+          repository: "adityamotale/app",
+          tier: "personal",
+          is_private: false,
+          is_fork: false,
+          commits: 10,
+          pull_requests: 1,
+          issues: 1,
+          reviews: 0,
+          additions: 100,
+          deletions: 20,
+          net_lines: 80,
+          total_contributions: 12,
+        },
+      ],
+      releases: [],
+      monthly_history: [
+        {
+          label: "Sep '26",
+          month: 9,
+          period: { from: "2026-09-01T00:00:00Z", to: "2026-09-12T23:59:59Z" },
+          commits: 10,
+          lines_of_code: {
+            total_additions: 100,
+            total_deletions: 20,
+            net_lines: 80,
+          },
+          pull_requests: {
+            total: 1,
+            merged: 1,
+            closed_unmerged: 0,
+            open: 0,
+            merge_rate_percentage: 100,
+          },
+          repositories: { total: 4, public: 3, private: 1, org: 1 },
+          streaks_and_consistency: {
+            longest_streak_days: 2,
+            current_streak_days: 2,
+            active_days_count: 3,
+            total_days_in_period: 12,
+            activity_rate_percentage: 25,
+            busiest_day: { date: "2026-09-11", count: 4 },
+          },
+          languages: [],
+        },
+      ],
+      yearly_contributions: existingYearly,
+    };
+
+    const updatedYearly = [
+      buildYearlyContributionItem(
+        2026,
+        {
+          "2026-09-01": 3,
+          "2026-09-11": 4,
+          "2026-09-12": 2,
+          "2026-09-17": 5,
+          "2026-09-18": 6,
+          "2026-09-19": 0,
+        },
+        now,
+      ),
+    ];
+
+    const windowMetrics: PeriodMetrics = {
+      period: { from: "2026-09-13T00:00:00Z", to: "2026-09-19T23:59:59Z" },
+      commits: 5,
+      lines_of_code: {
+        total_additions: 250,
+        total_deletions: 50,
+        net_lines: 200,
+      },
+      pull_requests: {
+        total: 3,
+        merged: 1,
+        closed_unmerged: 1,
+        open: 1,
+        merge_rate_percentage: 33.3,
+      },
+      streaks_and_consistency: {
+        longest_streak_days: 2,
+        current_streak_days: 2,
+        active_days_count: 2,
+        total_days_in_period: 8,
+        activity_rate_percentage: 25,
+        busiest_day: { date: "2026-09-18", count: 6 },
+      },
+      languages: [],
+    };
+
+    const windowActivities: RepoActivityStat[] = [
+      {
+        repository: "adityamotale/app",
+        tier: "personal",
+        is_private: false,
+        is_fork: false,
+        commits: 5,
+        pull_requests: 3,
+        issues: 2,
+        reviews: 4,
+        additions: 250,
+        deletions: 50,
+        net_lines: 200,
+        total_contributions: 14,
+      },
+    ];
+
+    const firstMerge = mergeWeeklyDelta({
+      existing,
+      windowMetrics,
+      windowActivities,
+      deltaContributions: { reviews: 4, issues: 2, private: 1, public: 5 },
+      yearlyContributions: updatedYearly,
+    });
+
+    // Running a second time with the same window must not double-count
+    const secondMerge = mergeWeeklyDelta({
+      existing: firstMerge,
+      windowMetrics,
+      windowActivities,
+      deltaContributions: { reviews: 4, issues: 2, private: 1, public: 5 },
+      yearlyContributions: updatedYearly,
+    });
+
+    assert.equal(secondMerge.period.to, "2026-09-19T23:59:59Z");
+    assert.equal(secondMerge.contributions.commits, 15);
+    assert.equal(secondMerge.contributions.pull_requests, 4);
+    assert.equal(secondMerge.contributions.reviews, 4);
+    assert.equal(secondMerge.contributions.issues, 3);
+    assert.equal(secondMerge.contributions.private, 1);
+    assert.equal(secondMerge.contributions.total, 26); // 12 + 5 + 3 + 4 + 2
+
+    assert.equal(secondMerge.lines_of_code.total_additions, 350);
+    assert.equal(secondMerge.lines_of_code.total_deletions, 70);
+    assert.equal(secondMerge.lines_of_code.net_lines, 280);
+
+    assert.equal(secondMerge.pull_requests.total, 4);
+    assert.equal(secondMerge.pull_requests.merged, 2);
+    assert.equal(secondMerge.pull_requests.closed_unmerged, 1);
+    assert.equal(secondMerge.pull_requests.open, 1);
+
+    // Streaks & yearly_contributions updated
+    assert.equal(secondMerge.yearly_contributions?.[0].total, 20);
+    assert.equal(secondMerge.streaks_and_consistency.current_streak_days, 2);
+    assert.equal(secondMerge.streaks_and_consistency.total_days_in_period, 262);
+    assert.deepEqual(secondMerge.streaks_and_consistency.busiest_day, {
+      date: "2026-09-18",
+      count: 6,
+    });
+
+    // Monthly history repositories preserved and streaks reflect full month (19 days), NOT 8
+    const sep = secondMerge.monthly_history?.[0]!;
+    assert.deepEqual(sep.repositories, {
+      total: 4,
+      public: 3,
+      private: 1,
+      org: 1,
+    });
+    assert.equal(sep.streaks_and_consistency.total_days_in_period, 19);
+    assert.equal(sep.streaks_and_consistency.current_streak_days, 2);
   });
 });

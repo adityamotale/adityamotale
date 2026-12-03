@@ -109,6 +109,16 @@ export const GET_CONTRIBUTIONS_QUERY = `
           }
           contributions { totalCount }
         }
+        issueContributionsByRepository(maxRepositories: 100) {
+          repository {
+            nameWithOwner
+            isPrivate
+            isArchived
+            description
+            isFork
+          }
+          contributions { totalCount }
+        }
         pullRequestContributionsByRepository(maxRepositories: 100) {
           repository {
             nameWithOwner
@@ -146,6 +156,7 @@ export const GET_PRS_QUERY = `
           title
           state
           merged
+          createdAt
           repository {
             nameWithOwner
             isPrivate

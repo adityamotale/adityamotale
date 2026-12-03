@@ -31,6 +31,7 @@ import {
 } from "./lib/queries.ts";
 import {
   buildRepositoryActivities,
+  buildYearlyContributionItem,
   calculateCategoryMetrics,
   calculateLanguages,
   calculateRepositorySummary,
@@ -38,6 +39,8 @@ import {
   calculateWeightedLanguages,
   classifyRepoTier,
   extractReleases,
+  reconstructDailyFromYearly,
+  upsertYearlyContribution,
 } from "./lib/aggregator.ts";
 import {
   formatMonthLabel,
@@ -140,6 +143,7 @@ export async function fetchContributionsWindow(
   };
 
   tally(cc.commitContributionsByRepository, "commits");
+  tally(cc.issueContributionsByRepository, "issues");
   tally(cc.pullRequestContributionsByRepository, "pullRequests");
   tally(cc.pullRequestReviewContributionsByRepository, "reviews");
 
@@ -155,6 +159,7 @@ export async function fetchContributionsWindow(
     totalPRs: cc.totalPullRequestContributions || 0,
     totalIssues: cc.totalIssueContributions || 0,
     totalReviews: cc.totalPullRequestReviewContributions || 0,
+    restrictedContributions: cc.restrictedContributionsCount || 0,
     repos: repoContributions,
     daily,
   };
@@ -277,6 +282,15 @@ export async function fetchPullRequests(
     if (!search?.nodes) break;
 
     for (const pr of search.nodes) {
+      if (!pr) continue;
+      const repoName = pr.repository?.nameWithOwner;
+      if (repoName && EXCLUDED_REPOSITORIES.has(repoName)) continue;
+      if (
+        pr.createdAt &&
+        (pr.createdAt < dateRange.from || pr.createdAt > dateRange.to)
+      ) {
+        continue;
+      }
       total++;
       if (pr.merged) {
         merged++;
@@ -337,32 +351,16 @@ export function parseCliArgs(): {
   return { mode, days, from, to, outputFile };
 }
 
-export async function executeIncremental(
-  args: { days?: number; from?: string; to?: string },
-  existingData: GitHubStatsOutput,
+async function fetchPeriodWindow(
+  viewer: ViewerContext,
+  dateRange: DateRange,
+  dailyOverride?: Record<string, number>,
   options?: GraphQLOptions,
-): Promise<GitHubStatsOutput> {
-  let dateRange: DateRange;
-  if (args.from && args.to) {
-    dateRange = {
-      from: args.from.includes("T") ? args.from : `${args.from}T00:00:00Z`,
-      to: args.to.includes("T") ? args.to : `${args.to}T23:59:59Z`,
-    };
-  } else if (args.days) {
-    const to = new Date();
-    const from = new Date(to.getTime() - args.days * 24 * 60 * 60 * 1000);
-    dateRange = {
-      from: `${from.toISOString().slice(0, 10)}T00:00:00Z`,
-      to: `${to.toISOString().slice(0, 10)}T23:59:59Z`,
-    };
-  } else {
-    dateRange = getSundayToSaturdayWindow();
-  }
-
-  console.log(
-    `\n==> Fetching GitHub incremental stats (${dateRange.from} - ${dateRange.to})`,
-  );
-  const viewer = await fetchViewerContext(options);
+): Promise<{
+  windowData: WindowContributions;
+  activities: RepoActivityStat[];
+  metrics: PeriodMetrics;
+}> {
   const windowData = await fetchContributionsWindow(
     dateRange.from,
     dateRange.to,
@@ -393,7 +391,7 @@ export async function executeIncremental(
     windowDeletions += loc.deletions;
   }
 
-  const windowActivities = buildRepositoryActivities({
+  const activities = buildRepositoryActivities({
     repoContributions: windowData.repos,
     locResults,
     viewerRepos: viewer.allRepos,
@@ -401,26 +399,19 @@ export async function executeIncremental(
     affiliatedOrgs: viewer.organizations,
   });
 
-  const streaks = calculateStreaks(windowData.daily, dateRange);
-  const topLanguages = calculateWeightedLanguages(windowActivities);
+  const streaks = calculateStreaks(
+    dailyOverride ?? windowData.daily,
+    dateRange,
+  );
+  const topLanguages = calculateWeightedLanguages(activities);
 
-  const windowPublicRepos = windowActivities.filter(
-    (r) => !r.is_private,
-  ).length;
-  const windowPrivateRepos = windowActivities.filter(
-    (r) => r.is_private,
-  ).length;
-  const windowOrgRepos = windowActivities.filter(
+  const windowPublicRepos = activities.filter((r) => !r.is_private).length;
+  const windowPrivateRepos = activities.filter((r) => r.is_private).length;
+  const windowOrgRepos = activities.filter(
     (r) => r.tier === "organization",
   ).length;
-  const windowRepoSummary = {
-    total: windowActivities.length,
-    public: windowPublicRepos,
-    private: windowPrivateRepos,
-    org: windowOrgRepos,
-  };
 
-  const windowMetrics: PeriodMetrics = {
+  const metrics: PeriodMetrics = {
     period: dateRange,
     commits: windowData.totalCommits,
     lines_of_code: {
@@ -429,17 +420,170 @@ export async function executeIncremental(
       net_lines: windowAdditions - windowDeletions,
     },
     pull_requests: prSummary,
-    repositories: windowRepoSummary,
+    repositories: {
+      total: activities.length,
+      public: windowPublicRepos,
+      private: windowPrivateRepos,
+      org: windowOrgRepos,
+    },
     streaks_and_consistency: streaks,
     languages: topLanguages,
   };
 
-  const newReleases = extractReleases(viewer.allRepos, windowActivities);
+  return { windowData, activities, metrics };
+}
+
+export async function executeIncremental(
+  args: { days?: number; from?: string; to?: string },
+  existingData: GitHubStatsOutput,
+  options?: GraphQLOptions,
+): Promise<GitHubStatsOutput> {
+  const now = args.to
+    ? new Date(args.to.includes("T") ? args.to : `${args.to}T23:59:59Z`)
+    : new Date();
+  const toISO = args.to
+    ? args.to.includes("T")
+      ? args.to
+      : `${args.to}T23:59:59Z`
+    : now.toISOString();
+
+  let weeklyRange: DateRange;
+  if (args.from && args.to) {
+    weeklyRange = {
+      from: args.from.includes("T") ? args.from : `${args.from}T00:00:00Z`,
+      to: toISO,
+    };
+  } else if (args.days) {
+    const from = new Date(now.getTime() - args.days * 24 * 60 * 60 * 1000);
+    weeklyRange = {
+      from: `${from.toISOString().slice(0, 10)}T00:00:00Z`,
+      to: toISO,
+    };
+  } else {
+    weeklyRange = getSundayToSaturdayWindow(now);
+  }
+
+  const existingTo = existingData.period?.to;
+  const existingToMs = existingTo ? new Date(existingTo).getTime() : NaN;
+  const nowMs = now.getTime();
+  const hasNewDelta = Number.isNaN(existingToMs) || existingToMs < nowMs;
+
+  let deltaFrom: string;
+  if (!Number.isNaN(existingToMs)) {
+    const afterExisting = new Date(existingToMs + 1000).toISOString();
+    if (args.from) {
+      const reqFrom = args.from.includes("T")
+        ? args.from
+        : `${args.from}T00:00:00Z`;
+      deltaFrom =
+        new Date(reqFrom).getTime() > existingToMs ? reqFrom : afterExisting;
+    } else {
+      deltaFrom = afterExisting;
+    }
+  } else {
+    deltaFrom = weeklyRange.from;
+  }
+  const deltaRange: DateRange = { from: deltaFrom, to: toISO };
+
+  console.log(
+    `\n==> Fetching GitHub incremental stats (delta: ${deltaRange.from} - ${deltaRange.to})`,
+  );
+  const viewer = await fetchViewerContext(options);
+
+  // Refresh current year's contribution calendar so yearly_contributions & streaks stay current
+  const currentYear = now.getUTCFullYear();
+  const currentYearData = await fetchContributionsWindow(
+    `${currentYear}-01-01T00:00:00Z`,
+    toISO,
+    options,
+  );
+  const currentYearItem = buildYearlyContributionItem(
+    currentYear,
+    currentYearData.daily,
+    now,
+  );
+  const updatedYearly = upsertYearlyContribution(
+    existingData.yearly_contributions || [],
+    currentYearItem,
+  );
+  const fullDaily = reconstructDailyFromYearly(updatedYearly);
+
+  // Always compute fresh trailing weekly_summary
+  const weeklyResult = await fetchPeriodWindow(
+    viewer,
+    weeklyRange,
+    fullDaily,
+    options,
+  );
+
+  let deltaMetrics: PeriodMetrics;
+  let deltaActivities: RepoActivityStat[];
+  let deltaContributions: {
+    reviews: number;
+    issues: number;
+    private: number;
+    public: number;
+  };
+
+  if (!hasNewDelta) {
+    deltaMetrics = {
+      period: { from: existingTo || toISO, to: existingTo || toISO },
+      commits: 0,
+      lines_of_code: { total_additions: 0, total_deletions: 0, net_lines: 0 },
+      pull_requests: {
+        total: 0,
+        merged: 0,
+        closed_unmerged: 0,
+        open: 0,
+        merge_rate_percentage: 0,
+      },
+      repositories: { total: 0, public: 0, private: 0, org: 0 },
+      streaks_and_consistency: calculateStreaks(fullDaily, {
+        from: existingTo || toISO,
+        to: existingTo || toISO,
+      }),
+      languages: [],
+    };
+    deltaActivities = [];
+    deltaContributions = { reviews: 0, issues: 0, private: 0, public: 0 };
+  } else if (
+    deltaRange.from === weeklyRange.from &&
+    deltaRange.to === weeklyRange.to
+  ) {
+    deltaMetrics = weeklyResult.metrics;
+    deltaActivities = weeklyResult.activities;
+    deltaContributions = {
+      reviews: weeklyResult.windowData.totalReviews,
+      issues: weeklyResult.windowData.totalIssues,
+      private: weeklyResult.windowData.restrictedContributions,
+      public: weeklyResult.windowData.totalCommits,
+    };
+  } else {
+    const deltaResult = await fetchPeriodWindow(
+      viewer,
+      deltaRange,
+      fullDaily,
+      options,
+    );
+    deltaMetrics = deltaResult.metrics;
+    deltaActivities = deltaResult.activities;
+    deltaContributions = {
+      reviews: deltaResult.windowData.totalReviews,
+      issues: deltaResult.windowData.totalIssues,
+      private: deltaResult.windowData.restrictedContributions,
+      public: deltaResult.windowData.totalCommits,
+    };
+  }
+
+  const newReleases = extractReleases(viewer.allRepos, deltaActivities);
 
   return mergeWeeklyDelta({
     existing: existingData,
-    windowMetrics,
-    windowActivities,
+    windowMetrics: deltaMetrics,
+    windowActivities: deltaActivities,
+    weeklySummary: weeklyResult.metrics,
+    deltaContributions,
+    yearlyContributions: updatedYearly,
     newReleases,
     user: { login: viewer.login, name: viewer.name },
   });
@@ -467,6 +611,7 @@ export async function executeFullBackfill(
   let totalPRs = 0;
   let totalIssues = 0;
   let totalReviews = 0;
+  let totalRestricted = 0;
 
   const yearlyContributions: YearlyContributionItem[] = [];
 
@@ -481,35 +626,13 @@ export async function executeFullBackfill(
     totalPRs += yearData.totalPRs;
     totalIssues += yearData.totalIssues;
     totalReviews += yearData.totalReviews;
+    totalRestricted += yearData.restrictedContributions || 0;
 
     Object.assign(mergedDaily, yearData.daily);
 
-    const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-    const numDays = isLeap ? 366 : 365;
-    const days: number[] = [];
-    const weeks: number[] = [];
-    let runningTotal = 0;
-
-    for (let d = 0; d < numDays; d++) {
-      const cur = new Date(Date.UTC(year, 0, 1 + d));
-      if (year === currentYear && cur > now) {
-        break;
-      }
-      const dateStr = cur.toISOString().slice(0, 10);
-      const count = yearData.daily[dateStr] || 0;
-      runningTotal += count;
-      days.push(runningTotal);
-      if (d % 7 === 0 || d === numDays - 1) {
-        weeks.push(runningTotal);
-      }
-    }
-
-    yearlyContributions.push({
-      year,
-      total: runningTotal,
-      weeks,
-      days,
-    });
+    yearlyContributions.push(
+      buildYearlyContributionItem(year, yearData.daily, now),
+    );
 
     for (const [name, delta] of yearData.repos.entries()) {
       const entry = repoContributions.get(name) ?? {
@@ -685,13 +808,13 @@ export async function executeFullBackfill(
     },
     categories,
     contributions: {
-      total: totalCommits + prSummary.total + totalReviews,
+      total: totalCommits + prSummary.total + totalReviews + totalIssues,
       commits: totalCommits,
       pull_requests: prSummary.total,
       reviews: totalReviews,
       issues: totalIssues,
       public: totalCommits,
-      private: 0,
+      private: totalRestricted,
     },
     lines_of_code: {
       total_additions: totalAdditions,

@@ -381,7 +381,7 @@ describe("calculateStreaks", () => {
     assert.deepEqual(result.busiest_day, { date: "2026-09-03", count: 10 });
   });
 
-  it("resets current streak to 0 if the latest day in period has zero contributions", () => {
+  it("preserves active streak from yesterday when the final day has zero contributions", () => {
     const daily = {
       "2026-09-01": 5,
       "2026-09-02": 8,
@@ -394,7 +394,45 @@ describe("calculateStreaks", () => {
     });
 
     assert.equal(result.longest_streak_days, 2);
+    assert.equal(result.current_streak_days, 2);
+  });
+
+  it("resets current streak to 0 when both today and yesterday have zero contributions", () => {
+    const daily = {
+      "2026-09-01": 5,
+      "2026-09-02": 8,
+      "2026-09-03": 0,
+      "2026-09-04": 0,
+    };
+
+    const result = calculateStreaks(daily, {
+      from: "2026-09-01T00:00:00Z",
+      to: "2026-09-04T23:59:59Z",
+    });
+
+    assert.equal(result.longest_streak_days, 2);
     assert.equal(result.current_streak_days, 0);
+    assert.equal(result.total_days_in_period, 4);
+  });
+
+  it("treats missing date keys in dateRange as 0 so they break streaks and count toward total_days_in_period", () => {
+    const daily = {
+      "2026-09-01": 3,
+      "2026-09-02": 4,
+      // 2026-09-03 and 2026-09-04 missing
+      "2026-09-05": 2,
+    };
+
+    const result = calculateStreaks(daily, {
+      from: "2026-09-01T00:00:00Z",
+      to: "2026-09-05T23:59:59Z",
+    });
+
+    assert.equal(result.longest_streak_days, 2);
+    assert.equal(result.current_streak_days, 1);
+    assert.equal(result.active_days_count, 3);
+    assert.equal(result.total_days_in_period, 5);
+    assert.equal(result.activity_rate_percentage, 60);
   });
 
   it("handles completely inactive periods safely", () => {

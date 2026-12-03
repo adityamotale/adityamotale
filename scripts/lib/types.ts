@@ -217,6 +217,7 @@ export interface WindowContributions {
   totalPRs: number;
   totalIssues: number;
   totalReviews: number;
+  restrictedContributions: number;
   repos: Map<string, RepoContribDelta>;
   daily: Record<string, number>;
 }
