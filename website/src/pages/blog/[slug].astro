@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import Eyeline from '../../components/Eyeline.astro';
 import {
   formatBlogDate,
   getAllBlogPosts,
@@ -67,61 +68,7 @@ const isoModifiedDate = modTimestamp
   tags={post.frontmatter.tags}
 >
   <main class="w-full max-w-screen-md mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-4 sm:pb-6 space-y-8 sm:space-y-10 min-w-0 overflow-hidden">
-    <div
-      id="blog-eyeline"
-      class="hidden sm:flex fixed top-[28vh] left-0 right-0 pointer-events-none z-20 border-b border-dashed border-[var(--color-accent)] items-center justify-end px-4 sm:px-8 select-none transition-[top,opacity] duration-150"
-      style="opacity: 0.35;"
-    >
-      <span class="font-mono text-[9px] uppercase tracking-widest text-[var(--color-accent)]">
-        eyeline
-      </span>
-    </div>
-
-    <script is:inline>
-      (function () {
-        const el = document.getElementById('blog-eyeline');
-        if (!el) return;
-
-        let config = { enabled: true, opacity: 35, pos: 28 };
-        try {
-          const saved = localStorage.getItem('eyeline_config');
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (typeof parsed.enabled === 'boolean')
-              config.enabled = parsed.enabled;
-            if (typeof parsed.opacity === 'number')
-              config.opacity = parsed.opacity;
-            if (typeof parsed.pos === 'number') config.pos = parsed.pos;
-          }
-        } catch {}
-
-        function applyConfig(cfg) {
-          if (typeof cfg.enabled === 'boolean') {
-            el.style.display = cfg.enabled ? 'flex' : 'none';
-          }
-          if (typeof cfg.opacity === 'number') {
-            el.style.opacity = (cfg.opacity / 100).toFixed(2);
-          }
-          if (typeof cfg.pos === 'number') {
-            el.style.top = `${cfg.pos}vh`;
-          }
-        }
-
-        applyConfig(config);
-
-        window.__eyeline = {
-          getConfig: () => ({ ...config }),
-          setConfig: (newCfg) => {
-            config = { ...config, ...newCfg };
-            applyConfig(config);
-            try {
-              localStorage.setItem('eyeline_config', JSON.stringify(config));
-            } catch {}
-            return { ...config };
-          },
-        };
-      })();
-    </script>
+    <Eyeline />
     <div id="section-intro">
       <Header />
     </div>
