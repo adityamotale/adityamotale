@@ -1,0 +1,232 @@
+<div
+  id="blog-eyeline"
+  class="hidden sm:flex fixed top-[30vh] left-0 right-0 pointer-events-none z-20 border-b border-dashed border-[var(--color-accent)] items-center justify-end px-4 sm:px-8 select-none transition-[top,opacity] duration-150"
+  style="opacity: 0.80;"
+>
+  <div
+    id="eyeline-badge"
+    class="pointer-events-auto flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono bg-rp-base text-rp-muted transition-opacity duration-150 -translate-y-1/2"
+  >
+    <span class="text-[9px] uppercase tracking-wider text-[var(--color-accent)] font-semibold">
+      eyeline
+    </span>
+    <span class="text-rp-muted opacity-60">•</span>
+    <button
+      id="eyeline-toggle"
+      type="button"
+      class="flex items-center gap-0.5 hover:text-rp-text transition-colors cursor-pointer focus:outline-none"
+      title="Hide eyeline (e)"
+    >
+      <span class="text-rp-muted">[e]</span>
+      <span
+        id="eyeline-label"
+        class="w-[3ch] inline-block text-left text-rp-text"
+      >
+        on
+      </span>
+    </button>
+    <span class="text-rp-muted opacity-60">•</span>
+    <button
+      id="eyeline-opacity-toggle"
+      type="button"
+      class="flex items-center gap-0.5 hover:text-rp-text transition-colors cursor-pointer focus:outline-none"
+      title="Eyeline opacity: 80% (o)"
+    >
+      <span class="text-rp-muted">[o]</span>
+      <span
+        id="eyeline-opacity-label"
+        class="w-[4ch] inline-block text-left text-rp-text font-medium"
+      >
+        80%
+      </span>
+    </button>
+    <span class="text-rp-muted opacity-60">•</span>
+    <button
+      id="eyeline-pos-toggle"
+      type="button"
+      class="flex items-center gap-0.5 hover:text-rp-text transition-colors cursor-pointer focus:outline-none"
+      title="Eyeline position: 30vh (p)"
+    >
+      <span class="text-rp-muted">[p]</span>
+      <span
+        id="eyeline-pos-label"
+        class="w-[3ch] inline-block text-left text-rp-text font-medium"
+      >
+        30%
+      </span>
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const el = document.getElementById('blog-eyeline');
+    const badge = document.getElementById('eyeline-badge');
+    const toggleBtn = document.getElementById('eyeline-toggle');
+    const labelEl = document.getElementById('eyeline-label');
+    const opacityBtn = document.getElementById('eyeline-opacity-toggle');
+    const opacityLabelEl = document.getElementById('eyeline-opacity-label');
+    const posBtn = document.getElementById('eyeline-pos-toggle');
+    const posLabelEl = document.getElementById('eyeline-pos-label');
+
+    if (
+      !el ||
+      !badge ||
+      !toggleBtn ||
+      !labelEl ||
+      !opacityBtn ||
+      !opacityLabelEl ||
+      !posBtn ||
+      !posLabelEl
+    ) {
+      return;
+    }
+
+    const STORAGE_KEY = 'eyeline_config';
+    const OPACITIES = [40, 60, 80, 100];
+    const POSITIONS = [20, 25, 30, 35, 40, 45, 50];
+    const DEFAULT_CONFIG = { enabled: true, opacity: 80, pos: 30 };
+
+    function loadConfig() {
+      const cfg = { ...DEFAULT_CONFIG };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.enabled === 'boolean') {
+              cfg.enabled = parsed.enabled;
+            }
+            if (OPACITIES.includes(parsed.opacity)) {
+              cfg.opacity = parsed.opacity;
+            }
+            if (POSITIONS.includes(parsed.pos)) {
+              cfg.pos = parsed.pos;
+            }
+          }
+        }
+      } catch {}
+      return cfg;
+    }
+
+    let config = loadConfig();
+
+    function applyConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      } catch {}
+
+      if (window.innerWidth < 640) {
+        el.style.display = 'none';
+        return;
+      }
+
+      el.style.display = 'flex';
+      el.style.top = `${cfg.pos}vh`;
+
+      if (cfg.enabled) {
+        el.style.borderBottomStyle = 'dashed';
+        el.style.opacity = (cfg.opacity / 100).toFixed(2);
+        badge.classList.remove('opacity-40', 'hover:opacity-90');
+      } else {
+        el.style.borderBottomStyle = 'none';
+        el.style.opacity = '1';
+        badge.classList.add('opacity-40', 'hover:opacity-90');
+      }
+
+      labelEl.textContent = cfg.enabled ? 'on' : 'off';
+      labelEl.classList.toggle('text-rp-text', cfg.enabled);
+      labelEl.classList.toggle('text-rp-muted', !cfg.enabled);
+      toggleBtn.title = cfg.enabled ? 'Hide eyeline (e)' : 'Show eyeline (e)';
+
+      opacityLabelEl.textContent = `${cfg.opacity}%`;
+      opacityBtn.title = `Eyeline opacity: ${cfg.opacity}% (o)`;
+
+      posLabelEl.textContent = `${cfg.pos}%`;
+      posBtn.title = `Eyeline position: ${cfg.pos}vh (p)`;
+    }
+
+    function toggleEyeline() {
+      config.enabled = !config.enabled;
+      applyConfig(config);
+    }
+
+    function cycleOpacity() {
+      const idx = OPACITIES.indexOf(config.opacity);
+      config.opacity = OPACITIES[(idx + 1) % OPACITIES.length];
+      config.enabled = true;
+      applyConfig(config);
+    }
+
+    function cyclePosition() {
+      const idx = POSITIONS.indexOf(config.pos);
+      config.pos = POSITIONS[(idx + 1) % POSITIONS.length];
+      config.enabled = true;
+      applyConfig(config);
+    }
+
+    applyConfig(config);
+
+    toggleBtn.addEventListener('click', toggleEyeline);
+    opacityBtn.addEventListener('click', cycleOpacity);
+    posBtn.addEventListener('click', cyclePosition);
+
+    if (typeof window.__eyelineCleanup === 'function') {
+      window.__eyelineCleanup();
+    }
+
+    function onResize() {
+      applyConfig(config);
+    }
+
+    function onKeydown(e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === 'e') {
+        toggleEyeline();
+      } else if (key === 'o') {
+        cycleOpacity();
+      } else if (key === 'p') {
+        cyclePosition();
+      }
+    }
+
+    window.addEventListener('resize', onResize);
+    document.addEventListener('keydown', onKeydown);
+
+    window.__eyelineCleanup = () => {
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('keydown', onKeydown);
+    };
+
+    window.__eyeline = {
+      getConfig: () => ({ ...config }),
+      setConfig: (newCfg) => {
+        if (newCfg && typeof newCfg === 'object') {
+          if (typeof newCfg.enabled === 'boolean') {
+            config.enabled = newCfg.enabled;
+          }
+          if (OPACITIES.includes(newCfg.opacity)) {
+            config.opacity = newCfg.opacity;
+          }
+          if (POSITIONS.includes(newCfg.pos)) {
+            config.pos = newCfg.pos;
+          }
+        }
+        applyConfig(config);
+        return { ...config };
+      },
+    };
+  })();
+</script>
