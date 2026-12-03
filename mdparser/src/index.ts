@@ -120,13 +120,21 @@ export function slugify(text: string): string {
 }
 
 export function parseSimpleMarkdownInline(text: string): string {
-  let html = renderMathInText(text);
+  const codeSpans: string[] = [];
+  let html = text.replace(/`([^`]+)`/g, (_, code: string) => {
+    const escaped = code
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    const idx = codeSpans.push(`<code>${escaped}</code>`) - 1;
+    return `\u0000CODE_${idx}\u0000`;
+  });
+
+  html = renderMathInText(html);
 
   html = html.replace(FOOTNOTE_REF_REGEX, (_, id) => {
     return `<sup class="footnote-ref"><a href="#fn-${id}" id="fnref-${id}" class="text-[var(--color-accent)] hover:underline font-mono text-[11px]">[${id}]</a></sup>`;
   });
-
-  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
 
   html = html.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/__([\s\S]+?)__/g, "<strong>$1</strong>");
@@ -138,8 +146,13 @@ export function parseSimpleMarkdownInline(text: string): string {
   );
 
   html = html.replace(
-    /\[([^\]]+)\]\(([^)]+)\)/g,
+    /\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)\)/g,
     '<a href="$2" target="_blank" rel="noreferrer">$1</a>',
+  );
+
+  html = html.replace(
+    /\u0000CODE_(\d+)\u0000/g,
+    (_, i) => codeSpans[Number(i)],
   );
 
   return html;
@@ -489,6 +502,36 @@ export async function processCustomBlocks(content: string): Promise<string> {
     result = result.replace(match[0], replacement);
   }
 
+  const fenceMatches = Array.from(
+    result.matchAll(/^```([a-zA-Z0-9_-]*)\r?\n([\s\S]*?)\r?\n```$/gm),
+  );
+  for (const match of fenceMatches) {
+    const lang = match[1];
+    const codeStr = match[2];
+    const highlighted = await highlightCode(codeStr, lang);
+    const encodedRawCode = encodeURIComponent(codeStr.trim());
+    const displayLang = formatLanguageName(lang);
+    const replacement = `<div class="custom-code-block custom-code-block-fence my-4 sm:my-6 rounded-lg border border-rp-highlight-med bg-rp-surface/60 overflow-hidden shadow-xs" data-block-style="fence">
+      <div class="code-header flex items-center justify-between px-3 sm:px-3.5 py-1.5 bg-rp-surface/30 border-b border-rp-highlight-med/40 text-xs font-mono text-rp-muted select-none">
+        <span class="code-lang tracking-wider text-[10px] sm:text-[11px] text-rp-subtle font-bold">${displayLang}</span>
+        <button
+          type="button"
+          class="copy-code-btn p-1 rounded text-rp-muted hover:text-rp-text hover:bg-rp-highlight-med/50 transition-colors cursor-pointer"
+          data-code="${encodedRawCode}"
+          aria-label="Copy code"
+          title="Copy code to clipboard"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="code-body overflow-x-auto p-2.5 sm:p-3.5 font-mono text-xs sm:text-sm leading-relaxed">${highlighted}</div>
+    </div>\n\n`;
+    result = result.replace(match[0], replacement);
+  }
+
   return result;
 }
 
@@ -582,9 +625,11 @@ export function parseGlossary(glossaryMarkdown: string): GlossaryItem[] {
   return items;
 }
 
-export function parseReferences(referencesMarkdown: string): ReferenceItem[] {
+export async function parseReferences(
+  referencesMarkdown: string,
+): Promise<ReferenceItem[]> {
   const items: ReferenceItem[] = [];
-  const entries = referencesMarkdown.split(/(?=\[\^[\w-]+\]:)/);
+  const entries = referencesMarkdown.split(/^(?=\[\^[\w-]+\]:)/m);
 
   for (const entry of entries) {
     const trimmed = entry.trim();
@@ -594,10 +639,12 @@ export function parseReferences(referencesMarkdown: string): ReferenceItem[] {
     if (match) {
       const label = match[1];
       const contentRaw = match[2].trim();
+      const rendered = await renderMarkdownBlocks(contentRaw);
+      const singleP = rendered.match(/^<p [^>]*>([\s\S]*)<\/p>$/);
       items.push({
         id: label,
         label,
-        contentHtml: parseSimpleMarkdownInline(contentRaw),
+        contentHtml: singleP ? singleP[1] : rendered,
       });
     }
   }
@@ -671,67 +718,8 @@ export function processListBlock(block: string): string | null {
   }
 }
 
-export async function parseMarkdownBlog(
-  rawMarkdown: string,
-): Promise<ParsedBlogPost> {
-  const { frontmatter, content: rawBody } = parseFrontmatter(rawMarkdown);
-
-  const glossaryIdx = rawBody.indexOf("@glossary");
-  const referencesIdx = rawBody.indexOf("@references");
-
-  let bodyMarkdown = rawBody;
-  let glossaryMarkdown = "";
-  let referencesMarkdown = "";
-
-  const indices = [
-    { type: "glossary", idx: glossaryIdx },
-    { type: "references", idx: referencesIdx },
-  ]
-    .filter((x) => x.idx !== -1)
-    .sort((a, b) => a.idx - b.idx);
-
-  if (indices.length > 0) {
-    bodyMarkdown = rawBody.slice(0, indices[0].idx).trim();
-
-    for (let i = 0; i < indices.length; i++) {
-      const current = indices[i];
-      const nextIdx =
-        i + 1 < indices.length ? indices[i + 1].idx : rawBody.length;
-      const sectionText = rawBody
-        .slice(current.idx, nextIdx)
-        .replace(/^@(glossary|references)/, "")
-        .trim();
-
-      if (current.type === "glossary") {
-        glossaryMarkdown = sectionText;
-      } else if (current.type === "references") {
-        referencesMarkdown = sectionText;
-      }
-    }
-  }
-
-  const proseTextOnly = bodyMarkdown
-    .replace(/^<>\s*[\s\S]*?^<\/>\s*$/gm, "")
-    .replace(/^~\s*[\s\S]*?^~\s*$/gm, "")
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/\{@anim[\s\S]*?\}/g, "")
-    .replace(/\{ANIM[\s\S]*?\}/g, "")
-    .replace(/\$\$[\s\S]*?\$\$/g, "")
-    .replace(/(?<!\\)\$[^\$\n]+?\$/g, "")
-    .replace(/^>\s*\[!.*?\]/gm, "")
-    .replace(/<[^>]+>/g, "")
-    .replace(/\|/g, " ")
-    .replace(/[^a-zA-Z0-9\s]/g, " ")
-    .trim();
-
-  const plainTextWords = proseTextOnly
-    .split(/\s+/)
-    .filter((w) => w.length > 0).length;
-
-  const readTimeMinutes = Math.max(1, Math.ceil(plainTextWords / 200));
-  const wordCount = plainTextWords;
-
-  let html = await processCustomBlocks(bodyMarkdown);
+async function renderMarkdownBlocks(markdown: string): Promise<string> {
+  let html = await processCustomBlocks(markdown);
   html = processCallouts(html);
   html = processAnimationTags(html);
 
@@ -804,10 +792,73 @@ export async function parseMarkdownBlog(
     return `<p class="font-mono text-xs sm:text-sm leading-relaxed text-rp-text my-3.5 sm:my-4">${parseSimpleMarkdownInline(trimmed)}</p>`;
   });
 
-  html = processedBlocks.filter(Boolean).join("\n\n");
+  return processedBlocks.filter(Boolean).join("\n\n");
+}
+
+export async function parseMarkdownBlog(
+  rawMarkdown: string,
+): Promise<ParsedBlogPost> {
+  const { frontmatter, content: rawBody } = parseFrontmatter(rawMarkdown);
+
+  const glossaryIdx = rawBody.indexOf("@glossary");
+  const referencesIdx = rawBody.indexOf("@references");
+
+  let bodyMarkdown = rawBody;
+  let glossaryMarkdown = "";
+  let referencesMarkdown = "";
+
+  const indices = [
+    { type: "glossary", idx: glossaryIdx },
+    { type: "references", idx: referencesIdx },
+  ]
+    .filter((x) => x.idx !== -1)
+    .sort((a, b) => a.idx - b.idx);
+
+  if (indices.length > 0) {
+    bodyMarkdown = rawBody.slice(0, indices[0].idx).trim();
+
+    for (let i = 0; i < indices.length; i++) {
+      const current = indices[i];
+      const nextIdx =
+        i + 1 < indices.length ? indices[i + 1].idx : rawBody.length;
+      const sectionText = rawBody
+        .slice(current.idx, nextIdx)
+        .replace(/^@(glossary|references)/, "")
+        .trim();
+
+      if (current.type === "glossary") {
+        glossaryMarkdown = sectionText;
+      } else if (current.type === "references") {
+        referencesMarkdown = sectionText;
+      }
+    }
+  }
+
+  const proseTextOnly = bodyMarkdown
+    .replace(/^<>\s*[\s\S]*?^<\/>\s*$/gm, "")
+    .replace(/^~\s*[\s\S]*?^~\s*$/gm, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/\{@anim[\s\S]*?\}/g, "")
+    .replace(/\{ANIM[\s\S]*?\}/g, "")
+    .replace(/\$\$[\s\S]*?\$\$/g, "")
+    .replace(/(?<!\\)\$[^\$\n]+?\$/g, "")
+    .replace(/^>\s*\[!.*?\]/gm, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\|/g, " ")
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .trim();
+
+  const plainTextWords = proseTextOnly
+    .split(/\s+/)
+    .filter((w) => w.length > 0).length;
+
+  const readTimeMinutes = Math.max(1, Math.ceil(plainTextWords / 200));
+  const wordCount = plainTextWords;
+
+  const html = await renderMarkdownBlocks(bodyMarkdown);
 
   const glossary = parseGlossary(glossaryMarkdown);
-  const references = parseReferences(referencesMarkdown);
+  const references = await parseReferences(referencesMarkdown);
 
   return {
     frontmatter,

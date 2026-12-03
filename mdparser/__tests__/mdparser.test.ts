@@ -376,6 +376,46 @@ describe("mdparser: Slugify, Dates, and Inline Utilities", () => {
     assert.ok(output.includes("katex"));
   });
 
+  it("protects inline code from emphasis/math and supports parens in link URLs", () => {
+    const input =
+      "Use `some_var_name` and `$not_math$` with [FMA](https://en.wikipedia.org/wiki/FMA_(instruction)).";
+    const output = parseSimpleMarkdownInline(input);
+    assert.ok(output.includes("<code>some_var_name</code>"));
+    assert.ok(output.includes("<code>$not_math$</code>"));
+    assert.ok(
+      output.includes(
+        '<a href="https://en.wikipedia.org/wiki/FMA_(instruction)" target="_blank" rel="noreferrer">FMA</a>',
+      ),
+    );
+  });
+
+  it("parses code blocks and links inside @references", async () => {
+    const post = `---
+slug: ref-code-test
+title: Ref Code Test
+created: 01-09-2026
+tags: test
+---
+Citation[^r1].
+
+@references
+
+[^r1]: Intro with [\`core::arch\`](https://doc.rust-lang.org/core/arch/index.html).
+
+\`\`\`rs
+let x = 1;
+\`\`\`
+`;
+    const parsed = await parseMarkdownBlog(post);
+    assert.equal(parsed.references.length, 1);
+    assert.ok(
+      parsed.references[0].contentHtml.includes(
+        '<a href="https://doc.rust-lang.org/core/arch/index.html" target="_blank" rel="noreferrer"><code>core::arch</code></a>',
+      ),
+    );
+    assert.ok(parsed.references[0].contentHtml.includes("custom-code-block"));
+  });
+
   it("validates date strings according to format and calendar bounds", () => {
     assert.equal(isValidDateString("15-09-2026"), true);
     assert.equal(isValidDateString("2026-09-15"), true);
