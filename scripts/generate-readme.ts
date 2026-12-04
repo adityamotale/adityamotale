@@ -890,7 +890,7 @@ export async function generateReadme(
   const ossRepos = stats.categories?.external_oss?.repositories_count ?? 0;
   const totalReposContributed = personalRepos + orgRepos + ossRepos;
   const repoDetail = [
-    `${personalRepos} personal`,
+    `${personalRepos} own`,
     `${orgRepos} org`,
     ...(ossRepos > 0 ? [`${ossRepos} oss`] : []),
   ].join(" · ");
