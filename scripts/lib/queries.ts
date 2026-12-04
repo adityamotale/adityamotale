@@ -21,6 +21,9 @@ export const GET_VIEWER_QUERY = `
           forkCount
           owner { login }
           defaultBranchRef { name }
+          banner: object(expression: "HEAD:assets/banner.png") {
+            __typename
+          }
           languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size

@@ -178,6 +178,9 @@ export function mergeWeeklyDelta(params: {
         if (winRepo.primary_language) {
           existingRepo.primary_language = winRepo.primary_language;
         }
+        if (winRepo.has_banner !== undefined) {
+          existingRepo.has_banner = winRepo.has_banner;
+        }
       } else {
         repoMap.set(winRepo.repository, structuredClone(winRepo));
       }
@@ -335,6 +338,9 @@ export function mergeWeeklyDelta(params: {
           url:
             repo.latest_release.url ||
             `https://github.com/${repo.repository}/releases/tag/${repo.latest_release.tag_name}`,
+          ...(repo.has_banner !== undefined
+            ? { has_banner: repo.has_banner }
+            : {}),
         });
       }
     }

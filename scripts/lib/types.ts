@@ -46,6 +46,7 @@ export interface ReleaseItem {
   title: string | null;
   published_at: string;
   url: string;
+  has_banner?: boolean;
 }
 
 export interface RepoActivityStat {
@@ -55,6 +56,7 @@ export interface RepoActivityStat {
   is_fork: boolean;
   is_archived?: boolean;
   description?: string | null;
+  has_banner?: boolean;
   commits: number;
   pull_requests: number;
   issues: number;
@@ -177,6 +179,7 @@ export interface ViewerRepoNode {
   forkCount: number;
   owner: { login: string };
   defaultBranchRef?: { name: string } | null;
+  banner?: { __typename: string } | null;
   languages?: {
     edges: Array<{
       size: number;

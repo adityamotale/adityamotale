@@ -38,6 +38,7 @@ describe("extractReleases", () => {
         stargazerCount: 50,
         forkCount: 5,
         owner: { login: "pid7-org" },
+        banner: { __typename: "Blob" },
         latestRelease: {
           tagName: "v0.4.0",
           name: "Engine Update",
@@ -80,6 +81,7 @@ describe("extractReleases", () => {
         deletions: 50,
         net_lines: 250,
         total_contributions: 15,
+        has_banner: true,
         latest_release: {
           tag_name: "v0.1.2",
           title: "Patch 2",
@@ -94,10 +96,13 @@ describe("extractReleases", () => {
     assert.equal(releases.length, 3);
     assert.equal(releases[0].repo, "pid7-org/turbofox");
     assert.equal(releases[0].tag_name, "v0.4.0");
+    assert.equal(releases[0].has_banner, true);
     assert.equal(releases[1].repo, "pid7-org/kosa");
     assert.equal(releases[1].tag_name, "v0.1.2");
+    assert.equal(releases[1].has_banner, true);
     assert.equal(releases[2].repo, "adityamotale/app");
     assert.equal(releases[2].tag_name, "v1.0.0");
+    assert.equal(releases[2].has_banner, false);
   });
 });
 

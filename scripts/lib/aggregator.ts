@@ -433,6 +433,7 @@ export function buildRepositoryActivities(params: {
       isFork: node.isFork,
       isArchived: node.isArchived,
       description: node.description,
+      hasBanner: Boolean(node.banner),
       stargazerCount: node.stargazerCount,
       forkCount: node.forkCount,
       languages:
@@ -511,6 +512,7 @@ export function buildRepositoryActivities(params: {
         is_fork: isFork,
         is_archived: isArchived,
         description,
+        has_banner: meta?.hasBanner ?? false,
         commits,
         pull_requests: pullRequests,
         issues,
@@ -550,6 +552,7 @@ export function extractReleases(
         url:
           repo.latestRelease.url ||
           `https://github.com/${repo.nameWithOwner}/releases/tag/${repo.latestRelease.tagName}`,
+        has_banner: Boolean(repo.banner),
       });
     }
   }
@@ -566,6 +569,7 @@ export function extractReleases(
           url:
             act.latest_release.url ||
             `https://github.com/${act.repository}/releases/tag/${act.latest_release.tag_name}`,
+          has_banner: act.has_banner ?? false,
         });
       }
     }
