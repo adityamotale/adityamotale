@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2] - 2026-12-04
+
+- new blog post (003)
+- updated bio, experience, and layout across the website, resume, and README
+- refined project and release filtering on the homepage and README
+- improved blog reference formatting and activity stats accuracy
+
 ## [0.4.1] - 2026-11-25
 
 - add blog post 002
