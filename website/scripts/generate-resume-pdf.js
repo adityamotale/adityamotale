@@ -284,51 +284,6 @@ export async function generateResumePdf() {
   const logoW = fontSerifItalic.widthOfTextAtSize('aditya', logoSize);
   addLink([left, logoBaseline - 4, left + logoW, logoBaseline + logoSize], CONTACT.site);
 
-  const siteUrlW = font.widthOfTextAtSize(CONTACT.site, 8);
-  drawClickableText(CONTACT.site, right - siteUrlW, logoBaseline + 2, 8, CONTACT.site, cAccent, cAccent);
-
-  // Contact details directly below wordmark
-  y = logoBaseline - 16;
-  let curContactX = left;
-  page.drawText('email: ', { x: curContactX, y, size: 7.2, font, color: cMuted });
-  curContactX += font.widthOfTextAtSize('email: ', 7.2);
-  curContactX += drawClickableText(CONTACT.email, curContactX, y, 7.2, `mailto:${CONTACT.email}`, cText, cDot);
-
-  page.drawText('  ·  phone: ', { x: curContactX, y, size: 7.2, font, color: cMuted });
-  curContactX += font.widthOfTextAtSize('  ·  phone: ', 7.2);
-  curContactX += drawClickableText(CONTACT.phone, curContactX, y, 7.2, `tel:${CONTACT.phone.replace(/[\s-]/g, '')}`, cText, cDot);
-
-  // Social / Profiles row
-  y -= 11.5;
-  let curNavX = left;
-  curNavX += drawClickableText('github', curNavX, y, 7.2, CONTACT.github, cSubtle, cDot);
-
-  page.drawText(' / ', { x: curNavX, y, size: 7.2, font, color: cMuted });
-  curNavX += font.widthOfTextAtSize(' / ', 7.2);
-
-  curNavX += drawClickableText('twitter', curNavX, y, 7.2, CONTACT.twitter, cSubtle, cDot);
-
-  page.drawText(' / ', { x: curNavX, y, size: 7.2, font, color: cMuted });
-  curNavX += font.widthOfTextAtSize(' / ', 7.2);
-
-  drawClickableText('linkedin', curNavX, y, 7.2, CONTACT.linkedin, cSubtle, cDot);
-
-  // 1. ABOUT
-  drawSectionHeader('About', 'bio');
-  const aboutLines = [
-    "I'm an engineer by choice, mostly because I actually care about how things work underneath.",
-    "Most software is way slower and messier than it needs to be, so I like building things that",
-    "stay fast and don't hide what they're doing. I'm doing the same with deep learning, putting",
-    "together neural networks from scratch along with the low-level systems that run them."
-  ];
-  for (const line of aboutLines) {
-    page.drawText(line, { x: left, y, size: 7.2, font, color: cSubtle });
-    y -= 10.5;
-  }
-
-  // 2. EXPERIENCE
-  drawSectionHeader('Experience', '2021 mobile · 2024–present independent systems & contract');
-
   function wrapLines(text, maxWidth, fontSize) {
     const words = text.split(/\s+/);
     const lines = [];
@@ -346,136 +301,58 @@ export async function generateResumePdf() {
     return lines;
   }
 
-  function drawExperienceEntry({ tag, period, role, repos, orgs, stack, impact }) {
-    page.drawText(`[ ${tag} ]`, { x: left, y, size: 7.8, font: fontBold, color: cText });
-    const periodW = font.widthOfTextAtSize(period, 7.2);
-    page.drawText(period, { x: right - periodW, y, size: 7.2, font, color: cMuted });
-    y -= 11.5;
-
-    const valueX = left + 48;
-    const maxValueW = right - valueX;
-
-    if (role) {
-      page.drawText('role:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      page.drawText(role, { x: valueX, y, size: 7.2, font, color: cText });
-      y -= 10.5;
-    }
-
-    if (repos && Array.isArray(repos)) {
-      page.drawText('repos:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      let curX = valueX;
-      for (let i = 0; i < repos.length; i++) {
-        const repo = repos[i];
-        curX += drawClickableText(repo.name, curX, y, 7.2, repo.url, cPine, cDot);
-
-        if (i < repos.length - 1) {
-          page.drawText(' · ', { x: curX, y, size: 7.2, font, color: cMuted });
-          curX += font.widthOfTextAtSize(' · ', 7.2);
-        }
-      }
-      y -= 10.5;
-    }
-
-    if (orgs) {
-      page.drawText('orgs:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      page.drawText(orgs, { x: valueX, y, size: 7.2, font, color: cText });
-      y -= 10.5;
-    }
-
-    if (stack) {
-      page.drawText('stack:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      for (const line of wrapLines(stack, maxValueW, 7.2)) {
-        page.drawText(line, { x: valueX, y, size: 7.2, font, color: cSubtle });
-        y -= 10.5;
-      }
-    }
-
-    if (impact) {
-      page.drawText('impact:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      for (const line of wrapLines(impact, maxValueW, 7.2)) {
-        page.drawText(line, { x: valueX, y, size: 7.2, font, color: cSubtle });
-        y -= 10.5;
-      }
-    }
-    y -= 3.5;
-  }
-
-  const pid7Repos = [
-    { name: 'turbofox', url: 'https://github.com/pid7-org/turbofox' },
-    { name: 'ashwa', url: 'https://github.com/pid7-org/ashwa' },
-    { name: 'turbo_crc', url: 'https://github.com/pid7-org/turbo_crc' },
-    { name: 'frozen-core', url: 'https://github.com/pid7-org/frozen-core' },
-    { name: 'kosa', url: 'https://github.com/pid7-org/kosa' }
-  ];
-
-  drawExperienceEntry({
-    tag: 'Independent Software Engineer — pid7-org & Contract',
-    period: 'Jul 2024 – Present',
-    role: 'Author & Maintainer (pid7-org) · Independent Contractor',
-    repos: pid7Repos,
-    stack: 'Rust · AVX2 SIMD · Lock-Free Concurrency · Memory-Mapped I/O · TypeScript',
-    impact:
-      'Designed and built low-level systems software from scratch, including a lock-free concurrent KV engine (turbofox) with memory-mapped persistence and explicit sync barriers, plus AVX2 SIMD search and CRC32C crates. Alongside systems work, deliver end-to-end web and mobile contract builds for clients.'
-  });
-
-  drawExperienceEntry({
-    tag: 'Internships — Mobile Engineering',
-    period: 'Nov 2021 – Apr 2024 (9 mos total)',
-    orgs: 'Multiple Early-Stage Startups',
-    stack: 'Flutter · Dart · Android · REST APIs',
-    impact:
-      'Built 0-to-1 MVP mobile applications from scratch across multiple short college stints, owning app architecture, state management, and API integration.'
-  });
-
-  // 3. PROJECTS
-  drawSectionHeader('Projects', 'featured projects across orgs & personal');
-  const featuredProjects = [
-    {
-      name: 'turbofox',
-      url: 'https://github.com/pid7-org/turbofox',
-      desc: 'Embedded concurrent KV storage engine with memory-mapped persistence & lock-free index'
-    },
-    {
-      name: 'ashwa',
-      url: 'https://github.com/pid7-org/ashwa',
-      desc: 'Hardware accelerated routines for single substring search using AVX2 SIMD intrinsics'
-    },
-    {
-      name: 'turbo_crc',
-      url: 'https://github.com/pid7-org/turbo_crc',
-      desc: 'Hardware accelerated CRC32C checksum calculation using dedicated CPU instructions'
-    },
-    {
-      name: 'shyena',
-      url: 'https://github.com/adityamotale/shyena',
-      desc: 'Keyboard-first automation launcher & transient PowerShell runtime for Windows'
-    }
-  ];
-
-  for (const proj of featuredProjects) {
-    const nameW = drawClickableText(proj.name, left, y, 7.2, proj.url, cPine, cDot, true);
-    page.drawText(` — ${proj.desc}`, {
-      x: left + nameW,
-      y,
-      size: 7.2,
-      font,
-      color: cSubtle
-    });
+  // 1. ABOUT
+  y = logoBaseline - 12;
+  drawSectionHeader('About', 'bio');
+  const aboutText =
+    "I'm an engineer by choice, mostly because I actually care about how things work underneath. " +
+    "Most software is way slower and messier than it needs to be, so I like building things that " +
+    "stay fast and don't hide what they're doing. I'm doing the same with deep learning, putting " +
+    "together neural networks from scratch along with the low-level systems that run them.";
+  for (const line of wrapLines(aboutText, right - left, 7.2)) {
+    page.drawText(line, { x: left, y, size: 7.2, font, color: cSubtle });
     y -= 10.5;
   }
 
-  // 4. WRITING (Top 5 posts matching homepage including pid7 posts)
-  drawSectionHeader('Writing', 'recent posts');
-  const writingList = await getRecentWritingList(5);
+  // 2. CONTACT
+  drawSectionHeader('Contact', 'reach & profiles');
+  const contactCol1 = left;
+  const contactCol2 = left + 265;
+  const contactValOffset = 44;
 
-  for (const post of writingList) {
-    drawClickableText(post.title, left, y, 7.2, post.url, cText, cDot);
-    const dateW = font.widthOfTextAtSize(post.dateStr, 7.2);
-    page.drawText(post.dateStr, { x: right - dateW, y, size: 7.2, font, color: cMuted });
-    y -= 10.5;
-  }
+  // Row 1: email (left) & github (right)
+  page.drawText('email:', { x: contactCol1, y, size: 7.2, font, color: cSubtle });
+  drawClickableText(CONTACT.email, contactCol1 + contactValOffset, y, 7.2, `mailto:${CONTACT.email}`, cText, cDot);
 
-  // 5. TELEMETRY (3x2 Grid matching homepage structure)
+  page.drawText('github:', { x: contactCol2, y, size: 7.2, font, color: cSubtle });
+  drawClickableText('@adityamotale', contactCol2 + contactValOffset, y, 7.2, CONTACT.github, cText, cDot);
+  y -= 11;
+
+  // Row 2: phone (left) & twitter (right)
+  page.drawText('phone:', { x: contactCol1, y, size: 7.2, font, color: cSubtle });
+  drawClickableText(
+    CONTACT.phone,
+    contactCol1 + contactValOffset,
+    y,
+    7.2,
+    `tel:${CONTACT.phone.replace(/[\s-]/g, '')}`,
+    cText,
+    cDot
+  );
+
+  page.drawText('twitter:', { x: contactCol2, y, size: 7.2, font, color: cSubtle });
+  drawClickableText('@arctic_byte', contactCol2 + contactValOffset, y, 7.2, CONTACT.twitter, cText, cDot);
+  y -= 11;
+
+  // Row 3: site (left) & linkedin (right)
+  page.drawText('site:', { x: contactCol1, y, size: 7.2, font, color: cSubtle });
+  drawClickableText('adii.fyi', contactCol1 + contactValOffset, y, 7.2, CONTACT.site, cText, cDot);
+
+  page.drawText('linkedin:', { x: contactCol2, y, size: 7.2, font, color: cSubtle });
+  drawClickableText('in/aditya-motale', contactCol2 + contactValOffset, y, 7.2, CONTACT.linkedin, cText, cDot);
+  y -= 10.5;
+
+  // 3. TELEMETRY (3x2 Grid matching homepage structure)
   drawSectionHeader('Telemetry', 'metrics');
 
   const formatCompact = (num) => {
@@ -583,8 +460,9 @@ export async function generateResumePdf() {
   page.drawText(totalReposStr, { x: col2X + 44, y, size: 7.2, font: fontBold, color: cText });
   const reposW = fontBold.widthOfTextAtSize(totalReposStr, 7.2);
   page.drawText(` (${repoParts.join(' · ')})`, { x: col2X + 44 + reposW, y, size: 7.2, font, color: cMuted });
+  y -= 10.5;
 
-  // 6. EDUCATION
+  // 4. EDUCATION
   drawSectionHeader('Education', 'degree & background');
   const eduCol1 = left;
   const eduCol2 = left + 265;
@@ -601,6 +479,139 @@ export async function generateResumePdf() {
 
   page.drawText('inst:', { x: eduCol2, y, size: 7.2, font, color: cSubtle });
   page.drawText('Marathwada Inst. of Technology', { x: eduCol2 + 44, y, size: 7.2, font, color: cText });
+  y -= 10.5;
+
+  // 5. WRITING (Top 5 posts matching homepage including pid7 posts)
+  drawSectionHeader('Writing', 'recent posts');
+  const writingList = await getRecentWritingList(5);
+
+  for (const post of writingList) {
+    drawClickableText(post.title, left, y, 7.2, post.url, cText, cDot);
+    const dateW = font.widthOfTextAtSize(post.dateStr, 7.2);
+    page.drawText(post.dateStr, { x: right - dateW, y, size: 7.2, font, color: cMuted });
+    y -= 10.5;
+  }
+
+  // 6. EXPERIENCE
+  drawSectionHeader('Experience', '2021 mobile · 2024–present independent systems & contract');
+
+  function drawExperienceEntry({ tag, period, role, repos, orgs, stack, impact }) {
+    page.drawText(`[ ${tag} ]`, { x: left, y, size: 7.8, font: fontBold, color: cText });
+    const periodW = font.widthOfTextAtSize(period, 7.2);
+    page.drawText(period, { x: right - periodW, y, size: 7.2, font, color: cMuted });
+    y -= 11.5;
+
+    const valueX = left + 48;
+    const maxValueW = right - valueX;
+
+    if (role) {
+      page.drawText('role:', { x: left + 10, y, size: 7.2, font, color: cMuted });
+      page.drawText(role, { x: valueX, y, size: 7.2, font, color: cText });
+      y -= 10.5;
+    }
+
+    if (repos && Array.isArray(repos)) {
+      page.drawText('repos:', { x: left + 10, y, size: 7.2, font, color: cMuted });
+      let curX = valueX;
+      for (let i = 0; i < repos.length; i++) {
+        const repo = repos[i];
+        curX += drawClickableText(repo.name, curX, y, 7.2, repo.url, cPine, cDot);
+
+        if (i < repos.length - 1) {
+          page.drawText(' · ', { x: curX, y, size: 7.2, font, color: cMuted });
+          curX += font.widthOfTextAtSize(' · ', 7.2);
+        }
+      }
+      y -= 10.5;
+    }
+
+    if (orgs) {
+      page.drawText('orgs:', { x: left + 10, y, size: 7.2, font, color: cMuted });
+      page.drawText(orgs, { x: valueX, y, size: 7.2, font, color: cText });
+      y -= 10.5;
+    }
+
+    if (stack) {
+      page.drawText('stack:', { x: left + 10, y, size: 7.2, font, color: cMuted });
+      for (const line of wrapLines(stack, maxValueW, 7.2)) {
+        page.drawText(line, { x: valueX, y, size: 7.2, font, color: cSubtle });
+        y -= 10.5;
+      }
+    }
+
+    if (impact) {
+      page.drawText('impact:', { x: left + 10, y, size: 7.2, font, color: cMuted });
+      for (const line of wrapLines(impact, maxValueW, 7.2)) {
+        page.drawText(line, { x: valueX, y, size: 7.2, font, color: cSubtle });
+        y -= 10.5;
+      }
+    }
+    y -= 3.5;
+  }
+
+  const pid7Repos = [
+    { name: 'turbofox', url: 'https://github.com/pid7-org/turbofox' },
+    { name: 'ashwa', url: 'https://github.com/pid7-org/ashwa' },
+    { name: 'turbo_crc', url: 'https://github.com/pid7-org/turbo_crc' },
+    { name: 'frozen-core', url: 'https://github.com/pid7-org/frozen-core' },
+    { name: 'kosa', url: 'https://github.com/pid7-org/kosa' }
+  ];
+
+  drawExperienceEntry({
+    tag: 'Independent Software Engineer — pid7-org & Contract',
+    period: 'Jul 2024 – Present',
+    role: 'Author & Maintainer (pid7-org) · Independent Contractor',
+    repos: pid7Repos,
+    stack: 'Rust · AVX2 SIMD · Lock-Free Concurrency · Memory-Mapped I/O · TypeScript',
+    impact:
+      'Designed and built low-level systems software from scratch, including a lock-free concurrent KV engine (turbofox) with memory-mapped persistence and explicit sync barriers, plus AVX2 SIMD search and CRC32C crates. Alongside systems work, deliver end-to-end web and mobile contract builds for clients.'
+  });
+
+  drawExperienceEntry({
+    tag: 'Internships — Mobile Engineering',
+    period: 'Nov 2021 – Apr 2024 (9 mos total)',
+    orgs: 'Multiple Early-Stage Startups',
+    stack: 'Flutter · Dart · Android · REST APIs',
+    impact:
+      'Built 0-to-1 MVP mobile applications from scratch across multiple short college stints, owning app architecture, state management, and API integration.'
+  });
+
+  // 7. PROJECTS
+  drawSectionHeader('Projects', 'featured projects across orgs & personal');
+  const featuredProjects = [
+    {
+      name: 'turbofox',
+      url: 'https://github.com/pid7-org/turbofox',
+      desc: 'Embedded concurrent KV storage engine with memory-mapped persistence & lock-free index'
+    },
+    {
+      name: 'ashwa',
+      url: 'https://github.com/pid7-org/ashwa',
+      desc: 'Hardware accelerated routines for single substring search using AVX2 SIMD intrinsics'
+    },
+    {
+      name: 'turbo_crc',
+      url: 'https://github.com/pid7-org/turbo_crc',
+      desc: 'Hardware accelerated CRC32C checksum calculation using dedicated CPU instructions'
+    },
+    {
+      name: 'shyena',
+      url: 'https://github.com/adityamotale/shyena',
+      desc: 'Keyboard-first automation launcher & transient PowerShell runtime for Windows'
+    }
+  ];
+
+  for (const proj of featuredProjects) {
+    const nameW = drawClickableText(proj.name, left, y, 7.2, proj.url, cPine, cDot, true);
+    page.drawText(` — ${proj.desc}`, {
+      x: left + nameW,
+      y,
+      size: 7.2,
+      font,
+      color: cSubtle
+    });
+    y -= 10.5;
+  }
 
   return await doc.save();
 }
