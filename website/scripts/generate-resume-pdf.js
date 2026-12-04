@@ -316,9 +316,10 @@ export async function generateResumePdf() {
   // 1. ABOUT
   drawSectionHeader('About', 'bio');
   const aboutLines = [
-    "An engineer by choice. It bugs me how slow and messy most software is, so I build things the way",
-    "they should work: fast, without the bloat, and knowing what's actually going on underneath.",
-    "Right now, building embedded storage engines and speeding up mundane routines using SIMD."
+    "I'm an engineer by choice, mostly because I actually care about how things work underneath.",
+    "Most software is way slower and messier than it needs to be, so I like building things that",
+    "stay fast and don't hide what they're doing. I'm doing the same with deep learning, putting",
+    "together neural networks from scratch along with the low-level systems that run them."
   ];
   for (const line of aboutLines) {
     page.drawText(line, { x: left, y, size: 7.2, font, color: cSubtle });
