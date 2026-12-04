@@ -497,21 +497,29 @@ export async function generateResumePdf() {
   const currentStreak = streaks.current_streak_days ?? 12;
   const longestStreak = streaks.longest_streak_days ?? 112;
 
-  // Languages
-  const languages = stats.languages || [];
-  const getLangPct = (name, fallback) => {
-    const found = languages.find((l) => l.name === name);
-    return found ? Math.round(found.percentage) : fallback;
+  // Languages (dynamic top 3 from stats.languages)
+  const LANG_ABBR = {
+    TypeScript: 'TS',
+    JavaScript: 'JS',
+    Assembly: 'Asm',
   };
-  const rustPct = getLangPct('Rust', 73);
-  const cPct = getLangPct('C', 7);
-  const tsPct = getLangPct('TypeScript', 8);
-  const asmPct = getLangPct('Assembly', 4);
+  const topLanguages = [...(stats.languages || [])]
+    .sort((a, b) => (b.percentage ?? 0) - (a.percentage ?? 0) || (b.loc ?? 0) - (a.loc ?? 0))
+    .slice(0, 3)
+    .map((l) => ({
+      label: LANG_ABBR[l.name] ?? l.name,
+      pct: Math.round(l.percentage),
+    }));
+  const primaryLang = topLanguages[0];
+  const secondaryLangs = topLanguages.slice(1);
 
-  // Repositories
-  const reposContributed = stats.repositories_contributed_to?.length || stats.repositories?.total || 53;
-  const reposPublic = stats.repositories?.public ?? 18;
-  const reposPrivate = stats.repositories?.private ?? 10;
+  // Repositories (own/org/oss breakdown from stats.categories)
+  const personalRepos = stats.categories?.personal?.repositories_count ?? 0;
+  const orgRepos = stats.categories?.organization?.repositories_count ?? 0;
+  const ossRepos = stats.categories?.external_oss?.repositories_count ?? 0;
+  const totalTrackedRepos = personalRepos + orgRepos + ossRepos;
+  const repoParts = [`${personalRepos} own`, `${orgRepos} org`];
+  if (ossRepos > 0) repoParts.push(`${ossRepos} oss`);
 
   const col1X = left;
   const col2X = left + 265;
@@ -544,16 +552,25 @@ export async function generateResumePdf() {
 
   // Row 3: stack (left) & repos (right)
   page.drawText('stack:', { x: col1X, y, size: 7.2, font, color: cSubtle });
-  page.drawText(`Rust ${rustPct}%`, { x: col1X + 44, y, size: 7.2, font: fontBold, color: cText });
-  const rustW = fontBold.widthOfTextAtSize(`Rust ${rustPct}%`, 7.2);
-  page.drawText(' · ', { x: col1X + 44 + rustW, y, size: 7.2, font, color: cMuted });
-  const dotW2 = font.widthOfTextAtSize(' · ', 7.2);
-  page.drawText(`TS ${tsPct}% · C ${cPct}% · Asm ${asmPct}%`, { x: col1X + 44 + rustW + dotW2, y, size: 7.2, font, color: cSubtle });
+  if (primaryLang) {
+    const primaryText = `${primaryLang.label} ${primaryLang.pct}%`;
+    page.drawText(primaryText, { x: col1X + 44, y, size: 7.2, font: fontBold, color: cText });
+    if (secondaryLangs.length > 0) {
+      const primaryW = fontBold.widthOfTextAtSize(primaryText, 7.2);
+      page.drawText(' · ', { x: col1X + 44 + primaryW, y, size: 7.2, font, color: cMuted });
+      const dotW2 = font.widthOfTextAtSize(' · ', 7.2);
+      const secText = secondaryLangs.map((l) => `${l.label} ${l.pct}%`).join(' · ');
+      page.drawText(secText, { x: col1X + 44 + primaryW + dotW2, y, size: 7.2, font, color: cSubtle });
+    }
+  } else {
+    page.drawText('--', { x: col1X + 44, y, size: 7.2, font, color: cMuted });
+  }
 
   page.drawText('repos:', { x: col2X, y, size: 7.2, font, color: cSubtle });
-  page.drawText(`${reposContributed} tracked`, { x: col2X + 44, y, size: 7.2, font: fontBold, color: cText });
-  const reposW = fontBold.widthOfTextAtSize(`${reposContributed} tracked`, 7.2);
-  page.drawText(` (${reposPublic} pub · ${reposPrivate} pri)`, { x: col2X + 44 + reposW, y, size: 7.2, font, color: cMuted });
+  const totalReposStr = `${totalTrackedRepos}`;
+  page.drawText(totalReposStr, { x: col2X + 44, y, size: 7.2, font: fontBold, color: cText });
+  const reposW = fontBold.widthOfTextAtSize(totalReposStr, 7.2);
+  page.drawText(` (${repoParts.join(' · ')})`, { x: col2X + 44 + reposW, y, size: 7.2, font, color: cMuted });
 
   // 6. EDUCATION
   drawSectionHeader('Education', 'degree & background');

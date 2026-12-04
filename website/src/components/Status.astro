@@ -38,7 +38,7 @@ const topLanguages = [...(stats.languages || [])]
     (a, b) =>
       (b.percentage ?? 0) - (a.percentage ?? 0) || (b.loc ?? 0) - (a.loc ?? 0)
   )
-  .slice(0, 4)
+  .slice(0, 3)
   .map((l) => ({
     label: LANG_ABBR[l.name] ?? l.name,
     pct: Math.round(l.percentage),
@@ -202,13 +202,13 @@ const totalTrackedRepos = personalRepos + orgRepos + ossRepos;
           <span class="text-rp-subtle w-14 shrink-0">stack:</span>
           {primaryLang ? (
             <>
-              <span class="text-rp-text font-medium">
+              <span class="text-rp-text font-medium whitespace-nowrap shrink-0">
                 {primaryLang.label} {primaryLang.pct}%
               </span>
               {secondaryLangs.length > 0 && (
                 <>
-                  <span class="text-rp-muted">·</span>
-                  <span class="truncate">
+                  <span class="text-rp-muted shrink-0">·</span>
+                  <span class="whitespace-nowrap truncate">
                     {secondaryLangs
                       .map((l) => `${l.label} ${l.pct}%`)
                       .join(' · ')}
@@ -235,11 +235,11 @@ const totalTrackedRepos = personalRepos + orgRepos + ossRepos;
             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
           </svg>
           <span class="text-rp-subtle w-14 shrink-0">repos:</span>
-          <span class="text-rp-text font-medium">
-            {totalTrackedRepos} tracked
+          <span class="text-rp-text font-medium whitespace-nowrap shrink-0">
+            {totalTrackedRepos}
           </span>
-          <span class="text-rp-muted text-[11px]">
-            ({personalRepos} personal · {orgRepos} org
+          <span class="text-rp-muted text-[11px] whitespace-nowrap truncate">
+            ({personalRepos} own · {orgRepos} org
             {ossRepos > 0 ? ` · ${ossRepos} oss` : ''})
           </span>
         </div>
