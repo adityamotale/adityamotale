@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T00:50:51.268Z",
+  "generated_at": "2026-12-04T03:26:32.866Z",
   "period": {
     "from": "2021-01-01T00:00:00Z",
     "to": "2026-11-23T18:10:17.928Z"
@@ -11,14 +11,14 @@
   "categories": {
     "personal": {
       "repositories_count": 29,
-      "commits": 2972,
+      "commits": 2989,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 1612984,
-      "deletions": 995631,
-      "net_lines": 617353,
-      "total_contributions": 2972
+      "additions": 1615400,
+      "deletions": 996149,
+      "net_lines": 619251,
+      "total_contributions": 2989
     },
     "organization": {
       "repositories_count": 21,
@@ -44,8 +44,8 @@
     }
   },
   "contributions": {
-    "total": 5227,
-    "commits": 4992,
+    "total": 5244,
+    "commits": 5009,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 93,
@@ -53,9 +53,9 @@
     "private": 0
   },
   "lines_of_code": {
-    "total_additions": 1947065,
-    "total_deletions": 1172504,
-    "net_lines": 774561
+    "total_additions": 1949481,
+    "total_deletions": 1173022,
+    "net_lines": 776459
   },
   "repositories": {
     "total": 28,
@@ -89,8 +89,8 @@
     {
       "name": "Rust",
       "color": "#dea584",
-      "loc": 1212657,
-      "percentage": 62.3
+      "loc": 1215073,
+      "percentage": 62.4
     },
     {
       "name": "TypeScript",
@@ -156,7 +156,7 @@
       "name": "CSS",
       "color": "#663399",
       "loc": 12660,
-      "percentage": 0.7
+      "percentage": 0.6
     },
     {
       "name": "Shell",
@@ -987,6 +987,35 @@
       "latest_release": null
     },
     {
+      "repository": "adityamotale/manas",
+      "tier": "personal",
+      "is_private": false,
+      "is_fork": false,
+      "is_archived": false,
+      "description": null,
+      "commits": 38,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 4854,
+      "deletions": 1037,
+      "net_lines": 3817,
+      "total_contributions": 38,
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "bytes": 45,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "Rust",
+        "color": "#dea584"
+      },
+      "latest_release": null
+    },
+    {
       "repository": "adityamotale/raven",
       "tier": "personal",
       "is_private": false,
@@ -1234,35 +1263,6 @@
       "primary_language": {
         "name": "HTML",
         "color": "#e34c26"
-      },
-      "latest_release": null
-    },
-    {
-      "repository": "adityamotale/manas",
-      "tier": "personal",
-      "is_private": false,
-      "is_fork": false,
-      "is_archived": false,
-      "description": null,
-      "commits": 21,
-      "pull_requests": 0,
-      "issues": 0,
-      "reviews": 0,
-      "additions": 2438,
-      "deletions": 519,
-      "net_lines": 1919,
-      "total_contributions": 21,
-      "languages": [
-        {
-          "name": "Rust",
-          "color": "#dea584",
-          "bytes": 45,
-          "percentage": 0
-        }
-      ],
-      "primary_language": {
-        "name": "Rust",
-        "color": "#dea584"
       },
       "latest_release": null
     },
@@ -2893,11 +2893,11 @@
         "from": "2026-12-01T00:00:00Z",
         "to": "2026-12-01T23:59:59Z"
       },
-      "commits": 80,
+      "commits": 97,
       "lines_of_code": {
-        "total_additions": 7242,
-        "total_deletions": 5187,
-        "net_lines": 2055
+        "total_additions": 9658,
+        "total_deletions": 5705,
+        "net_lines": 3953
       },
       "pull_requests": {
         "total": 0,
@@ -2971,8 +2971,8 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-11-26T00:00:00Z",
-      "to": "2026-12-03T23:59:59Z"
+      "from": "2026-11-27T00:00:00Z",
+      "to": "2026-12-04T23:59:59Z"
     },
     "commits": 17,
     "lines_of_code": {
