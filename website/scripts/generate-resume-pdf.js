@@ -327,23 +327,43 @@ export async function generateResumePdf() {
   }
 
   // 2. EXPERIENCE
-  drawSectionHeader('Experience', '2021 -> mobile · 2024 -> web & tooling · now -> systems');
+  drawSectionHeader('Experience', '2021 mobile · 2024–present independent systems & contract');
 
-  function drawExperienceEntry({ tag, period, role, repos, orgs, stack, impact, impact2 }) {
+  function wrapLines(text, maxWidth, fontSize) {
+    const words = text.split(/\s+/);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const candidate = current ? `${current} ${word}` : word;
+      if (font.widthOfTextAtSize(candidate, fontSize) <= maxWidth) {
+        current = candidate;
+      } else {
+        if (current) lines.push(current);
+        current = word;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function drawExperienceEntry({ tag, period, role, repos, orgs, stack, impact }) {
     page.drawText(`[ ${tag} ]`, { x: left, y, size: 7.8, font: fontBold, color: cText });
     const periodW = font.widthOfTextAtSize(period, 7.2);
     page.drawText(period, { x: right - periodW, y, size: 7.2, font, color: cMuted });
     y -= 11.5;
 
+    const valueX = left + 48;
+    const maxValueW = right - valueX;
+
     if (role) {
       page.drawText('role:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      page.drawText(role, { x: left + 48, y, size: 7.2, font, color: cText });
+      page.drawText(role, { x: valueX, y, size: 7.2, font, color: cText });
       y -= 10.5;
     }
 
     if (repos && Array.isArray(repos)) {
       page.drawText('repos:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      let curX = left + 48;
+      let curX = valueX;
       for (let i = 0; i < repos.length; i++) {
         const repo = repos[i];
         curX += drawClickableText(repo.name, curX, y, 7.2, repo.url, cPine, cDot);
@@ -358,25 +378,24 @@ export async function generateResumePdf() {
 
     if (orgs) {
       page.drawText('orgs:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      page.drawText(orgs, { x: left + 48, y, size: 7.2, font, color: cText });
+      page.drawText(orgs, { x: valueX, y, size: 7.2, font, color: cText });
       y -= 10.5;
     }
 
     if (stack) {
       page.drawText('stack:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      page.drawText(stack, { x: left + 48, y, size: 7.2, font, color: cSubtle });
-      y -= 10.5;
+      for (const line of wrapLines(stack, maxValueW, 7.2)) {
+        page.drawText(line, { x: valueX, y, size: 7.2, font, color: cSubtle });
+        y -= 10.5;
+      }
     }
 
     if (impact) {
       page.drawText('impact:', { x: left + 10, y, size: 7.2, font, color: cMuted });
-      page.drawText(impact, { x: left + 48, y, size: 7.2, font, color: cSubtle });
-      y -= 10.5;
-    }
-
-    if (impact2) {
-      page.drawText(impact2, { x: left + 48, y, size: 7.2, font, color: cSubtle });
-      y -= 10.5;
+      for (const line of wrapLines(impact, maxValueW, 7.2)) {
+        page.drawText(line, { x: valueX, y, size: 7.2, font, color: cSubtle });
+        y -= 10.5;
+      }
     }
     y -= 3.5;
   }
@@ -390,30 +409,22 @@ export async function generateResumePdf() {
   ];
 
   drawExperienceEntry({
-    tag: 'Systems Engineering · pid7-org',
-    period: 'Sep 2024 — Present',
-    role: 'Core Contributor · Systems Architecture & Implementation',
+    tag: 'Independent Software Engineer — pid7-org & Contract',
+    period: 'Jul 2024 – Present',
+    role: 'Author & Maintainer (pid7-org) · Independent Contractor',
     repos: pid7Repos,
-    stack: 'Core: Rust · SIMD | Concurrency: Lock-Free | Storage: Memory-Mapped I/O',
-    impact: 'Shipped a lock-free concurrent KV engine with memory-mapped I/O and explicit sync barriers;',
-    impact2: 'production SIMD paths prioritize deterministic latency and memory efficiency'
+    stack: 'Rust · AVX2 SIMD · Lock-Free Concurrency · Memory-Mapped I/O · TypeScript',
+    impact:
+      'Designed and built low-level systems software from scratch, including a lock-free concurrent KV engine (turbofox) with memory-mapped persistence and explicit sync barriers, plus AVX2 SIMD search and CRC32C crates. Alongside systems work, deliver end-to-end web and mobile contract builds for clients.'
   });
 
   drawExperienceEntry({
-    tag: 'Freelance & Contract · Web & Tooling',
-    period: 'Jul 2024 — Present',
-    role: 'Full-Stack Developer & Tooling Engineer · 3 Clients',
-    stack: 'Frontend: Astro · TypeScript | Backend: Microservices | Tooling: VS Code API',
-    impact: 'Delivered transactional email service and event-ticketing platform end to end;',
-    impact2: 'built VS Code extensions for internal developer workflows across client projects'
-  });
-
-  drawExperienceEntry({
-    tag: 'Internships · Mobile Engineering',
-    period: 'Nov 2021 — Apr 2024 · 9 mos total',
-    orgs: 'kraftbase (1 mo) · Rojgary (5 mos) · FOLKDevelopers (3 mos)',
-    stack: 'Flutter · Dart · Reactive State Management · REST APIs',
-    impact: 'Built MVP mobile apps for clients from scratch, refactored codebases & enhanced reliability'
+    tag: 'Internships — Mobile Engineering',
+    period: 'Nov 2021 – Apr 2024 (9 mos total)',
+    orgs: 'Multiple Early-Stage Startups',
+    stack: 'Flutter · Dart · Android · REST APIs',
+    impact:
+      'Built 0-to-1 MVP mobile applications from scratch across multiple short college stints, owning app architecture, state management, and API integration.'
   });
 
   // 3. PROJECTS
