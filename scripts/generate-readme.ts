@@ -11,6 +11,7 @@ interface RepoStat {
   is_private?: boolean;
   is_fork?: boolean;
   description?: string;
+  has_banner?: boolean;
   primary_language?: {
     name: string;
     color?: string;
@@ -57,6 +58,7 @@ interface ReleaseItem {
   title?: string;
   published_at?: string;
   url?: string;
+  has_banner?: boolean;
 }
 
 interface YearlyContribution {
@@ -849,13 +851,6 @@ export async function generateReadme(
 
   const stats: GithubStats = JSON.parse(readFileSync(statsPath, "utf-8"));
 
-  const BANNER_REPOS = new Set([
-    "pid7-org/turbofox",
-    "pid7-org/ashwa",
-    "adityamotale/shyena",
-    "pid7-org/turbo_crc",
-  ]);
-
   const FALLBACK_DESCRIPTIONS: Record<string, string> = {
     "pid7-org/ashwa":
       "Hardware accelerated routines for single substring search",
@@ -864,9 +859,8 @@ export async function generateReadme(
   };
 
   const projects = (stats.repositories_contributed_to || [])
-    .filter((r) => !r.is_private && BANNER_REPOS.has(r.repository))
+    .filter((r) => !r.is_private && r.has_banner !== false)
     .sort((a, b) => (b.total_contributions || 0) - (a.total_contributions || 0))
-    .slice(0, 1)
     .map((r) => {
       const [owner, name] = r.repository.split("/");
       const description =
@@ -880,7 +874,8 @@ export async function generateReadme(
         language: r.primary_language?.name || "Rust",
         languageColor: r.primary_language?.color || "#dea584",
         url: `https://github.com/${r.repository}`,
-        bannerUrl: `https://raw.githubusercontent.com/${r.repository}/master/assets/banner.png`,
+        bannerUrl: `https://raw.githubusercontent.com/${r.repository}/HEAD/assets/banner.png`,
+        hasBanner: r.has_banner,
       };
     });
 
@@ -936,14 +931,14 @@ export async function generateReadme(
     );
   }
 
-  const latestRelease = (stats.releases || []).find((rel) =>
-    BANNER_REPOS.has(rel.repo),
-  );
   let latestReleaseBlock = "";
-  if (latestRelease) {
+  for (const latestRelease of stats.releases || []) {
     const repoInfo = stats.repositories_contributed_to?.find(
       (r) => r.repository === latestRelease.repo,
     );
+    const hasBanner = latestRelease.has_banner ?? repoInfo?.has_banner;
+    if (hasBanner === false) continue;
+
     const releaseDesc =
       repoInfo?.description ||
       latestRelease.title ||
@@ -951,7 +946,7 @@ export async function generateReadme(
     const formattedReleaseDate = formatReleaseDate(latestRelease.published_at);
     const releaseRepoShort =
       latestRelease.repo.split("/")[1] || latestRelease.repo;
-    const releaseBannerUrl = `https://raw.githubusercontent.com/${latestRelease.repo}/master/assets/banner.png`;
+    const releaseBannerUrl = `https://raw.githubusercontent.com/${latestRelease.repo}/HEAD/assets/banner.png`;
     const releaseUrl =
       latestRelease.url ||
       `https://github.com/${latestRelease.repo}/releases/tag/${latestRelease.tag_name}`;
@@ -979,12 +974,13 @@ export async function generateReadme(
       latestReleaseBlock = `<a id="latest-release"></a>
 
 <a href="${releaseUrl}"><img src="./assets/latest-release.svg" width="100%" alt="${cardAlt}" /></a>`;
+      break;
     }
   }
 
   let projectsBlock = "";
-  if (projects[0]) {
-    const project = projects[0];
+  for (const project of projects) {
+    if (project.hasBanner === false) continue;
     const bannerDataUri = await fetchBannerDataUri(
       project.bannerUrl,
       fetchImpl,
@@ -999,6 +995,7 @@ export async function generateReadme(
       }
       const alt = escapeXml(`${project.name} top project`);
       projectsBlock = `<a href="${project.url}"><img src="./assets/top-project.svg" width="100%" alt="${alt}" /></a>`;
+      break;
     }
   }
 
