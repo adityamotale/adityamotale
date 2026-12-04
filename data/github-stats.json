@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-03T16:20:54.395Z",
+  "generated_at": "2026-12-04T10:26:34.670Z",
   "period": {
     "from": "2021-01-01T00:00:00Z",
-    "to": "2026-12-03T16:18:05.052Z"
+    "to": "2026-12-04T10:26:11.025Z"
   },
   "user": {
     "login": "adityamotale",
@@ -11,14 +11,14 @@
   "categories": {
     "personal": {
       "repositories_count": 29,
-      "commits": 1398,
+      "commits": 1417,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 1275520,
-      "deletions": 730617,
-      "net_lines": 544903,
-      "total_contributions": 1398
+      "additions": 1278281,
+      "deletions": 731918,
+      "net_lines": 546363,
+      "total_contributions": 1417
     },
     "organization": {
       "repositories_count": 21,
@@ -44,18 +44,18 @@
     }
   },
   "contributions": {
-    "total": 3748,
-    "commits": 3420,
+    "total": 3767,
+    "commits": 3439,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 93,
-    "public": 3420,
+    "public": 3439,
     "private": 2217
   },
   "lines_of_code": {
-    "total_additions": 1609601,
-    "total_deletions": 907490,
-    "net_lines": 702111
+    "total_additions": 1612362,
+    "total_deletions": 908791,
+    "net_lines": 703571
   },
   "repositories": {
     "total": 29,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 2,
-    "active_days_count": 1041,
-    "total_days_in_period": 2163,
-    "activity_rate_percentage": 48.13,
+    "current_streak_days": 4,
+    "active_days_count": 1044,
+    "total_days_in_period": 2164,
+    "activity_rate_percentage": 48.24,
     "busiest_day": {
       "date": "2026-11-19",
       "count": 53
@@ -90,13 +90,13 @@
       "name": "Rust",
       "color": "#dea584",
       "loc": 1162095,
-      "percentage": 72.2
+      "percentage": 72.1
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "loc": 131675,
-      "percentage": 8.2
+      "loc": 133361,
+      "percentage": 8.3
     },
     {
       "name": "Assembly",
@@ -113,7 +113,7 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "loc": 48238,
+      "loc": 48430,
       "percentage": 3
     },
     {
@@ -125,8 +125,8 @@
     {
       "name": "Astro",
       "color": "#ff5a03",
-      "loc": 31153,
-      "percentage": 1.9
+      "loc": 31964,
+      "percentage": 2
     },
     {
       "name": "C",
@@ -149,7 +149,7 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "loc": 8293,
+      "loc": 8305,
       "percentage": 0.5
     },
     {
@@ -167,7 +167,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "loc": 5764,
+      "loc": 5826,
       "percentage": 0.4
     },
     {
@@ -438,6 +438,65 @@
       "latest_release": null
     },
     {
+      "repository": "adityamotale/adityamotale",
+      "tier": "personal",
+      "is_private": false,
+      "is_fork": false,
+      "is_archived": false,
+      "description": "Portfolio website",
+      "commits": 209,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 58521,
+      "deletions": 33457,
+      "net_lines": 25064,
+      "total_contributions": 209,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "bytes": 208087,
+          "percentage": 0
+        },
+        {
+          "name": "Astro",
+          "color": "#ff5a03",
+          "bytes": 100134,
+          "percentage": 0
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "bytes": 23679,
+          "percentage": 0
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "bytes": 7556,
+          "percentage": 0
+        },
+        {
+          "name": "Shell",
+          "color": "#89e051",
+          "bytes": 1401,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "latest_release": {
+        "tag_name": "v0.4.1",
+        "title": "Release of v0.4.1",
+        "published_at": "2026-11-25T18:19:15Z",
+        "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.1"
+      },
+      "has_banner": false
+    },
+    {
       "repository": "pid7-org/website",
       "tier": "organization",
       "is_private": false,
@@ -483,64 +542,6 @@
         "color": "#3178c6"
       },
       "latest_release": null
-    },
-    {
-      "repository": "adityamotale/adityamotale",
-      "tier": "personal",
-      "is_private": false,
-      "is_fork": false,
-      "is_archived": false,
-      "description": "Portfolio website",
-      "commits": 190,
-      "pull_requests": 0,
-      "issues": 0,
-      "reviews": 0,
-      "additions": 55760,
-      "deletions": 32156,
-      "net_lines": 23604,
-      "total_contributions": 190,
-      "languages": [
-        {
-          "name": "TypeScript",
-          "color": "#3178c6",
-          "bytes": 208087,
-          "percentage": 0
-        },
-        {
-          "name": "Astro",
-          "color": "#ff5a03",
-          "bytes": 100134,
-          "percentage": 0
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "bytes": 23679,
-          "percentage": 0
-        },
-        {
-          "name": "CSS",
-          "color": "#663399",
-          "bytes": 7556,
-          "percentage": 0
-        },
-        {
-          "name": "Shell",
-          "color": "#89e051",
-          "bytes": 1401,
-          "percentage": 0
-        }
-      ],
-      "primary_language": {
-        "name": "TypeScript",
-        "color": "#3178c6"
-      },
-      "latest_release": {
-        "tag_name": "v0.4.1",
-        "title": "Release of v0.4.1",
-        "published_at": "2026-11-25T18:19:15Z",
-        "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.1"
-      }
     },
     {
       "repository": "adityamotale/thehraav",
@@ -2495,49 +2496,56 @@
       "tag_name": "v0.4.1",
       "title": "Release of v0.4.1",
       "published_at": "2026-11-25T18:19:15Z",
-      "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.1"
+      "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.1",
+      "has_banner": false
     },
     {
       "repo": "adityamotale/shyena",
       "tag_name": "v0.0.102",
       "title": "v0.0.102",
       "published_at": "2026-11-20T14:52:47Z",
-      "url": "https://github.com/adityamotale/shyena/releases/tag/v0.0.102"
+      "url": "https://github.com/adityamotale/shyena/releases/tag/v0.0.102",
+      "has_banner": true
     },
     {
       "repo": "pid7-org/turbofox",
       "tag_name": "v0.0.301",
       "title": "Release v0.0.301",
       "published_at": "2026-11-08T18:07:46Z",
-      "url": "https://github.com/pid7-org/turbofox/releases/tag/v0.0.301"
+      "url": "https://github.com/pid7-org/turbofox/releases/tag/v0.0.301",
+      "has_banner": true
     },
     {
       "repo": "adityamotale/asm_db",
       "tag_name": "v0.0.1",
       "title": "Release v0.0.1",
       "published_at": "2025-04-27T13:34:24Z",
-      "url": "https://github.com/adityamotale/asm_db/releases/tag/v0.0.1"
+      "url": "https://github.com/adityamotale/asm_db/releases/tag/v0.0.1",
+      "has_banner": false
     },
     {
       "repo": "adityamotale/raven",
       "tag_name": "v0.0.1",
       "title": "Release v0.0.1",
       "published_at": "2025-04-18T19:41:39Z",
-      "url": "https://github.com/adityamotale/raven/releases/tag/v0.0.1"
+      "url": "https://github.com/adityamotale/raven/releases/tag/v0.0.1",
+      "has_banner": false
     },
     {
       "repo": "adityamotale/paw",
       "tag_name": "v-0.0.4",
       "title": "v-0.0.4",
       "published_at": "2024-04-08T12:29:01Z",
-      "url": "https://github.com/adityamotale/paw/releases/tag/v-0.0.4"
+      "url": "https://github.com/adityamotale/paw/releases/tag/v-0.0.4",
+      "has_banner": false
     },
     {
       "repo": "adityamotale/bharat_city_connect",
       "tag_name": "v-0.1.0",
       "title": "v-0.1.0",
       "published_at": "2024-02-06T14:40:29Z",
-      "url": "https://github.com/adityamotale/bharat_city_connect/releases/tag/v-0.1.0"
+      "url": "https://github.com/adityamotale/bharat_city_connect/releases/tag/v-0.1.0",
+      "has_banner": false
     }
   ],
   "monthly_history": [
@@ -2896,20 +2904,20 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-03T16:18:05.052Z"
+        "to": "2026-12-04T10:26:11.025Z"
       },
-      "commits": 18,
+      "commits": 37,
       "lines_of_code": {
-        "total_additions": 8472,
-        "total_deletions": 4776,
-        "net_lines": 3696
+        "total_additions": 11233,
+        "total_deletions": 6077,
+        "net_lines": 5156
       },
       "pull_requests": {
         "total": 1,
         "merged": 1,
         "closed_unmerged": 0,
         "open": 0,
-        "merge_rate_percentage": 97.4
+        "merge_rate_percentage": 100
       },
       "repositories": {
         "total": 6,
@@ -2918,11 +2926,11 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 2,
-        "current_streak_days": 2,
-        "active_days_count": 2,
-        "total_days_in_period": 3,
-        "activity_rate_percentage": 66.67,
+        "longest_streak_days": 4,
+        "current_streak_days": 4,
+        "active_days_count": 4,
+        "total_days_in_period": 4,
+        "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-02",
           "count": 13
@@ -2964,14 +2972,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-11-22T00:00:00Z",
-      "to": "2026-11-28T23:59:59Z"
+      "from": "2026-11-27T00:00:00Z",
+      "to": "2026-12-04T10:26:11.025Z"
     },
-    "commits": 124,
+    "commits": 36,
     "lines_of_code": {
-      "total_additions": 58360,
-      "total_deletions": 32903,
-      "net_lines": 25457
+      "total_additions": 5177,
+      "total_deletions": 1819,
+      "net_lines": 3358
     },
     "pull_requests": {
       "total": 0,
@@ -2981,40 +2989,58 @@
       "merge_rate_percentage": 0
     },
     "repositories": {
-      "total": 3,
+      "total": 2,
       "public": 2,
       "private": 0,
-      "org": 2
+      "org": 0
     },
     "streaks_and_consistency": {
       "longest_streak_days": 4,
-      "current_streak_days": 0,
+      "current_streak_days": 4,
       "active_days_count": 4,
-      "total_days_in_period": 7,
-      "activity_rate_percentage": 57.14,
+      "total_days_in_period": 8,
+      "activity_rate_percentage": 50,
       "busiest_day": {
-        "date": "2026-11-24",
-        "count": 53
+        "date": "2026-12-02",
+        "count": 13
       }
     },
     "languages": [
       {
         "name": "Rust",
         "color": "#dea584",
-        "loc": 1162095,
-        "percentage": 72.2
+        "loc": 2416,
+        "percentage": 46.7
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 131675,
-        "percentage": 8.2
+        "loc": 1686,
+        "percentage": 32.6
       },
       {
-        "name": "Assembly",
-        "color": "#6E4C13",
-        "loc": 63958,
-        "percentage": 4
+        "name": "Astro",
+        "color": "#ff5a03",
+        "loc": 811,
+        "percentage": 15.7
+      },
+      {
+        "name": "JavaScript",
+        "color": "#f1e05a",
+        "loc": 192,
+        "percentage": 3.7
+      },
+      {
+        "name": "CSS",
+        "color": "#663399",
+        "loc": 61,
+        "percentage": 1.2
+      },
+      {
+        "name": "Shell",
+        "color": "#89e051",
+        "loc": 11,
+        "percentage": 0.2
       }
     ]
   },
@@ -5153,7 +5179,7 @@
     },
     {
       "year": 2026,
-      "total": 2605,
+      "total": 2624,
       "weeks": [
         2,
         26,
@@ -5203,7 +5229,7 @@
         2283,
         2437,
         2587,
-        2605
+        2614
       ],
       "days": [
         2,
@@ -5345,7 +5371,7 @@
         515,
         515,
         523,
-        523,
+        524,
         533,
         541,
         541,
@@ -5542,7 +5568,8 @@
         2587,
         2592,
         2605,
-        2605
+        2614,
+        2624
       ]
     }
   ]
