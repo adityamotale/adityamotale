@@ -1,42 +1,53 @@
 ---
 import stats from '../../../data/github-stats.json';
 
-const BANNER_REPOS = new Set([
-  'pid7-org/turbofox',
-  'pid7-org/ashwa',
-  'adityamotale/shyena',
-  'pid7-org/turbo_crc',
-]);
-
 const FALLBACK_DESCRIPTIONS: Record<string, string> = {
   'pid7-org/ashwa': 'Hardware accelerated routines for single substring search',
   'pid7-org/turbo_crc':
     'Hardware accelerated implementation of CRC32C for computing 32-bit cyclic redundancy check (CRC)',
 };
 
-const projects = (stats.repositories_contributed_to || [])
-  .filter(
-    (r) =>
-      !r.is_private && ((r as any).has_banner || BANNER_REPOS.has(r.repository))
-  )
-  .sort((a, b) => (b.total_contributions || 0) - (a.total_contributions || 0))
-  .slice(0, 4)
-  .map((r) => {
-    const [owner, name] = r.repository.split('/');
-    const description =
-      r.description || FALLBACK_DESCRIPTIONS[r.repository] || '';
-    return {
-      repo: r.repository,
-      owner,
-      name: name || r.repository,
-      description,
-      contributions: r.total_contributions,
-      language: r.primary_language?.name,
-      languageColor: r.primary_language?.color,
-      url: `https://github.com/${r.repository}`,
-      bannerUrl: `https://raw.githubusercontent.com/${r.repository}/main/assets/banner.png`,
-    };
-  });
+const hasBanner = async (repo: string, flag?: boolean): Promise<boolean> => {
+  if (typeof flag === 'boolean') return flag;
+  try {
+    const res = await fetch(
+      `https://raw.githubusercontent.com/${repo}/HEAD/assets/banner.png`,
+      { method: 'HEAD', signal: AbortSignal.timeout(5000) }
+    );
+    return res.ok;
+  } catch {
+    return false;
+  }
+};
+
+const sortedPublicRepos = (stats.repositories_contributed_to || [])
+  .filter((r) => !r.is_private && (r as any).has_banner !== false)
+  .sort((a, b) => (b.total_contributions || 0) - (a.total_contributions || 0));
+
+const selectedRepos: typeof sortedPublicRepos = [];
+for (const r of sortedPublicRepos) {
+  if (await hasBanner(r.repository, (r as any).has_banner)) {
+    selectedRepos.push(r);
+    if (selectedRepos.length >= 4) break;
+  }
+}
+
+const projects = selectedRepos.map((r) => {
+  const [owner, name] = r.repository.split('/');
+  const description =
+    r.description || FALLBACK_DESCRIPTIONS[r.repository] || '';
+  return {
+    repo: r.repository,
+    owner,
+    name: name || r.repository,
+    description,
+    contributions: r.total_contributions,
+    language: r.primary_language?.name,
+    languageColor: r.primary_language?.color,
+    url: `https://github.com/${r.repository}`,
+    bannerUrl: `https://raw.githubusercontent.com/${r.repository}/HEAD/assets/banner.png`,
+  };
+});
 ---
 
 {projects.length > 0 && (

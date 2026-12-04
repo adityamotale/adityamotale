@@ -1,7 +1,31 @@
 ---
 import stats from '../../../data/github-stats.json';
 
-const latestRelease = (stats.releases || [])[0];
+const hasBanner = async (repo: string, flag?: boolean): Promise<boolean> => {
+  if (typeof flag === 'boolean') return flag;
+  try {
+    const res = await fetch(
+      `https://raw.githubusercontent.com/${repo}/HEAD/assets/banner.png`,
+      { method: 'HEAD', signal: AbortSignal.timeout(5000) }
+    );
+    return res.ok;
+  } catch {
+    return false;
+  }
+};
+
+let latestRelease: (typeof stats.releases)[number] | undefined;
+for (const rel of stats.releases || []) {
+  const info = stats.repositories_contributed_to?.find(
+    (r) => r.repository === rel.repo
+  );
+  const flag = (rel as any).has_banner ?? (info as any)?.has_banner;
+  if (await hasBanner(rel.repo, flag)) {
+    latestRelease = rel;
+    break;
+  }
+}
+
 const repoName = latestRelease?.repo || '';
 const repoShortName = repoName.split('/')[1] || repoName;
 const tagName = latestRelease?.tag_name || '';
@@ -36,7 +60,7 @@ const formatDate = (isoStr?: string) => {
 
 const formattedDate = formatDate(publishedAt);
 const bannerUrl = repoName
-  ? `https://raw.githubusercontent.com/${repoName}/main/assets/banner.png`
+  ? `https://raw.githubusercontent.com/${repoName}/HEAD/assets/banner.png`
   : '';
 ---
 
