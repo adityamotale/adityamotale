@@ -307,8 +307,8 @@ export async function generateResumePdf() {
   const aboutText =
     "I'm an engineer by choice, mostly because I actually care about how things work underneath. " +
     "Most software is way slower and messier than it needs to be, so I like building things that " +
-    "stay fast and don't hide what they're doing. I'm doing the same with deep learning, putting " +
-    "together neural networks from scratch along with the low-level systems that run them.";
+    "stay fast and don't hide what they're doing. The better you understand what's underneath, " +
+    "the more you get out of AI. And that gap is only getting wider.";
   for (const line of wrapLines(aboutText, right - left, 7.2)) {
     page.drawText(line, { x: left, y, size: 7.2, font, color: cSubtle });
     y -= 10.5;
