@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T10:26:34.670Z",
+  "generated_at": "2026-12-05T10:59:40.103Z",
   "period": {
     "from": "2021-01-01T00:00:00Z",
-    "to": "2026-12-04T10:26:11.025Z"
+    "to": "2026-12-05T10:59:27.432Z"
   },
   "user": {
     "login": "adityamotale",
@@ -11,14 +11,14 @@
   "categories": {
     "personal": {
       "repositories_count": 29,
-      "commits": 1417,
+      "commits": 1436,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 1278281,
-      "deletions": 731918,
-      "net_lines": 546363,
-      "total_contributions": 1417
+      "additions": 1279074,
+      "deletions": 732267,
+      "net_lines": 546807,
+      "total_contributions": 1436
     },
     "organization": {
       "repositories_count": 21,
@@ -44,18 +44,18 @@
     }
   },
   "contributions": {
-    "total": 3767,
-    "commits": 3439,
+    "total": 3786,
+    "commits": 3458,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 93,
-    "public": 3439,
+    "public": 3458,
     "private": 2217
   },
   "lines_of_code": {
-    "total_additions": 1612362,
-    "total_deletions": 908791,
-    "net_lines": 703571
+    "total_additions": 1613155,
+    "total_deletions": 909140,
+    "net_lines": 704015
   },
   "repositories": {
     "total": 29,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 4,
-    "active_days_count": 1044,
-    "total_days_in_period": 2164,
-    "activity_rate_percentage": 48.24,
+    "current_streak_days": 5,
+    "active_days_count": 1045,
+    "total_days_in_period": 2165,
+    "activity_rate_percentage": 48.27,
     "busiest_day": {
       "date": "2026-11-19",
       "count": 53
@@ -89,13 +89,13 @@
     {
       "name": "Rust",
       "color": "#dea584",
-      "loc": 1162095,
+      "loc": 1162855,
       "percentage": 72.1
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "loc": 133361,
+      "loc": 133381,
       "percentage": 8.3
     },
     {
@@ -113,7 +113,7 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "loc": 48430,
+      "loc": 48432,
       "percentage": 3
     },
     {
@@ -125,7 +125,7 @@
     {
       "name": "Astro",
       "color": "#ff5a03",
-      "loc": 31964,
+      "loc": 31973,
       "percentage": 2
     },
     {
@@ -409,49 +409,20 @@
       "latest_release": null
     },
     {
-      "repository": "adityamotale/ocelot",
-      "tier": "personal",
-      "is_private": true,
-      "is_fork": false,
-      "is_archived": false,
-      "description": "SIMD™ powered PRNG lib.",
-      "commits": 215,
-      "pull_requests": 0,
-      "issues": 0,
-      "reviews": 0,
-      "additions": 15498,
-      "deletions": 15245,
-      "net_lines": 253,
-      "total_contributions": 215,
-      "languages": [
-        {
-          "name": "Rust",
-          "color": "#dea584",
-          "bytes": 19,
-          "percentage": 0
-        }
-      ],
-      "primary_language": {
-        "name": "Rust",
-        "color": "#dea584"
-      },
-      "latest_release": null
-    },
-    {
       "repository": "adityamotale/adityamotale",
       "tier": "personal",
       "is_private": false,
       "is_fork": false,
       "is_archived": false,
       "description": "Portfolio website",
-      "commits": 209,
+      "commits": 223,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 58521,
-      "deletions": 33457,
-      "net_lines": 25064,
-      "total_contributions": 209,
+      "additions": 58554,
+      "deletions": 33675,
+      "net_lines": 24879,
+      "total_contributions": 223,
       "languages": [
         {
           "name": "TypeScript",
@@ -489,12 +460,41 @@
         "color": "#3178c6"
       },
       "latest_release": {
-        "tag_name": "v0.4.1",
-        "title": "Release of v0.4.1",
-        "published_at": "2026-11-25T18:19:15Z",
-        "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.1"
+        "tag_name": "v0.4.3",
+        "title": "Release of v0.4.3",
+        "published_at": "2026-12-05T02:46:21Z",
+        "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.3"
       },
       "has_banner": false
+    },
+    {
+      "repository": "adityamotale/ocelot",
+      "tier": "personal",
+      "is_private": true,
+      "is_fork": false,
+      "is_archived": false,
+      "description": "SIMD™ powered PRNG lib.",
+      "commits": 215,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 15498,
+      "deletions": 15245,
+      "net_lines": 253,
+      "total_contributions": 215,
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "bytes": 19,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "Rust",
+        "color": "#dea584"
+      },
+      "latest_release": null
     },
     {
       "repository": "pid7-org/website",
@@ -1239,6 +1239,36 @@
       "latest_release": null
     },
     {
+      "repository": "adityamotale/manas",
+      "tier": "personal",
+      "is_private": false,
+      "is_fork": false,
+      "is_archived": false,
+      "description": null,
+      "commits": 22,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 3176,
+      "deletions": 649,
+      "net_lines": 2527,
+      "total_contributions": 22,
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "bytes": 39092,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "Rust",
+        "color": "#dea584"
+      },
+      "latest_release": null,
+      "has_banner": false
+    },
+    {
       "repository": "adityamotale/ssmm_erp",
       "tier": "personal",
       "is_private": true,
@@ -1440,35 +1470,6 @@
           "name": "Shell",
           "color": "#89e051",
           "bytes": 184,
-          "percentage": 0
-        }
-      ],
-      "primary_language": {
-        "name": "Rust",
-        "color": "#dea584"
-      },
-      "latest_release": null
-    },
-    {
-      "repository": "adityamotale/manas",
-      "tier": "personal",
-      "is_private": false,
-      "is_fork": false,
-      "is_archived": false,
-      "description": null,
-      "commits": 17,
-      "pull_requests": 0,
-      "issues": 0,
-      "reviews": 0,
-      "additions": 2416,
-      "deletions": 518,
-      "net_lines": 1898,
-      "total_contributions": 17,
-      "languages": [
-        {
-          "name": "Rust",
-          "color": "#dea584",
-          "bytes": 39092,
           "percentage": 0
         }
       ],
@@ -2493,6 +2494,14 @@
   "releases": [
     {
       "repo": "adityamotale/adityamotale",
+      "tag_name": "v0.4.3",
+      "title": "Release of v0.4.3",
+      "published_at": "2026-12-05T02:46:21Z",
+      "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.3",
+      "has_banner": false
+    },
+    {
+      "repo": "adityamotale/adityamotale",
       "tag_name": "v0.4.1",
       "title": "Release of v0.4.1",
       "published_at": "2026-11-25T18:19:15Z",
@@ -2904,13 +2913,13 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-04T10:26:11.025Z"
+        "to": "2026-12-05T10:59:27.432Z"
       },
-      "commits": 37,
+      "commits": 56,
       "lines_of_code": {
-        "total_additions": 11233,
-        "total_deletions": 6077,
-        "net_lines": 5156
+        "total_additions": 12026,
+        "total_deletions": 6426,
+        "net_lines": 5600
       },
       "pull_requests": {
         "total": 1,
@@ -2926,10 +2935,10 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 4,
-        "current_streak_days": 4,
-        "active_days_count": 4,
-        "total_days_in_period": 4,
+        "longest_streak_days": 5,
+        "current_streak_days": 5,
+        "active_days_count": 5,
+        "total_days_in_period": 5,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-02",
@@ -2972,14 +2981,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-11-27T00:00:00Z",
-      "to": "2026-12-04T10:26:11.025Z"
+      "from": "2026-11-28T00:00:00Z",
+      "to": "2026-12-05T10:59:27.432Z"
     },
-    "commits": 36,
+    "commits": 45,
     "lines_of_code": {
-      "total_additions": 5177,
-      "total_deletions": 1819,
-      "net_lines": 3358
+      "total_additions": 5970,
+      "total_deletions": 2168,
+      "net_lines": 3802
     },
     "pull_requests": {
       "total": 0,
@@ -2995,11 +3004,11 @@
       "org": 0
     },
     "streaks_and_consistency": {
-      "longest_streak_days": 4,
-      "current_streak_days": 4,
-      "active_days_count": 4,
+      "longest_streak_days": 5,
+      "current_streak_days": 5,
+      "active_days_count": 5,
       "total_days_in_period": 8,
-      "activity_rate_percentage": 50,
+      "activity_rate_percentage": 62.5,
       "busiest_day": {
         "date": "2026-12-02",
         "count": 13
@@ -3009,32 +3018,32 @@
       {
         "name": "Rust",
         "color": "#dea584",
-        "loc": 2416,
-        "percentage": 46.7
+        "loc": 3176,
+        "percentage": 53.2
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 1686,
-        "percentage": 32.6
+        "loc": 1730,
+        "percentage": 29
       },
       {
         "name": "Astro",
         "color": "#ff5a03",
-        "loc": 811,
-        "percentage": 15.7
+        "loc": 804,
+        "percentage": 13.5
       },
       {
         "name": "JavaScript",
         "color": "#f1e05a",
         "loc": 192,
-        "percentage": 3.7
+        "percentage": 3.2
       },
       {
         "name": "CSS",
         "color": "#663399",
-        "loc": 61,
-        "percentage": 1.2
+        "loc": 58,
+        "percentage": 1
       },
       {
         "name": "Shell",
@@ -5179,7 +5188,7 @@
     },
     {
       "year": 2026,
-      "total": 2624,
+      "total": 2633,
       "weeks": [
         2,
         26,
@@ -5569,7 +5578,8 @@
         2592,
         2605,
         2614,
-        2624
+        2625,
+        2633
       ]
     }
   ]
