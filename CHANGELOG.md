@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.3] - 2026-12-05
+
+- updated about bio text across the website and resume PDF
+
 ## [0.4.2] - 2026-12-04
 
 - new blog post (003)
