@@ -95,6 +95,8 @@ async function getRecentWritingList(limit = 5) {
     const files = fs.readdirSync(blogsDir).filter((f) => f.endsWith('.md'));
     for (const f of files) {
       const raw = fs.readFileSync(path.join(blogsDir, f), 'utf-8');
+      const publishedMatch = raw.match(/^published:\s*(.*)$/m);
+      if (publishedMatch && publishedMatch[1].trim().toLowerCase() === 'false') continue;
       const titleMatch = raw.match(/^title:\s*(.*)$/m);
       const slugMatch = raw.match(/^slug:\s*(.*)$/m);
       const dateMatch = raw.match(/^created:\s*(.*)$/m);
