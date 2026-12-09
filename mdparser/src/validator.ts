@@ -137,7 +137,8 @@ export function validateBlogPost(
   if (
     /@desc\b/i.test(post.html) &&
     !post.html.includes('class="code-desc"') &&
-    !post.html.includes('class="table-desc"')
+    !post.html.includes('class="table-desc"') &&
+    !post.html.includes('class="custom-embed-desc"')
   ) {
     errors.push({
       file: filename,

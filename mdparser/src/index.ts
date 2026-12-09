@@ -442,6 +442,45 @@ export async function processCustomBlocks(content: string): Promise<string> {
 
     const blockText = lines.join("\n").trim();
 
+    const embedIdx = lines.findIndex((l) => /^@embed\b/i.test(l.trim()));
+    if (embedIdx !== -1) {
+      const escapeAttr = (value: string) =>
+        value
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+
+      const embedUrl = lines[embedIdx]
+        .trim()
+        .replace(/^@embed\s*/i, "")
+        .trim();
+
+      let embedTitle = "Interactive demo";
+      let embedHeight = 480;
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        const titleMatch = trimmed.match(/^@title\s+(.+)$/i);
+        if (titleMatch) {
+          embedTitle = titleMatch[1].trim();
+        }
+        const heightMatch = trimmed.match(/^@height\s+(\d+(?:\.\d+)?)\s*$/i);
+        if (heightMatch) {
+          embedHeight = Math.round(Number(heightMatch[1]));
+        }
+      }
+
+      const descHtml = desc
+        ? `<figcaption class="custom-embed-desc font-mono italic text-[10px] leading-normal text-rp-muted border-t border-rp-highlight-med/40 pt-2 px-3.5 pb-2 bg-rp-surface/20">${parseSimpleMarkdownInline(desc)}</figcaption>`
+        : "";
+
+      return `<figure class="custom-embed-block my-6">
+      <iframe class="custom-embed-iframe w-full block" src="${escapeAttr(embedUrl)}" data-embed-base="${escapeAttr(embedUrl)}" title="${escapeAttr(embedTitle)}" height="${embedHeight}" style="height: ${embedHeight}px" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      ${descHtml}
+    </figure>\n\n`;
+    }
+
     const tableHtml = parseTableBlock(blockText, desc);
     if (tableHtml) {
       return `${tableHtml}\n\n`;
@@ -766,6 +805,7 @@ async function renderMarkdownBlocks(markdown: string): Promise<string> {
     if (!trimmed) return "";
     if (
       trimmed.startsWith("<div") ||
+      trimmed.startsWith("<figure") ||
       trimmed.startsWith("<table") ||
       trimmed.startsWith("<h1") ||
       trimmed.startsWith("<h2") ||

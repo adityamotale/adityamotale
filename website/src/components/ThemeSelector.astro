@@ -46,6 +46,10 @@
     if (labelEl) {
       labelEl.textContent = themeName;
     }
+
+    window.dispatchEvent(
+      new CustomEvent('themechange', { detail: { theme: themeName } })
+    );
   }
 
   function initThemeBtn() {

@@ -181,6 +181,42 @@ const jsonLd =
             : 'rose';
         document.documentElement.setAttribute('data-accent', accent);
       })();
+
+      function syncEmbedThemes(theme) {
+        const embeds = document.querySelectorAll('iframe[data-embed-base]');
+        embeds.forEach((iframe) => {
+          try {
+            const base = iframe.getAttribute('data-embed-base');
+            if (!base) return;
+            const url = new URL(base, window.location.href);
+            url.searchParams.set('theme', theme === 'dawn' ? 'light' : 'dark');
+            const nextSrc = url.toString();
+            if (nextSrc !== iframe.src) {
+              iframe.src = nextSrc;
+            }
+          } catch (err) {
+            /* ignore malformed embed URLs */
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        syncEmbedThemes(
+          document.documentElement.getAttribute('data-theme') || 'moon'
+        );
+      });
+
+      window.addEventListener('themechange', (event) => {
+        syncEmbedThemes(event.detail && event.detail.theme);
+      });
+
+      const themeObserver = new MutationObserver(() => {
+        syncEmbedThemes(document.documentElement.getAttribute('data-theme'));
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
     </script>
   </head>
   <body class="text-rp-text min-h-screen transition-colors duration-200 antialiased">

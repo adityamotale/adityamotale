@@ -317,6 +317,30 @@ html.theme-rp-dawn .shiki span {
   border-color: color-mix(in srgb, var(--rp-highlight-med) 30%, transparent);
 }
 
+/* Custom Embed Block (iframe directives) */
+.custom-embed-block {
+  border: 1px solid var(--rp-highlight-med);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  max-width: 100%;
+  background-color: color-mix(in srgb, var(--rp-surface) 60%, transparent);
+}
+
+.custom-embed-iframe {
+  width: 100%;
+  border: 0;
+  display: block;
+}
+
+.custom-embed-desc {
+  font-family: var(--font-mono);
+  font-style: italic;
+  color: var(--rp-muted);
+  border-top: 1px solid
+    color-mix(in srgb, var(--rp-highlight-med) 40%, transparent);
+  background-color: color-mix(in srgb, var(--rp-surface) 20%, transparent);
+}
+
 /* Mobile Responsive Touch & Overflow Safety */
 .code-body pre,
 .prose pre,
