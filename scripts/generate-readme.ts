@@ -242,6 +242,11 @@ function getBlogPosts(rootDir: string, limit = 5) {
     if (!frontmatterMatch) continue;
 
     const fm = frontmatterMatch[1];
+    const publishedMatch = fm.match(/^published:\s*(.+)$/m);
+    if (publishedMatch && publishedMatch[1].trim().toLowerCase() === "false") {
+      continue;
+    }
+
     const slugMatch = fm.match(/^slug:\s*(.+)$/m);
     const titleMatch = fm.match(/^title:\s*(.+)$/m);
     const createdMatch = fm.match(/^created:\s*(.+)$/m);
