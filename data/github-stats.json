@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T13:32:45.657Z",
+  "generated_at": "2026-12-09T15:14:53.476Z",
   "period": {
     "from": "2021-01-01T00:00:00Z",
-    "to": "2026-12-08T13:32:30.679Z"
+    "to": "2026-12-09T15:14:26.528Z"
   },
   "user": {
     "login": "adityamotale",
@@ -11,14 +11,14 @@
   "categories": {
     "personal": {
       "repositories_count": 29,
-      "commits": 1445,
+      "commits": 1459,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 1279079,
-      "deletions": 732268,
-      "net_lines": 546811,
-      "total_contributions": 1445
+      "additions": 1281467,
+      "deletions": 732373,
+      "net_lines": 549094,
+      "total_contributions": 1459
     },
     "organization": {
       "repositories_count": 21,
@@ -44,18 +44,18 @@
     }
   },
   "contributions": {
-    "total": 3795,
-    "commits": 3467,
+    "total": 3809,
+    "commits": 3481,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 93,
-    "public": 3467,
-    "private": 2518
+    "public": 3481,
+    "private": 2533
   },
   "lines_of_code": {
-    "total_additions": 1613160,
-    "total_deletions": 909141,
-    "net_lines": 704019
+    "total_additions": 1615548,
+    "total_deletions": 909246,
+    "net_lines": 706302
   },
   "repositories": {
     "total": 29,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 8,
-    "active_days_count": 1048,
-    "total_days_in_period": 2168,
-    "activity_rate_percentage": 48.34,
+    "current_streak_days": 9,
+    "active_days_count": 1049,
+    "total_days_in_period": 2169,
+    "activity_rate_percentage": 48.36,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -89,13 +89,13 @@
     {
       "name": "Rust",
       "color": "#dea584",
-      "loc": 1162855,
+      "loc": 1164828,
       "percentage": 72.1
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "loc": 133384,
+      "loc": 133637,
       "percentage": 8.3
     },
     {
@@ -113,7 +113,7 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "loc": 48433,
+      "loc": 48461,
       "percentage": 3
     },
     {
@@ -125,7 +125,7 @@
     {
       "name": "Astro",
       "color": "#ff5a03",
-      "loc": 31975,
+      "loc": 32097,
       "percentage": 2
     },
     {
@@ -149,7 +149,7 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "loc": 8305,
+      "loc": 8306,
       "percentage": 0.5
     },
     {
@@ -167,7 +167,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "loc": 5827,
+      "loc": 5836,
       "percentage": 0.4
     },
     {
@@ -415,14 +415,14 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Portfolio website",
-      "commits": 227,
+      "commits": 235,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 58559,
-      "deletions": 33676,
-      "net_lines": 24883,
-      "total_contributions": 227,
+      "additions": 58974,
+      "deletions": 33680,
+      "net_lines": 25294,
+      "total_contributions": 235,
       "languages": [
         {
           "name": "TypeScript",
@@ -1005,6 +1005,36 @@
       }
     },
     {
+      "repository": "adityamotale/manas",
+      "tier": "personal",
+      "is_private": false,
+      "is_fork": false,
+      "is_archived": false,
+      "description": null,
+      "commits": 33,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 5149,
+      "deletions": 750,
+      "net_lines": 4399,
+      "total_contributions": 33,
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "bytes": 39092,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "Rust",
+        "color": "#dea584"
+      },
+      "latest_release": null,
+      "has_banner": false
+    },
+    {
       "repository": "adityamotale/byte_lab",
       "tier": "personal",
       "is_private": false,
@@ -1138,36 +1168,6 @@
         "color": "#f1e05a"
       },
       "latest_release": null
-    },
-    {
-      "repository": "adityamotale/manas",
-      "tier": "personal",
-      "is_private": false,
-      "is_fork": false,
-      "is_archived": false,
-      "description": null,
-      "commits": 27,
-      "pull_requests": 0,
-      "issues": 0,
-      "reviews": 0,
-      "additions": 3176,
-      "deletions": 649,
-      "net_lines": 2527,
-      "total_contributions": 27,
-      "languages": [
-        {
-          "name": "Rust",
-          "color": "#dea584",
-          "bytes": 39092,
-          "percentage": 0
-        }
-      ],
-      "primary_language": {
-        "name": "Rust",
-        "color": "#dea584"
-      },
-      "latest_release": null,
-      "has_banner": false
     },
     {
       "repository": "adityamotale/asm_tuts",
@@ -2913,13 +2913,13 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-08T13:32:30.679Z"
+        "to": "2026-12-09T15:14:26.528Z"
       },
-      "commits": 65,
+      "commits": 79,
       "lines_of_code": {
-        "total_additions": 12031,
-        "total_deletions": 6427,
-        "net_lines": 5604
+        "total_additions": 14419,
+        "total_deletions": 6532,
+        "net_lines": 7887
       },
       "pull_requests": {
         "total": 1,
@@ -2935,10 +2935,10 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 8,
-        "current_streak_days": 8,
-        "active_days_count": 8,
-        "total_days_in_period": 8,
+        "longest_streak_days": 9,
+        "current_streak_days": 9,
+        "active_days_count": 9,
+        "total_days_in_period": 9,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-07",
@@ -2981,14 +2981,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-01T00:00:00Z",
-      "to": "2026-12-08T13:32:30.679Z"
+      "from": "2026-12-02T00:00:00Z",
+      "to": "2026-12-09T15:14:26.528Z"
     },
-    "commits": 46,
+    "commits": 56,
     "lines_of_code": {
-      "total_additions": 5975,
-      "total_deletions": 2169,
-      "net_lines": 3806
+      "total_additions": 8341,
+      "total_deletions": 2273,
+      "net_lines": 6068
     },
     "pull_requests": {
       "total": 0,
@@ -3018,38 +3018,44 @@
       {
         "name": "Rust",
         "color": "#dea584",
-        "loc": 3176,
-        "percentage": 53.2
+        "loc": 4022,
+        "percentage": 48.2
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 1733,
-        "percentage": 29
-      },
-      {
-        "name": "Astro",
-        "color": "#ff5a03",
-        "loc": 805,
-        "percentage": 13.5
+        "loc": 1991,
+        "percentage": 23.9
       },
       {
         "name": "JavaScript",
         "color": "#f1e05a",
-        "loc": 192,
-        "percentage": 3.2
+        "loc": 1259,
+        "percentage": 15.1
+      },
+      {
+        "name": "Astro",
+        "color": "#ff5a03",
+        "loc": 921,
+        "percentage": 11
       },
       {
         "name": "CSS",
         "color": "#663399",
-        "loc": 58,
-        "percentage": 1
+        "loc": 71,
+        "percentage": 0.9
+      },
+      {
+        "name": "HTML",
+        "color": "#e34c26",
+        "loc": 65,
+        "percentage": 0.8
       },
       {
         "name": "Shell",
         "color": "#89e051",
-        "loc": 11,
-        "percentage": 0.2
+        "loc": 12,
+        "percentage": 0.1
       }
     ]
   },
@@ -5188,7 +5194,7 @@
     },
     {
       "year": 2026,
-      "total": 2841,
+      "total": 2862,
       "weeks": [
         2,
         26,
@@ -5582,7 +5588,8 @@
         2634,
         2728,
         2833,
-        2841
+        2848,
+        2862
       ]
     }
   ]
