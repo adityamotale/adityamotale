@@ -82,6 +82,10 @@ export function parseFrontmatter(markdown: string): {
     ...(fields["description"]
       ? { description: fields["description"].trim() }
       : {}),
+    published:
+      fields["published"] === undefined
+        ? true
+        : fields["published"].trim().toLowerCase() === "true",
   };
 
   return { frontmatter, content };

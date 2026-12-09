@@ -5,6 +5,7 @@ export interface BlogFrontmatter {
   lastUpdated: string;
   tags: string[];
   description?: string;
+  published: boolean;
 }
 
 export interface GlossaryItem {

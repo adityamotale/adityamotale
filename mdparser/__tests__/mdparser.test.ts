@@ -121,7 +121,24 @@ describe("mdparser: Frontmatter Parsing", () => {
       "simd",
       "tables",
     ]);
+    assert.equal(frontmatter.published, true);
     assert.ok(content.startsWith("Welcome to this synthetic blog post"));
+  });
+
+  it("parses the published flag as a boolean", () => {
+    const draft = `---
+slug: draft-post
+published: false
+---
+Body text only`;
+    const live = `---
+slug: live-post
+published: true
+---
+Body text only`;
+
+    assert.equal(parseFrontmatter(draft).frontmatter.published, false);
+    assert.equal(parseFrontmatter(live).frontmatter.published, true);
   });
 
   it("falls back to default values when optional fields are missing", () => {
@@ -136,6 +153,7 @@ Body text only`;
     assert.equal(frontmatter.lastUpdated, "");
     assert.deepEqual(frontmatter.tags, []);
     assert.equal(frontmatter.description, undefined);
+    assert.equal(frontmatter.published, true);
     assert.equal(content, "Body text only");
   });
 
