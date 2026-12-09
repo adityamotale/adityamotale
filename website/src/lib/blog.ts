@@ -4,6 +4,19 @@ import path from 'node:path';
 import { parseMarkdownBlog } from 'mdparser';
 import type { ParsedBlogPost } from 'mdparser';
 
+const DEV_MODE = import.meta.env?.DEV === true;
+
+export function isPublished(post: ParsedBlogPost): boolean {
+  return post.frontmatter.published !== false;
+}
+
+export function filterPublishedPosts(
+  posts: ParsedBlogPost[],
+  includeUnpublished = false
+): ParsedBlogPost[] {
+  return includeUnpublished ? posts : posts.filter(isPublished);
+}
+
 export function getBlogDir(): string {
   const candidate1 = path.resolve(process.cwd(), 'blogs');
   const candidate2 = path.resolve(process.cwd(), '../blogs');
@@ -72,7 +85,9 @@ export function parseDateToTimestamp(dStr: string): number {
   return isNaN(t) ? 0 : t;
 }
 
-export async function getAllBlogPosts(): Promise<ParsedBlogPost[]> {
+export async function getAllBlogPosts(
+  includeUnpublished: boolean = DEV_MODE
+): Promise<ParsedBlogPost[]> {
   try {
     const blogDir = getBlogDir();
     const files = await fs.readdir(blogDir);
@@ -86,7 +101,7 @@ export async function getAllBlogPosts(): Promise<ParsedBlogPost[]> {
       posts.push(parsed);
     }
 
-    return posts.sort((a, b) => {
+    return filterPublishedPosts(posts, includeUnpublished).sort((a, b) => {
       return (
         parseDateToTimestamp(b.frontmatter.created) -
         parseDateToTimestamp(a.frontmatter.created)
