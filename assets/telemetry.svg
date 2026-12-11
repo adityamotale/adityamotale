@@ -30,8 +30,8 @@
     <g>
       <svg x="340" y="89" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d7827e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
       <text x="362" y="100" class="subtle" font-size="10">Activity &amp; Streaks</text>
-      <text x="362" y="116" class="text" font-size="12" font-weight="600">1,050d active</text>
-      <text x="362" y="130" class="muted" font-size="10">(10d current / 112d max)</text>
+      <text x="362" y="116" class="text" font-size="12" font-weight="600">1,051d active</text>
+      <text x="362" y="130" class="muted" font-size="10">(11d current / 112d max)</text>
     </g>
     <g>
       <svg x="0" y="137" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d7827e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
