@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-11T18:31:36.326Z",
+  "generated_at": "2026-12-12T17:09:19.327Z",
   "period": {
     "from": "2021-01-01T00:00:00Z",
-    "to": "2026-12-11T18:30:56.463Z"
+    "to": "2026-12-12T17:08:55.298Z"
   },
   "user": {
     "login": "adityamotale",
@@ -50,7 +50,7 @@
     "reviews": 1,
     "issues": 93,
     "public": 3495,
-    "private": 2665
+    "private": 2740
   },
   "lines_of_code": {
     "total_additions": 1615548,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 11,
-    "active_days_count": 1051,
-    "total_days_in_period": 2171,
-    "activity_rate_percentage": 48.41,
+    "current_streak_days": 12,
+    "active_days_count": 1052,
+    "total_days_in_period": 2172,
+    "activity_rate_percentage": 48.43,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -2913,7 +2913,7 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-11T18:30:56.463Z"
+        "to": "2026-12-12T17:08:55.298Z"
       },
       "commits": 93,
       "lines_of_code": {
@@ -2935,10 +2935,10 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 11,
-        "current_streak_days": 11,
-        "active_days_count": 11,
-        "total_days_in_period": 11,
+        "longest_streak_days": 12,
+        "current_streak_days": 12,
+        "active_days_count": 12,
+        "total_days_in_period": 12,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-07",
@@ -2981,14 +2981,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-04T00:00:00Z",
-      "to": "2026-12-11T18:30:56.463Z"
+      "from": "2026-12-05T00:00:00Z",
+      "to": "2026-12-12T17:08:55.298Z"
     },
-    "commits": 34,
+    "commits": 23,
     "lines_of_code": {
-      "total_additions": 5947,
-      "total_deletions": 1756,
-      "net_lines": 4191
+      "total_additions": 3170,
+      "total_deletions": 446,
+      "net_lines": 2724
     },
     "pull_requests": {
       "total": 0,
@@ -3019,43 +3019,43 @@
         "name": "Rust",
         "color": "#dea584",
         "loc": 2144,
-        "percentage": 36.1
-      },
-      {
-        "name": "TypeScript",
-        "color": "#3178c6",
-        "loc": 1991,
-        "percentage": 33.5
-      },
-      {
-        "name": "Astro",
-        "color": "#ff5a03",
-        "loc": 921,
-        "percentage": 15.5
+        "percentage": 67.6
       },
       {
         "name": "JavaScript",
         "color": "#f1e05a",
-        "loc": 773,
-        "percentage": 13
+        "loc": 584,
+        "percentage": 18.4
       },
       {
-        "name": "CSS",
-        "color": "#663399",
-        "loc": 71,
-        "percentage": 1.2
+        "name": "TypeScript",
+        "color": "#3178c6",
+        "loc": 271,
+        "percentage": 8.5
+      },
+      {
+        "name": "Astro",
+        "color": "#ff5a03",
+        "loc": 125,
+        "percentage": 4
       },
       {
         "name": "HTML",
         "color": "#e34c26",
         "loc": 34,
-        "percentage": 0.6
+        "percentage": 1.1
+      },
+      {
+        "name": "CSS",
+        "color": "#663399",
+        "loc": 10,
+        "percentage": 0.3
       },
       {
         "name": "Shell",
         "color": "#89e051",
-        "loc": 12,
-        "percentage": 0.2
+        "loc": 2,
+        "percentage": 0.1
       }
     ]
   },
@@ -5194,7 +5194,7 @@
     },
     {
       "year": 2026,
-      "total": 2962,
+      "total": 2973,
       "weeks": [
         2,
         26,
@@ -5592,7 +5592,8 @@
         2848,
         2864,
         2898,
-        2962
+        2962,
+        2973
       ]
     }
   ]
