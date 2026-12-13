@@ -137,6 +137,10 @@ body,
   }
 }
 
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
 /* Custom Typography (.prose) integration with JetBrains Mono (body), Instrument Serif (headings) & Rose Pine */
 .prose {
   font-family: var(--font-mono);
