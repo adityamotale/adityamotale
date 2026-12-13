@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import fsSync from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import {
   parseFrontmatter,
   parseMarkdownBlog,
@@ -511,6 +512,114 @@ Content 2`);
   });
 });
 
+describe("mdparser: Image Blocks and Blog-ID Links", () => {
+  const blogsDir = path.resolve(process.cwd(), "../blogs");
+  const publicDir = path.resolve(process.cwd(), "../website/public");
+  const ctx = { blogId: "004", blogsDir, publicDir };
+
+  const imagePost = (src: string) => `---
+slug: image-test
+title: Image Test
+created: 13-12-2026
+tags: test
+---
+<>
+![MLP diagram](${src})
+@desc MLP architecture diagram
+</>
+`;
+
+  it("renders a markdown image inside <> as a semantic figure with caption", async () => {
+    const parsed = await parseMarkdownBlog(
+      imagePost("/images/004-001.png"),
+      ctx,
+    );
+    assert.ok(parsed.html.includes('<figure class="custom-image-block'));
+    assert.ok(parsed.html.includes('src="/images/004-001.png"'));
+    assert.ok(parsed.html.includes('alt="MLP diagram"'));
+    assert.ok(parsed.html.includes('loading="lazy"'));
+    assert.ok(parsed.html.includes("<figcaption"));
+    assert.ok(parsed.html.includes("custom-image-desc"));
+    assert.ok(parsed.html.includes("MLP architecture diagram"));
+  });
+
+  it("throws a build-halting error for a missing image file", async () => {
+    await assert.rejects(
+      parseMarkdownBlog(imagePost("/images/004-999.png"), ctx),
+      /does not exist on disk/,
+    );
+  });
+
+  it("throws when the image filename blog ID does not match the current post", async () => {
+    await assert.rejects(
+      parseMarkdownBlog(imagePost("/images/003-001.png"), ctx),
+      /does not match the current blog ID '004'/,
+    );
+  });
+
+  it("throws when the image filename violates the naming convention", async () => {
+    await assert.rejects(
+      parseMarkdownBlog(imagePost("/images/diagram.png"), ctx),
+      /Expected \/images\/<blogId>-<imageSeq>\.png/,
+    );
+  });
+
+  it("resolves @blog:<id> to the canonical route while keeping the link text", async () => {
+    const post = `---
+slug: blog-link-test
+title: Blog Link Test
+created: 13-12-2026
+tags: test
+---
+See [previous matmul post](@blog:003).`;
+    const parsed = await parseMarkdownBlog(post, ctx);
+    assert.ok(
+      parsed.html.includes(
+        'href="/blog/optimizing-matmul-in-rust-from-naive-loops-to-blis/"',
+      ),
+    );
+    assert.ok(parsed.html.includes(">previous matmul post</a>"));
+    assert.ok(!parsed.html.includes("@blog:"));
+  });
+
+  it("throws a build-halting error for a non-existent @blog:<id> target", async () => {
+    const post = `---
+slug: broken-blog-link-test
+title: Broken Blog Link Test
+created: 13-12-2026
+tags: test
+---
+See [missing post](@blog:999).`;
+    await assert.rejects(
+      parseMarkdownBlog(post, ctx),
+      /no blog post '999\.md' exists/,
+    );
+  });
+
+  it("throws when the @blog:<id> target has no valid slug", async () => {
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "mdparser-blog-"));
+    try {
+      await fs.writeFile(
+        path.join(tempDir, "099.md"),
+        `---\ntitle: No Slug Post\ncreated: 13-12-2026\ntags: test\n---\nContent`,
+      );
+      const post = `---
+slug: no-slug-target-test
+title: No Slug Target Test
+created: 13-12-2026
+tags: test
+---
+See [no slug](@blog:099).`;
+      await assert.rejects(
+        parseMarkdownBlog(post, { ...ctx, blogsDir: tempDir }),
+        /missing or invalid slug/,
+      );
+    } finally {
+      await fs.rm(tempDir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("mdparser: Live Blog Integrity Suite (blogs/ directory)", () => {
   it("validates all live blog posts in blogs/ directory for formatting and structure", async () => {
     const blogsDir = path.resolve(process.cwd(), "../blogs");
@@ -534,7 +643,11 @@ describe("mdparser: Live Blog Integrity Suite (blogs/ directory)", () => {
     for (const file of mdFiles) {
       const filePath = path.join(targetDir, file);
       const raw = await fs.readFile(filePath, "utf-8");
-      const parsed = await parseMarkdownBlog(raw);
+      const parsed = await parseMarkdownBlog(raw, {
+        sourcePath: filePath,
+        blogsDir: targetDir,
+        publicDir: path.resolve(targetDir, "../website/public"),
+      });
       parsedPosts.push({ parsed, file });
     }
 

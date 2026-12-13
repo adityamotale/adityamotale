@@ -138,7 +138,8 @@ export function validateBlogPost(
     /@desc\b/i.test(post.html) &&
     !post.html.includes('class="code-desc"') &&
     !post.html.includes('class="table-desc"') &&
-    !post.html.includes('class="custom-embed-desc"')
+    !post.html.includes('class="custom-embed-desc"') &&
+    !post.html.includes("custom-image-desc")
   ) {
     errors.push({
       file: filename,

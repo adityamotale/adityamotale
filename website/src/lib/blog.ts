@@ -25,6 +25,20 @@ export function getBlogDir(): string {
   return candidate2;
 }
 
+export function getPublicDir(): string {
+  const blogDir = getBlogDir();
+  const candidates = [
+    path.resolve(process.cwd(), 'public'),
+    path.resolve(process.cwd(), 'website/public'),
+    path.resolve(blogDir, '../website/public'),
+    path.resolve(blogDir, '../public'),
+  ];
+  return (
+    candidates.find((candidate) => fsSync.existsSync(candidate)) ||
+    path.resolve(process.cwd(), 'public')
+  );
+}
+
 export function formatBlogDate(dateStr: string): string {
   if (!dateStr) return '';
   const parts = dateStr.split(/[-/]/);
@@ -88,28 +102,34 @@ export function parseDateToTimestamp(dStr: string): number {
 export async function getAllBlogPosts(
   includeUnpublished: boolean = DEV_MODE
 ): Promise<ParsedBlogPost[]> {
+  const blogDir = getBlogDir();
+  let files: string[];
   try {
-    const blogDir = getBlogDir();
-    const files = await fs.readdir(blogDir);
-    const mdFiles = files.filter((f) => f.endsWith('.md'));
-
-    const posts: ParsedBlogPost[] = [];
-    for (const file of mdFiles) {
-      const filePath = path.join(blogDir, file);
-      const rawContent = await fs.readFile(filePath, 'utf-8');
-      const parsed = await parseMarkdownBlog(rawContent);
-      posts.push(parsed);
-    }
-
-    return filterPublishedPosts(posts, includeUnpublished).sort((a, b) => {
-      return (
-        parseDateToTimestamp(b.frontmatter.created) -
-        parseDateToTimestamp(a.frontmatter.created)
-      );
-    });
+    files = await fs.readdir(blogDir);
   } catch {
     return [];
   }
+  const mdFiles = files.filter((f) => f.endsWith('.md'));
+  const publicDir = getPublicDir();
+
+  const posts: ParsedBlogPost[] = [];
+  for (const file of mdFiles) {
+    const filePath = path.join(blogDir, file);
+    const rawContent = await fs.readFile(filePath, 'utf-8');
+    const parsed = await parseMarkdownBlog(rawContent, {
+      sourcePath: filePath,
+      blogsDir: blogDir,
+      publicDir,
+    });
+    posts.push(parsed);
+  }
+
+  return filterPublishedPosts(posts, includeUnpublished).sort((a, b) => {
+    return (
+      parseDateToTimestamp(b.frontmatter.created) -
+      parseDateToTimestamp(a.frontmatter.created)
+    );
+  });
 }
 
 export interface WritingItem {

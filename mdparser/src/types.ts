@@ -38,6 +38,19 @@ export interface ParsedBlogPost {
   rawMarkdown: string;
 }
 
+export interface MarkdownReferenceContext {
+  blogId: string;
+  blogsDir: string;
+  publicDir: string;
+}
+
+export interface ParseMarkdownOptions {
+  sourcePath?: string;
+  blogId?: string;
+  blogsDir?: string;
+  publicDir?: string;
+}
+
 export interface ValidationError {
   file?: string;
   slug?: string;

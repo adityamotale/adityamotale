@@ -1,8 +1,13 @@
+import fs from "node:fs/promises";
+import fsSync from "node:fs";
+import path from "node:path";
 import katex from "katex";
 import { codeToHtml } from "shiki";
 import type {
   BlogFrontmatter,
   GlossaryItem,
+  MarkdownReferenceContext,
+  ParseMarkdownOptions,
   ParsedBlogPost,
   ParsedTable,
   ReferenceItem,
@@ -13,6 +18,8 @@ import type {
 export type {
   BlogFrontmatter,
   GlossaryItem,
+  MarkdownReferenceContext,
+  ParseMarkdownOptions,
   ParsedBlogPost,
   ParsedTable,
   ReferenceItem,
@@ -37,6 +44,9 @@ const CALLOUT_BLOCK_REGEX =
 const BLOCK_MATH_REGEX = /\$\$([\s\S]*?)\$\$/g;
 const INLINE_MATH_REGEX = /(?<!\\)\$([^\$\n]+?)\$/g;
 const FOOTNOTE_REF_REGEX = /\[\^([a-zA-Z0-9_-]+)\]/g;
+const IMAGE_BLOCK_REGEX = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+const IMAGE_SRC_REGEX = /^\/images\/(\d{3})-(\d{3})\.png$/;
+const BLOG_ID_HREF_REGEX = /href="@blog:(\d+)"/g;
 
 export function parseFrontmatter(markdown: string): {
   frontmatter: BlogFrontmatter;
@@ -89,6 +99,178 @@ export function parseFrontmatter(markdown: string): {
   };
 
   return { frontmatter, content };
+}
+
+function firstExistingDir(candidates: string[]): string | undefined {
+  for (const candidate of candidates) {
+    if (fsSync.existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
+function resolveBlogsDir(explicit?: string): string | undefined {
+  if (explicit) return path.resolve(explicit);
+  const cwd = process.cwd();
+  return firstExistingDir([
+    path.resolve(cwd, "blogs"),
+    path.resolve(cwd, "../blogs"),
+    path.resolve(cwd, "../../blogs"),
+  ]);
+}
+
+function resolvePublicDir(
+  explicit?: string,
+  blogsDir?: string,
+): string | undefined {
+  if (explicit) return path.resolve(explicit);
+  const cwd = process.cwd();
+  const candidates = [
+    path.resolve(cwd, "public"),
+    path.resolve(cwd, "website/public"),
+    path.resolve(cwd, "../website/public"),
+  ];
+  if (blogsDir) {
+    candidates.push(
+      path.resolve(blogsDir, "../website/public"),
+      path.resolve(blogsDir, "../public"),
+    );
+  }
+  return firstExistingDir(candidates);
+}
+
+function blogIdFromSourcePath(sourcePath: string): string | undefined {
+  const match = path.basename(sourcePath).match(/^(\d+)\.md$/i);
+  return match ? match[1] : undefined;
+}
+
+async function inferBlogId(
+  rawMarkdown: string,
+  blogsDir: string,
+): Promise<string | undefined> {
+  let files: string[];
+  try {
+    files = await fs.readdir(blogsDir);
+  } catch {
+    return undefined;
+  }
+
+  for (const file of files) {
+    if (!file.endsWith(".md")) continue;
+    const id = blogIdFromSourcePath(file);
+    if (!id) continue;
+    const content = await fs.readFile(path.join(blogsDir, file), "utf-8");
+    if (content.trim() === rawMarkdown.trim()) return id;
+  }
+  return undefined;
+}
+
+async function resolveReferenceContext(
+  rawMarkdown: string,
+  options: ParseMarkdownOptions,
+): Promise<MarkdownReferenceContext | undefined> {
+  const blogsDir = resolveBlogsDir(options.blogsDir);
+  const publicDir = resolvePublicDir(options.publicDir, blogsDir);
+  const blogId =
+    options.blogId ||
+    (options.sourcePath
+      ? blogIdFromSourcePath(options.sourcePath)
+      : undefined) ||
+    (blogsDir ? await inferBlogId(rawMarkdown, blogsDir) : undefined);
+
+  if (!blogId || !blogsDir || !publicDir) return undefined;
+  return { blogId, blogsDir, publicDir };
+}
+
+async function validateImageReference(
+  src: string,
+  ctx: MarkdownReferenceContext | undefined,
+): Promise<void> {
+  const label = ctx ? `[${ctx.blogId}.md] ` : "";
+  const match = src.match(IMAGE_SRC_REGEX);
+  if (!match) {
+    throw new Error(
+      `${label}Invalid image reference '${src}'. Expected /images/<blogId>-<imageSeq>.png with a 3-digit zero-padded <imageSeq> (e.g. /images/004-001.png).`,
+    );
+  }
+  if (!ctx) {
+    throw new Error(
+      `${label}Cannot validate image reference '${src}': blog source path and public directory are required for build-time validation.`,
+    );
+  }
+
+  const [, imageBlogId, imageSeq] = match;
+  if (imageBlogId !== ctx.blogId) {
+    throw new Error(
+      `${label}Image filename blog ID '${imageBlogId}' in '${src}' does not match the current blog ID '${ctx.blogId}'. Expected /images/${ctx.blogId}-${imageSeq}.png.`,
+    );
+  }
+  if (Number(imageSeq) < 1) {
+    throw new Error(
+      `${label}Image sequence in '${src}' must start at 001, not 000.`,
+    );
+  }
+
+  const filePath = path.join(
+    ctx.publicDir,
+    "images",
+    `${imageBlogId}-${imageSeq}.png`,
+  );
+  try {
+    await fs.access(filePath);
+  } catch {
+    throw new Error(
+      `${label}Referenced image '${src}' does not exist on disk at ${filePath}.`,
+    );
+  }
+}
+
+function resolveBlogIdLinksInHtml(
+  html: string,
+  ctx: MarkdownReferenceContext | undefined,
+): string {
+  if (!html.includes("@blog:")) return html;
+
+  return html.replace(BLOG_ID_HREF_REGEX, (_, id: string) => {
+    const label = ctx ? `[${ctx.blogId}.md] ` : "";
+    if (!ctx) {
+      throw new Error(
+        `${label}Cannot resolve @blog:${id} link: blog source path and blog directory are required for build-time validation.`,
+      );
+    }
+
+    const candidates = [`${id}.md`, `${id.padStart(3, "0")}.md`];
+    const targetPath = candidates
+      .map((name) => path.join(ctx.blogsDir, name))
+      .find((candidate) => fsSync.existsSync(candidate));
+
+    if (!targetPath) {
+      throw new Error(
+        `${label}Broken @blog:${id} link: no blog post '${id}.md' exists in ${ctx.blogsDir}.`,
+      );
+    }
+
+    let slug: string;
+    try {
+      slug = parseFrontmatter(fsSync.readFileSync(targetPath, "utf-8"))
+        .frontmatter.slug;
+    } catch (error) {
+      throw new Error(
+        `${label}Broken @blog:${id} link: cannot read frontmatter of '${path.basename(targetPath)}': ${(error as Error).message}`,
+      );
+    }
+
+    if (
+      !slug ||
+      slug === "untitled" ||
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+    ) {
+      throw new Error(
+        `${label}Broken @blog:${id} link: '${path.basename(targetPath)}' has a missing or invalid slug ('${slug || "none"}') in its frontmatter.`,
+      );
+    }
+
+    return `href="/blog/${slug}/"`;
+  });
 }
 
 export function renderMathInText(text: string): string {
@@ -426,7 +608,10 @@ export function parseTableBlock(block: string, desc?: string): string | null {
   return renderTableHtml(headerCells, alignments, rows, desc);
 }
 
-export async function processCustomBlocks(content: string): Promise<string> {
+export async function processCustomBlocks(
+  content: string,
+  ctx?: MarkdownReferenceContext,
+): Promise<string> {
   const replaceBlock = async (
     match: string,
     inner: string,
@@ -446,15 +631,31 @@ export async function processCustomBlocks(content: string): Promise<string> {
 
     const blockText = lines.join("\n").trim();
 
+    const escapeAttr = (value: string) =>
+      value
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    const imageMatch = blockText.match(IMAGE_BLOCK_REGEX);
+    if (imageMatch) {
+      const alt = imageMatch[1];
+      const src = imageMatch[2];
+      await validateImageReference(src, ctx);
+
+      const descHtml = desc
+        ? `<figcaption class="custom-image-desc font-mono italic text-[10px] leading-normal text-rp-muted border-t border-rp-highlight-med/40 pt-2 px-3.5 pb-2 bg-rp-surface/20">${parseSimpleMarkdownInline(desc)}</figcaption>`
+        : "";
+
+      return `<figure class="custom-image-block my-6 rounded-lg border border-rp-highlight-med bg-rp-surface/60 overflow-hidden shadow-xs max-w-full">
+      <img class="custom-image w-full block" src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" />
+      ${descHtml}
+    </figure>\n\n`;
+    }
+
     const embedIdx = lines.findIndex((l) => /^@embed\b/i.test(l.trim()));
     if (embedIdx !== -1) {
-      const escapeAttr = (value: string) =>
-        value
-          .replace(/&/g, "&amp;")
-          .replace(/"/g, "&quot;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-
       const embedUrl = lines[embedIdx]
         .trim()
         .replace(/^@embed\s*/i, "")
@@ -670,6 +871,7 @@ export function parseGlossary(glossaryMarkdown: string): GlossaryItem[] {
 
 export async function parseReferences(
   referencesMarkdown: string,
+  ctx?: MarkdownReferenceContext,
 ): Promise<ReferenceItem[]> {
   const items: ReferenceItem[] = [];
   const entries = referencesMarkdown.split(/^(?=\[\^[\w-]+\]:)/m);
@@ -682,7 +884,7 @@ export async function parseReferences(
     if (match) {
       const label = match[1];
       const contentRaw = match[2].trim();
-      const rendered = await renderMarkdownBlocks(contentRaw);
+      const rendered = await renderMarkdownBlocks(contentRaw, ctx);
       const singleP = rendered.match(/^<p [^>]*>([\s\S]*)<\/p>$/);
       items.push({
         id: label,
@@ -761,8 +963,11 @@ export function processListBlock(block: string): string | null {
   }
 }
 
-async function renderMarkdownBlocks(markdown: string): Promise<string> {
-  let html = await processCustomBlocks(markdown);
+async function renderMarkdownBlocks(
+  markdown: string,
+  ctx?: MarkdownReferenceContext,
+): Promise<string> {
+  let html = await processCustomBlocks(markdown, ctx);
   html = processCallouts(html);
   html = processAnimationTags(html);
 
@@ -836,13 +1041,18 @@ async function renderMarkdownBlocks(markdown: string): Promise<string> {
     return `<p class="font-mono text-xs sm:text-sm leading-relaxed text-rp-text my-3.5 sm:my-4">${parseSimpleMarkdownInline(trimmed)}</p>`;
   });
 
-  return processedBlocks.filter(Boolean).join("\n\n");
+  return resolveBlogIdLinksInHtml(
+    processedBlocks.filter(Boolean).join("\n\n"),
+    ctx,
+  );
 }
 
 export async function parseMarkdownBlog(
   rawMarkdown: string,
+  options: ParseMarkdownOptions = {},
 ): Promise<ParsedBlogPost> {
   const { frontmatter, content: rawBody } = parseFrontmatter(rawMarkdown);
+  const ctx = await resolveReferenceContext(rawMarkdown, options);
 
   const glossaryIdx = rawBody.indexOf("@glossary");
   const referencesIdx = rawBody.indexOf("@references");
@@ -899,10 +1109,10 @@ export async function parseMarkdownBlog(
   const readTimeMinutes = Math.max(1, Math.ceil(plainTextWords / 200));
   const wordCount = plainTextWords;
 
-  const html = await renderMarkdownBlocks(bodyMarkdown);
+  const html = await renderMarkdownBlocks(bodyMarkdown, ctx);
 
   const glossary = parseGlossary(glossaryMarkdown);
-  const references = await parseReferences(referencesMarkdown);
+  const references = await parseReferences(referencesMarkdown, ctx);
 
   return {
     frontmatter,

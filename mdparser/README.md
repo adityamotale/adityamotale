@@ -7,6 +7,8 @@ An opinionated, fast Markdown blog compiler with built-in LaTeX equations, Shiki
 - **YAML Frontmatter**: Parses title, slug, created/lastUpdated dates, tags, and description.
 - **GFM Markdown Tables**: Responsive table blocks with column alignments (`:---`, `:---:`, `---:`) and cell styling (bold, italics, code, math).
 - **Custom Blocks**: `<>` and `~` containers with language tags, copy buttons, and captions (`@desc`).
+- **Image Blocks**: Markdown images inside `<>` render as semantic `<figure>`/`<figcaption>` with build-time path and naming validation.
+- **Internal Blog Links**: `[text](@blog:003)` resolves to the canonical `/blog/<slug>/` route of `003.md` at build time.
 - **LaTeX Math**: Inline `$math$` and display `$$math$$` powered by KaTeX.
 - **Callouts**: `> [!INFO]`, `> [!TIP]`, `> [!NOTE]`, `> [!TASK]`, `> [!WARNING]`, `> [!CAUTION]`.
 - **Glossary & Footnotes**: Automatic extraction of `@glossary` definitions and `@references` footnote anchors.
@@ -68,3 +70,34 @@ if (errors.length > 0) {
   console.error("Blog validation errors:", errors);
 }
 ```
+
+## Content Syntax
+
+Images use a `<>` block with a standard Markdown image and optional `@desc` caption:
+
+```markdown
+<>
+![2-16-16-1 MLP Forward Pass](/images/004-001.png)
+@desc Architecture and forward data flow of the 2 -> 16 -> 16 -> 1 MLP
+</>
+```
+
+Internal post links use the numeric blog ID (the `.md` filename), not a hardcoded slug:
+
+```markdown
+See [previous matmul post](@blog:003).
+```
+
+## Build-Time Reference Validation
+
+Pass reference context to `parseMarkdownBlog(rawMarkdown, options)` when parsing content from disk:
+
+```typescript
+const post = await parseMarkdownBlog(rawMarkdown, {
+  sourcePath: "/repo/blogs/004.md", // supplies blog ID "004"
+  blogsDir: "/repo/blogs", // used to resolve @blog:<id>
+  publicDir: "/repo/website/public", // used to verify /images/... files
+});
+```
+
+The parser throws (and aborts the build) if an image file is missing, if its filename does not match `/images/<blogId>-<imageSeq>.png` with a 3-digit sequence and the current blog ID, or if an `@blog:<id>` target file/slug cannot be found.
