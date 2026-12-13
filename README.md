@@ -18,7 +18,7 @@
 
 <a id="latest-release"></a>
 
-<a href="https://github.com/adityamotale/shyena/releases/tag/v0.0.102"><img src="./assets/latest-release.svg" width="100%" alt="shyena v0.0.102 release" /></a>
+<a href="https://github.com/adityamotale/shyena/releases/tag/v0.0.103"><img src="./assets/latest-release.svg" width="100%" alt="shyena v0.0.103 release" /></a>
 
 <img src="./assets/contributions.svg" width="100%" alt="Contributions chart" />
 
