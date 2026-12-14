@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.4] - 2026-12-14
+
+- new blog post (004)
+- style same-page section links with accent hash markers and scroll to anchors on load
+- render image blocks, bare WebP images, and `@blog` links with build-time validation
+
 ## [0.4.3] - 2026-12-05
 
 - updated about bio text across the website and resume PDF
