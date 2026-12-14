@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T16:24:07.535Z",
+  "generated_at": "2026-12-14T17:50:01.546Z",
   "period": {
     "from": "2021-01-01T00:00:00Z",
-    "to": "2026-12-13T16:23:54.653Z"
+    "to": "2026-12-14T17:49:37.615Z"
   },
   "user": {
     "login": "adityamotale",
@@ -11,14 +11,14 @@
   "categories": {
     "personal": {
       "repositories_count": 29,
-      "commits": 1480,
+      "commits": 1493,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 1282136,
-      "deletions": 732593,
-      "net_lines": 549543,
-      "total_contributions": 1480
+      "additions": 1283013,
+      "deletions": 732819,
+      "net_lines": 550194,
+      "total_contributions": 1493
     },
     "organization": {
       "repositories_count": 21,
@@ -44,18 +44,18 @@
     }
   },
   "contributions": {
-    "total": 3830,
-    "commits": 3502,
+    "total": 3843,
+    "commits": 3515,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 93,
-    "public": 3502,
-    "private": 2770
+    "public": 3515,
+    "private": 2801
   },
   "lines_of_code": {
-    "total_additions": 1616217,
-    "total_deletions": 909466,
-    "net_lines": 706751
+    "total_additions": 1617094,
+    "total_deletions": 909692,
+    "net_lines": 707402
   },
   "repositories": {
     "total": 29,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 13,
-    "active_days_count": 1053,
-    "total_days_in_period": 2173,
-    "activity_rate_percentage": 48.46,
+    "current_streak_days": 14,
+    "active_days_count": 1054,
+    "total_days_in_period": 2174,
+    "activity_rate_percentage": 48.48,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -95,7 +95,7 @@
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "loc": 133954,
+      "loc": 134489,
       "percentage": 8.3
     },
     {
@@ -113,7 +113,7 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "loc": 48497,
+      "loc": 48558,
       "percentage": 3
     },
     {
@@ -125,7 +125,7 @@
     {
       "name": "Astro",
       "color": "#ff5a03",
-      "loc": 32249,
+      "loc": 32507,
       "percentage": 2
     },
     {
@@ -149,7 +149,7 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "loc": 8309,
+      "loc": 8312,
       "percentage": 0.5
     },
     {
@@ -167,7 +167,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "loc": 5847,
+      "loc": 5867,
       "percentage": 0.4
     },
     {
@@ -415,14 +415,14 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Portfolio website",
-      "commits": 247,
+      "commits": 257,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 59493,
-      "deletions": 33885,
-      "net_lines": 25608,
-      "total_contributions": 247,
+      "additions": 60370,
+      "deletions": 34111,
+      "net_lines": 26259,
+      "total_contributions": 257,
       "languages": [
         {
           "name": "TypeScript",
@@ -460,10 +460,10 @@
         "color": "#3178c6"
       },
       "latest_release": {
-        "tag_name": "v0.4.3",
-        "title": "Release of v0.4.3",
-        "published_at": "2026-12-05T02:46:21Z",
-        "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.3"
+        "tag_name": "v0.4.4",
+        "title": "Release of v0.4.4",
+        "published_at": "2026-12-14T15:16:54Z",
+        "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.4"
       },
       "has_banner": false
     },
@@ -597,14 +597,14 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Śyena is a Keyboard-first launcher and transient PowerShell automation runtime for Windows",
-      "commits": 132,
+      "commits": 135,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
       "additions": 22057,
       "deletions": 7049,
       "net_lines": 15008,
-      "total_contributions": 132,
+      "total_contributions": 135,
       "languages": [
         {
           "name": "Rust",
@@ -2494,6 +2494,14 @@
   ],
   "releases": [
     {
+      "repo": "adityamotale/adityamotale",
+      "tag_name": "v0.4.4",
+      "title": "Release of v0.4.4",
+      "published_at": "2026-12-14T15:16:54Z",
+      "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.4",
+      "has_banner": false
+    },
+    {
       "repo": "adityamotale/shyena",
       "tag_name": "v0.0.103",
       "title": "v0.0.103",
@@ -2922,13 +2930,13 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-13T16:23:54.653Z"
+        "to": "2026-12-14T17:49:37.615Z"
       },
-      "commits": 100,
+      "commits": 113,
       "lines_of_code": {
-        "total_additions": 15088,
-        "total_deletions": 6752,
-        "net_lines": 8336
+        "total_additions": 15965,
+        "total_deletions": 6978,
+        "net_lines": 8987
       },
       "pull_requests": {
         "total": 1,
@@ -2944,10 +2952,10 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 13,
-        "current_streak_days": 13,
-        "active_days_count": 13,
-        "total_days_in_period": 13,
+        "longest_streak_days": 14,
+        "current_streak_days": 14,
+        "active_days_count": 14,
+        "total_days_in_period": 14,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-07",
@@ -2990,14 +2998,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-06T00:00:00Z",
-      "to": "2026-12-13T16:23:54.653Z"
+      "from": "2026-12-07T00:00:00Z",
+      "to": "2026-12-14T17:49:37.615Z"
     },
-    "commits": 21,
+    "commits": 27,
     "lines_of_code": {
-      "total_additions": 3057,
-      "total_deletions": 325,
-      "net_lines": 2732
+      "total_additions": 3934,
+      "total_deletions": 551,
+      "net_lines": 3383
     },
     "pull_requests": {
       "total": 0,
@@ -3028,49 +3036,49 @@
         "name": "Rust",
         "color": "#dea584",
         "loc": 1667,
-        "percentage": 54.5
+        "percentage": 42.4
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 588,
-        "percentage": 19.2
+        "loc": 1141,
+        "percentage": 29
       },
       {
         "name": "JavaScript",
         "color": "#f1e05a",
-        "loc": 462,
-        "percentage": 15.1
+        "loc": 518,
+        "percentage": 13.2
       },
       {
         "name": "Astro",
         "color": "#ff5a03",
-        "loc": 260,
-        "percentage": 8.5
+        "loc": 502,
+        "percentage": 12.8
+      },
+      {
+        "name": "CSS",
+        "color": "#663399",
+        "loc": 44,
+        "percentage": 1.1
       },
       {
         "name": "PowerShell",
         "color": "#012456",
         "loc": 31,
-        "percentage": 1
+        "percentage": 0.8
       },
       {
         "name": "HTML",
         "color": "#e34c26",
         "loc": 25,
-        "percentage": 0.8
-      },
-      {
-        "name": "CSS",
-        "color": "#663399",
-        "loc": 22,
-        "percentage": 0.7
+        "percentage": 0.6
       },
       {
         "name": "Shell",
         "color": "#89e051",
-        "loc": 3,
-        "percentage": 0.1
+        "loc": 7,
+        "percentage": 0.2
       }
     ]
   },
@@ -5209,7 +5217,7 @@
     },
     {
       "year": 2026,
-      "total": 2999,
+      "total": 3020,
       "weeks": [
         2,
         26,
@@ -5609,7 +5617,8 @@
         2898,
         2962,
         2976,
-        2999
+        2999,
+        3020
       ]
     }
   ]
