@@ -529,13 +529,20 @@ tags: test
 </>
 `;
 
+  const bareImagePost = (src: string, withDesc = true) => `---
+slug: bare-image-test
+title: Bare Image Test
+created: 13-12-2026
+tags: test
+---
+![MLP diagram](${src})
+${withDesc ? "@desc MLP architecture diagram" : ""}
+`;
+
   it("renders a markdown image inside <> as a semantic figure with caption", async () => {
-    const parsed = await parseMarkdownBlog(
-      imagePost("/images/004-001.png"),
-      ctx,
-    );
+    const parsed = await parseMarkdownBlog(imagePost("/images/004-001"), ctx);
     assert.ok(parsed.html.includes('<figure class="custom-image-block'));
-    assert.ok(parsed.html.includes('src="/images/004-001.png"'));
+    assert.ok(parsed.html.includes('src="/images/004-001.webp"'));
     assert.ok(parsed.html.includes('alt="MLP diagram"'));
     assert.ok(parsed.html.includes('loading="lazy"'));
     assert.ok(parsed.html.includes("<figcaption"));
@@ -543,25 +550,64 @@ tags: test
     assert.ok(parsed.html.includes("MLP architecture diagram"));
   });
 
+  it("renders a bare markdown image line as a figure with caption", async () => {
+    const parsed = await parseMarkdownBlog(
+      bareImagePost("/images/004-001"),
+      ctx,
+    );
+    assert.ok(parsed.html.includes('<figure class="custom-image-block'));
+    assert.ok(parsed.html.includes('src="/images/004-001.webp"'));
+    assert.ok(parsed.html.includes("<figcaption"));
+    assert.ok(parsed.html.includes("custom-image-desc"));
+    assert.ok(parsed.html.includes("MLP architecture diagram"));
+    assert.ok(!parsed.html.includes("<>"));
+  });
+
+  it("renders a bare markdown image line without a caption", async () => {
+    const parsed = await parseMarkdownBlog(
+      bareImagePost("/images/004-001", false),
+      ctx,
+    );
+    assert.ok(parsed.html.includes('<figure class="custom-image-block'));
+    assert.ok(parsed.html.includes('src="/images/004-001.webp"'));
+    assert.ok(!parsed.html.includes("<figcaption"));
+  });
+
   it("throws a build-halting error for a missing image file", async () => {
     await assert.rejects(
-      parseMarkdownBlog(imagePost("/images/004-999.png"), ctx),
+      parseMarkdownBlog(imagePost("/images/004-999"), ctx),
+      /does not exist on disk/,
+    );
+  });
+
+  it("throws a build-halting error for a missing bare image file", async () => {
+    await assert.rejects(
+      parseMarkdownBlog(bareImagePost("/images/004-999"), ctx),
       /does not exist on disk/,
     );
   });
 
   it("throws when the image filename blog ID does not match the current post", async () => {
     await assert.rejects(
-      parseMarkdownBlog(imagePost("/images/003-001.png"), ctx),
+      parseMarkdownBlog(imagePost("/images/003-001"), ctx),
       /does not match the current blog ID '004'/,
     );
   });
 
   it("throws when the image filename violates the naming convention", async () => {
     await assert.rejects(
-      parseMarkdownBlog(imagePost("/images/diagram.png"), ctx),
-      /Expected \/images\/<blogId>-<imageSeq>\.png/,
+      parseMarkdownBlog(imagePost("/images/diagram"), ctx),
+      /Expected \/images\/<blogId>-<imageSeq>/,
     );
+  });
+
+  it("rejects image sources with an explicit file extension", async () => {
+    for (const src of ["/images/004-001.png", "/images/004-001.webp"]) {
+      await assert.rejects(
+        parseMarkdownBlog(imagePost(src), ctx),
+        /must not be written/,
+      );
+    }
   });
 
   it("resolves @blog:<id> to the canonical route while keeping the link text", async () => {

@@ -45,7 +45,8 @@ const BLOCK_MATH_REGEX = /\$\$([\s\S]*?)\$\$/g;
 const INLINE_MATH_REGEX = /(?<!\\)\$([^\$\n]+?)\$/g;
 const FOOTNOTE_REF_REGEX = /\[\^([a-zA-Z0-9_-]+)\]/g;
 const IMAGE_BLOCK_REGEX = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
-const IMAGE_SRC_REGEX = /^\/images\/(\d{3})-(\d{3})\.png$/;
+const IMAGE_SRC_REGEX = /^\/images\/(\d{3})-(\d{3})$/;
+const IMAGE_EXTENSION = "webp";
 const BLOG_ID_HREF_REGEX = /href="@blog:(\d+)"/g;
 
 export function parseFrontmatter(markdown: string): {
@@ -184,12 +185,12 @@ async function resolveReferenceContext(
 async function validateImageReference(
   src: string,
   ctx: MarkdownReferenceContext | undefined,
-): Promise<void> {
+): Promise<string> {
   const label = ctx ? `[${ctx.blogId}.md] ` : "";
   const match = src.match(IMAGE_SRC_REGEX);
   if (!match) {
     throw new Error(
-      `${label}Invalid image reference '${src}'. Expected /images/<blogId>-<imageSeq>.png with a 3-digit zero-padded <imageSeq> (e.g. /images/004-001.png).`,
+      `${label}Invalid image reference '${src}'. Expected /images/<blogId>-<imageSeq> with a 3-digit zero-padded <imageSeq> (e.g. /images/004-001). The .${IMAGE_EXTENSION} extension is appended automatically and must not be written.`,
     );
   }
   if (!ctx) {
@@ -201,7 +202,7 @@ async function validateImageReference(
   const [, imageBlogId, imageSeq] = match;
   if (imageBlogId !== ctx.blogId) {
     throw new Error(
-      `${label}Image filename blog ID '${imageBlogId}' in '${src}' does not match the current blog ID '${ctx.blogId}'. Expected /images/${ctx.blogId}-${imageSeq}.png.`,
+      `${label}Image filename blog ID '${imageBlogId}' in '${src}' does not match the current blog ID '${ctx.blogId}'. Expected /images/${ctx.blogId}-${imageSeq}.`,
     );
   }
   if (Number(imageSeq) < 1) {
@@ -210,18 +211,60 @@ async function validateImageReference(
     );
   }
 
+  const resolvedSrc = `${src}.${IMAGE_EXTENSION}`;
   const filePath = path.join(
     ctx.publicDir,
     "images",
-    `${imageBlogId}-${imageSeq}.png`,
+    `${imageBlogId}-${imageSeq}.${IMAGE_EXTENSION}`,
   );
   try {
     await fs.access(filePath);
   } catch {
     throw new Error(
-      `${label}Referenced image '${src}' does not exist on disk at ${filePath}.`,
+      `${label}Referenced image '${resolvedSrc}' does not exist on disk at ${filePath}.`,
     );
   }
+  return resolvedSrc;
+}
+
+function escapeAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function extractDescription(lines: string[]): {
+  lines: string[];
+  desc: string;
+} {
+  const descIdx = lines.findIndex((l) => l.trim().startsWith("@desc"));
+  if (descIdx === -1) return { lines, desc: "" };
+
+  const desc = lines
+    .slice(descIdx)
+    .map((l, i) => (i === 0 ? l.trim().replace(/^@desc\s*/, "") : l.trim()))
+    .filter(Boolean)
+    .join(" ");
+  return { lines: lines.slice(0, descIdx), desc };
+}
+
+async function renderImageFigure(
+  alt: string,
+  src: string,
+  desc: string,
+  ctx?: MarkdownReferenceContext,
+): Promise<string> {
+  const resolvedSrc = await validateImageReference(src, ctx);
+  const descHtml = desc
+    ? `<figcaption class="custom-image-desc font-mono italic text-[10px] leading-normal text-rp-muted border-t border-rp-highlight-med/40 pt-2 px-3.5 pb-2 bg-rp-surface/20">${parseSimpleMarkdownInline(desc)}</figcaption>`
+    : "";
+
+  return `<figure class="custom-image-block my-6 rounded-lg border border-rp-highlight-med bg-rp-surface/60 overflow-hidden shadow-xs max-w-full">
+      <img class="custom-image w-full block" src="${escapeAttr(resolvedSrc)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" />
+      ${descHtml}
+    </figure>\n\n`;
 }
 
 function resolveBlogIdLinksInHtml(
@@ -617,41 +660,12 @@ export async function processCustomBlocks(
     inner: string,
     style: "angle" | "tilde",
   ) => {
-    let desc = "";
-    const lines = inner.split(/\r?\n/);
-    const descIdx = lines.findIndex((l) => l.trim().startsWith("@desc"));
-    if (descIdx !== -1) {
-      const descLines = lines.slice(descIdx);
-      desc = descLines
-        .map((l, i) => (i === 0 ? l.trim().replace(/^@desc\s*/, "") : l.trim()))
-        .filter(Boolean)
-        .join(" ");
-      lines.splice(descIdx, lines.length - descIdx);
-    }
-
+    const { lines, desc } = extractDescription(inner.split(/\r?\n/));
     const blockText = lines.join("\n").trim();
-
-    const escapeAttr = (value: string) =>
-      value
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
 
     const imageMatch = blockText.match(IMAGE_BLOCK_REGEX);
     if (imageMatch) {
-      const alt = imageMatch[1];
-      const src = imageMatch[2];
-      await validateImageReference(src, ctx);
-
-      const descHtml = desc
-        ? `<figcaption class="custom-image-desc font-mono italic text-[10px] leading-normal text-rp-muted border-t border-rp-highlight-med/40 pt-2 px-3.5 pb-2 bg-rp-surface/20">${parseSimpleMarkdownInline(desc)}</figcaption>`
-        : "";
-
-      return `<figure class="custom-image-block my-6 rounded-lg border border-rp-highlight-med bg-rp-surface/60 overflow-hidden shadow-xs max-w-full">
-      <img class="custom-image w-full block" src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" />
-      ${descHtml}
-    </figure>\n\n`;
+      return renderImageFigure(imageMatch[1], imageMatch[2], desc, ctx);
     }
 
     const embedIdx = lines.findIndex((l) => /^@embed\b/i.test(l.trim()));
@@ -1009,37 +1023,45 @@ async function renderMarkdownBlocks(
   });
 
   const blocks = html.split(/\n\s*\n/);
-  const processedBlocks = blocks.map((block) => {
-    const trimmed = block.trim();
-    if (!trimmed) return "";
-    if (
-      trimmed.startsWith("<div") ||
-      trimmed.startsWith("<figure") ||
-      trimmed.startsWith("<table") ||
-      trimmed.startsWith("<h1") ||
-      trimmed.startsWith("<h2") ||
-      trimmed.startsWith("<h3") ||
-      trimmed.startsWith("<h4") ||
-      trimmed.startsWith("<blockquote") ||
-      trimmed.startsWith("<pre") ||
-      trimmed.startsWith("<ul") ||
-      trimmed.startsWith("<ol")
-    ) {
-      return trimmed;
-    }
+  const processedBlocks = await Promise.all(
+    blocks.map(async (block) => {
+      const trimmed = block.trim();
+      if (!trimmed) return "";
+      if (
+        trimmed.startsWith("<div") ||
+        trimmed.startsWith("<figure") ||
+        trimmed.startsWith("<table") ||
+        trimmed.startsWith("<h1") ||
+        trimmed.startsWith("<h2") ||
+        trimmed.startsWith("<h3") ||
+        trimmed.startsWith("<h4") ||
+        trimmed.startsWith("<blockquote") ||
+        trimmed.startsWith("<pre") ||
+        trimmed.startsWith("<ul") ||
+        trimmed.startsWith("<ol")
+      ) {
+        return trimmed;
+      }
 
-    const tableHtml = parseTableBlock(trimmed);
-    if (tableHtml) {
-      return tableHtml;
-    }
+      const { lines, desc } = extractDescription(trimmed.split(/\r?\n/));
+      const imageMatch = lines.join("\n").trim().match(IMAGE_BLOCK_REGEX);
+      if (imageMatch) {
+        return renderImageFigure(imageMatch[1], imageMatch[2], desc, ctx);
+      }
 
-    const listHtml = processListBlock(trimmed);
-    if (listHtml) {
-      return listHtml;
-    }
+      const tableHtml = parseTableBlock(trimmed);
+      if (tableHtml) {
+        return tableHtml;
+      }
 
-    return `<p class="font-mono text-xs sm:text-sm leading-relaxed text-rp-text my-3.5 sm:my-4">${parseSimpleMarkdownInline(trimmed)}</p>`;
-  });
+      const listHtml = processListBlock(trimmed);
+      if (listHtml) {
+        return listHtml;
+      }
+
+      return `<p class="font-mono text-xs sm:text-sm leading-relaxed text-rp-text my-3.5 sm:my-4">${parseSimpleMarkdownInline(trimmed)}</p>`;
+    }),
+  );
 
   return resolveBlogIdLinksInHtml(
     processedBlocks.filter(Boolean).join("\n\n"),
@@ -1091,6 +1113,8 @@ export async function parseMarkdownBlog(
   const proseTextOnly = bodyMarkdown
     .replace(/^<>\s*[\s\S]*?^<\/>\s*$/gm, "")
     .replace(/^~\s*[\s\S]*?^~\s*$/gm, "")
+    .replace(/^!\[[^\]]*\]\([^)\s]+\)$/gm, "")
+    .replace(/^@desc\b.*$/gm, "")
     .replace(/```[\s\S]*?```/g, "")
     .replace(/\{@anim[\s\S]*?\}/g, "")
     .replace(/\{ANIM[\s\S]*?\}/g, "")

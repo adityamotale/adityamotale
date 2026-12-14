@@ -7,7 +7,7 @@ An opinionated, fast Markdown blog compiler with built-in LaTeX equations, Shiki
 - **YAML Frontmatter**: Parses title, slug, created/lastUpdated dates, tags, and description.
 - **GFM Markdown Tables**: Responsive table blocks with column alignments (`:---`, `:---:`, `---:`) and cell styling (bold, italics, code, math).
 - **Custom Blocks**: `<>` and `~` containers with language tags, copy buttons, and captions (`@desc`).
-- **Image Blocks**: Markdown images inside `<>` render as semantic `<figure>`/`<figcaption>` with build-time path and naming validation.
+- **Image Blocks**: Markdown image lines (bare or inside `<>`/`~`) render as semantic `<figure>`/`<figcaption>` with build-time path and naming validation; the `.webp` extension is appended automatically.
 - **Internal Blog Links**: `[text](@blog:003)` resolves to the canonical `/blog/<slug>/` route of `003.md` at build time.
 - **LaTeX Math**: Inline `$math$` and display `$$math$$` powered by KaTeX.
 - **Callouts**: `> [!INFO]`, `> [!TIP]`, `> [!NOTE]`, `> [!TASK]`, `> [!WARNING]`, `> [!CAUTION]`.
@@ -73,11 +73,18 @@ if (errors.length > 0) {
 
 ## Content Syntax
 
-Images use a `<>` block with a standard Markdown image and optional `@desc` caption:
+Images use a standard Markdown image path with **no extension**; the parser appends `.webp` automatically. A bare image line is enough, with an optional `@desc` caption on the following line:
+
+```markdown
+![2-16-16-1 MLP Forward Pass](/images/004-001)
+@desc Architecture and forward data flow of the 2 -> 16 -> 16 -> 1 MLP
+```
+
+The `<>` and `~` block wrappers still work and can be used for consistency with other custom blocks:
 
 ```markdown
 <>
-![2-16-16-1 MLP Forward Pass](/images/004-001.png)
+![2-16-16-1 MLP Forward Pass](/images/004-001)
 @desc Architecture and forward data flow of the 2 -> 16 -> 16 -> 1 MLP
 </>
 ```
@@ -100,4 +107,4 @@ const post = await parseMarkdownBlog(rawMarkdown, {
 });
 ```
 
-The parser throws (and aborts the build) if an image file is missing, if its filename does not match `/images/<blogId>-<imageSeq>.png` with a 3-digit sequence and the current blog ID, or if an `@blog:<id>` target file/slug cannot be found.
+The parser throws (and aborts the build) if an image source includes an extension, if the referenced `.webp` file is missing, if its extensionless path does not match `/images/<blogId>-<imageSeq>` with a 3-digit sequence and the current blog ID, or if an `@blog:<id>` target file/slug cannot be found.
