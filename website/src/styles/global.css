@@ -162,6 +162,7 @@ body,
   color: var(--rp-text);
   font-family: var(--font-serif);
   font-weight: 600;
+  scroll-margin-top: 2.5rem;
 }
 
 .prose a {

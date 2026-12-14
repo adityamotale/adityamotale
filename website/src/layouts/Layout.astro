@@ -221,5 +221,48 @@ const jsonLd =
   </head>
   <body class="text-rp-text min-h-screen transition-colors duration-200 antialiased">
     <slot />
+    <script is:inline>
+      (function () {
+        let lastScrollY = null;
+
+        function scrollToHash() {
+          const hash = window.location.hash;
+          if (!hash || hash === '#') return;
+
+          let id;
+          try {
+            id = decodeURIComponent(hash.slice(1));
+          } catch (err) {
+            id = hash.slice(1);
+          }
+          if (!id) return;
+
+          if (
+            lastScrollY !== null &&
+            Math.abs(window.scrollY - lastScrollY) > 4
+          ) {
+            return;
+          }
+
+          const target = document.getElementById(id);
+          if (!target) return;
+
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          lastScrollY = window.scrollY;
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', scrollToHash, {
+            once: true,
+          });
+        } else {
+          scrollToHash();
+        }
+
+        window.addEventListener('load', scrollToHash, { once: true });
+        if (document.fonts) document.fonts.ready.then(scrollToHash);
+        document.addEventListener('astro:after-swap', scrollToHash);
+      })();
+    </script>
   </body>
 </html>
