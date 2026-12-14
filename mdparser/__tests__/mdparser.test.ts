@@ -395,6 +395,39 @@ describe("mdparser: Slugify, Dates, and Inline Utilities", () => {
     assert.ok(output.includes("katex"));
   });
 
+  it("styles same-page section links differently from URL links", () => {
+    const input =
+      "See [forward pass](#forward-pass) and [Google](https://google.com).";
+    const output = parseSimpleMarkdownInline(input);
+    assert.ok(
+      output.includes(
+        '<a href="#forward-pass" class="section-link"><span class="section-link-hash">#</span>forward pass</a>',
+      ),
+    );
+    assert.ok(!output.includes('href="#forward-pass" target="_blank"'));
+    assert.ok(
+      output.includes(
+        '<a href="https://google.com" target="_blank" rel="noreferrer">Google</a>',
+      ),
+    );
+    assert.ok(!output.includes('section-link-hash">#</span>Google'));
+  });
+
+  it("renders section links in full blog posts with the section-link class", async () => {
+    const post = `---
+slug: section-link-test
+title: Section Links
+created: 13-12-2026
+tags: test
+---
+With the [forward pass](#forward-pass) in place.`;
+    const parsed = await parseMarkdownBlog(post);
+    assert.ok(
+      parsed.html.includes('href="#forward-pass" class="section-link"'),
+    );
+    assert.ok(parsed.html.includes('<span class="section-link-hash">#</span>'));
+  });
+
   it("protects inline code from emphasis/math and supports parens in link URLs", () => {
     const input =
       "Use `some_var_name` and `$not_math$` with [FMA](https://en.wikipedia.org/wiki/FMA_(instruction)).";

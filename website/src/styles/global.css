@@ -169,6 +169,30 @@ body,
   text-decoration-color: var(--color-accent);
 }
 
+.prose a.section-link {
+  color: var(--color-accent);
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.prose a.section-link:hover,
+.prose a.section-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.section-link-hash {
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  font-style: normal;
+  color: var(--rp-subtle);
+  margin-right: 0.1em;
+}
+
 .prose strong {
   color: var(--rp-text);
   font-weight: 600;

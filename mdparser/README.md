@@ -95,6 +95,12 @@ Internal post links use the numeric blog ID (the `.md` filename), not a hardcode
 See [previous matmul post](@blog:003).
 ```
 
+Same-page section links use plain Markdown anchors (`#...`). They render with a `section-link` class and a smaller `#` prefix so they can be themed separately from external links (and never open a new tab):
+
+```markdown
+With the [forward pass](#forward-pass) in place.
+```
+
 ## Build-Time Reference Validation
 
 Pass reference context to `parseMarkdownBlog(rawMarkdown, options)` when parsing content from disk:

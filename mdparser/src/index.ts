@@ -376,7 +376,10 @@ export function parseSimpleMarkdownInline(text: string): string {
 
   html = html.replace(
     /\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)\)/g,
-    '<a href="$2" target="_blank" rel="noreferrer">$1</a>',
+    (_, text: string, href: string) =>
+      href.startsWith("#")
+        ? `<a href="${href}" class="section-link"><span class="section-link-hash">#</span>${text}</a>`
+        : `<a href="${href}" target="_blank" rel="noreferrer">${text}</a>`,
   );
 
   html = html.replace(
