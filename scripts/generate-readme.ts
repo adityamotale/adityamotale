@@ -900,7 +900,10 @@ export async function generateReadme(
     ...(ossRepos > 0 ? [`${ossRepos} oss`] : []),
   ].join(" · ");
 
-  const totalCommits = stats.contributions?.commits ?? 0;
+  const totalContributions = (stats.yearly_contributions || []).reduce(
+    (sum, year) => sum + (year.total || 0),
+    0,
+  );
 
   const prMergeRate = stats.pull_requests.merge_rate_percentage;
 
@@ -913,10 +916,6 @@ export async function generateReadme(
       : 0;
   const personalPct = totalScopeCommits > 0 ? 100 - orgPct : 0;
 
-  const commitsCompact =
-    totalCommits >= 1000
-      ? formatCompact(totalCommits)
-      : totalCommits.toString();
   const activeDaysFormatted =
     stats.streaks_and_consistency.active_days_count?.toLocaleString() || "0";
 
@@ -1071,9 +1070,9 @@ ${badges}`;
       },
       {
         icon: "git-commit",
-        label: "Commits",
-        value: fmt.format(totalCommits),
-        detail: "pub + org",
+        label: "Contributions",
+        value: fmt.format(totalContributions),
+        detail: "all years",
       },
       {
         icon: "zap",
