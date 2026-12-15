@@ -16,10 +16,11 @@ const formatCompact = (num: number) => {
 const netLocFormatted = formatCompact(locData.net_lines ?? 821948);
 const rustLocFormatted = rustLang ? formatCompact(rustLang.loc) : '1.18M';
 
-const totalCommits = stats.contributions?.commits || 3580;
-const commitsFormatted = totalCommits.toLocaleString();
-const commitsCompact =
-  totalCommits >= 1000 ? `~${formatCompact(totalCommits)}` : `${totalCommits}`;
+const totalContributions = (stats.yearly_contributions || []).reduce(
+  (sum, year) => sum + (year.total || 0),
+  0
+);
+const contributionsFormatted = totalContributions.toLocaleString();
 
 const activeDays = stats.streaks_and_consistency?.active_days_count || 1036;
 const activeDaysFormatted = activeDays.toLocaleString();
@@ -162,8 +163,7 @@ const activeDaysFormatted = activeDays.toLocaleString();
         <!-- Unstuck Telemetry Stats -->
         <div class="hud-unstuck-only flex items-center gap-1.5 sm:gap-2 text-rp-subtle whitespace-nowrap">
           <span class="text-rp-text font-medium">
-            <span class="hidden sm:inline">{commitsFormatted}</span>
-            <span class="inline sm:hidden">{commitsCompact}</span> commits
+            {contributionsFormatted} contributions
           </span>
           <span class="text-rp-muted select-none hidden sm:inline">·</span>
           <span class="hidden sm:inline">{activeDaysFormatted}d active</span>
@@ -173,7 +173,7 @@ const activeDaysFormatted = activeDays.toLocaleString();
         <div class="hud-stuck-only hidden items-center gap-1.5 sm:gap-2.5">
           <div class="hud-stuck-hide-mobile items-center gap-1.5 sm:gap-2 text-rp-subtle whitespace-nowrap">
             <span class="text-rp-text font-medium">
-              {commitsFormatted} commits
+              {contributionsFormatted} contributions
             </span>
             <span class="text-rp-muted select-none hidden md:inline">·</span>
             <span class="hidden md:inline">{activeDaysFormatted}d active</span>
