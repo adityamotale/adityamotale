@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] - 2026-12-15
+
+- report total yearly contributions instead of commit count across the website HUD, README, and generated telemetry
+- derive GitHub activity backfill start from account creation date for accurate lifetime stats
+- refresh GitHub activity data and generated activity metrics
+- polish blog 004 wording and section links
+
 ## [0.4.4] - 2026-12-14
 
 - new blog post (004)
