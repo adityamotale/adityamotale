@@ -62,6 +62,7 @@ export async function fetchViewerContext(
   let login = "";
   let id = "";
   let name: string | null = null;
+  let createdAt = "";
 
   while (hasNextPage) {
     const data: any = await runGraphQLAsync(
@@ -75,6 +76,7 @@ export async function fetchViewerContext(
     login = viewer.login;
     id = viewer.id;
     name = viewer.name || null;
+    createdAt = viewer.createdAt;
 
     for (const org of viewer.organizations?.nodes || []) {
       if (org?.login) organizations.add(org.login.toLowerCase());
@@ -91,7 +93,7 @@ export async function fetchViewerContext(
     cursor = viewer.allRepos?.pageInfo?.endCursor;
   }
 
-  return { id, login, name, organizations, allRepos };
+  return { id, login, name, createdAt, organizations, allRepos };
 }
 
 export async function fetchContributionsWindow(
@@ -594,16 +596,18 @@ export async function executeFullBackfill(
 ): Promise<GitHubStatsOutput> {
   const now = new Date();
   const currentYear = now.getUTCFullYear();
-  const startYear = 2021;
+  const viewer = await fetchViewerContext(options);
+  const createdAt = new Date(viewer.createdAt);
+  const hasCreatedAt = !Number.isNaN(createdAt.getTime());
+  const startYear = hasCreatedAt ? createdAt.getUTCFullYear() : currentYear;
   const dateRange: DateRange = {
-    from: "2021-01-01T00:00:00Z",
+    from: hasCreatedAt ? createdAt.toISOString() : now.toISOString(),
     to: now.toISOString(),
   };
 
   console.log(
     `\n==> Executing full historical backfill from ${dateRange.from} to ${dateRange.to}`,
   );
-  const viewer = await fetchViewerContext(options);
 
   const mergedDaily: Record<string, number> = {};
   const repoContributions = new Map<string, RepoContribDelta>();

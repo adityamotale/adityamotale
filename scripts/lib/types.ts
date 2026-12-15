@@ -201,6 +201,7 @@ export interface ViewerContext {
   id: string;
   login: string;
   name: string | null;
+  createdAt: string;
   organizations: Set<string>;
   allRepos: ViewerRepoNode[];
 }

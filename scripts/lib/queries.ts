@@ -4,6 +4,7 @@ export const GET_VIEWER_QUERY = `
       id
       login
       name
+      createdAt
       organizations(first: 50) {
         nodes {
           login
