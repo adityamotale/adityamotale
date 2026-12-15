@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-14T17:50:01.546Z",
+  "generated_at": "2026-12-15T08:45:22.247Z",
   "period": {
-    "from": "2021-01-01T00:00:00Z",
-    "to": "2026-12-14T17:49:37.615Z"
+    "from": "2021-01-20T10:50:26.000Z",
+    "to": "2026-12-15T08:43:03.247Z"
   },
   "user": {
     "login": "adityamotale",
@@ -10,15 +10,15 @@
   },
   "categories": {
     "personal": {
-      "repositories_count": 29,
-      "commits": 1493,
+      "repositories_count": 30,
+      "commits": 1700,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
-      "additions": 1283013,
-      "deletions": 732819,
-      "net_lines": 550194,
-      "total_contributions": 1493
+      "additions": 1414081,
+      "deletions": 761960,
+      "net_lines": 652121,
+      "total_contributions": 1700
     },
     "organization": {
       "repositories_count": 21,
@@ -44,24 +44,24 @@
     }
   },
   "contributions": {
-    "total": 3843,
-    "commits": 3515,
+    "total": 3804,
+    "commits": 3476,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 93,
-    "public": 3515,
-    "private": 2801
+    "public": 3476,
+    "private": 2581
   },
   "lines_of_code": {
-    "total_additions": 1617094,
-    "total_deletions": 909692,
-    "net_lines": 707402
+    "total_additions": 1748162,
+    "total_deletions": 938833,
+    "net_lines": 809329
   },
   "repositories": {
-    "total": 29,
-    "total_owned": 29,
+    "total": 30,
+    "total_owned": 30,
     "public": 19,
-    "private": 10,
+    "private": 11,
     "forks": 0,
     "org": 0,
     "total_stars": 5,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 14,
+    "current_streak_days": 15,
     "active_days_count": 1054,
-    "total_days_in_period": 2174,
-    "activity_rate_percentage": 48.48,
+    "total_days_in_period": 2156,
+    "activity_rate_percentage": 48.89,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -89,85 +89,85 @@
     {
       "name": "Rust",
       "color": "#dea584",
-      "loc": 1164946,
-      "percentage": 72.1
+      "loc": 1163927,
+      "percentage": 66.6
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "loc": 134489,
-      "percentage": 8.3
+      "loc": 236310,
+      "percentage": 13.5
     },
     {
       "name": "Assembly",
       "color": "#6E4C13",
       "loc": 63958,
-      "percentage": 4
+      "percentage": 3.7
+    },
+    {
+      "name": "Svelte",
+      "color": "#ff3e00",
+      "loc": 59015,
+      "percentage": 3.4
     },
     {
       "name": "Python",
       "color": "#3572A5",
       "loc": 56685,
-      "percentage": 3.5
+      "percentage": 3.2
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "loc": 48558,
-      "percentage": 3
-    },
-    {
-      "name": "Svelte",
-      "color": "#ff3e00",
-      "loc": 35792,
-      "percentage": 2.2
+      "loc": 50006,
+      "percentage": 2.9
     },
     {
       "name": "Astro",
       "color": "#ff5a03",
-      "loc": 32507,
-      "percentage": 2
+      "loc": 31497,
+      "percentage": 1.8
     },
     {
       "name": "C",
       "color": "#555555",
       "loc": 17211,
-      "percentage": 1.1
+      "percentage": 1
     },
     {
       "name": "Dart",
       "color": "#00B4AB",
       "loc": 13056,
-      "percentage": 0.8
+      "percentage": 0.7
+    },
+    {
+      "name": "CSS",
+      "color": "#663399",
+      "loc": 12497,
+      "percentage": 0.7
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "loc": 8816,
+      "loc": 8911,
       "percentage": 0.5
     },
     {
       "name": "Shell",
       "color": "#89e051",
-      "loc": 8312,
+      "loc": 8284,
       "percentage": 0.5
     },
     {
       "name": "PowerShell",
       "color": "#012456",
-      "loc": 8081,
+      "loc": 7991,
       "percentage": 0.5
     },
     {
       "name": "Nix",
       "color": "#7e7eff",
       "loc": 7601,
-      "percentage": 0.5
-    },
-    {
-      "name": "CSS",
-      "color": "#663399",
-      "loc": 5867,
       "percentage": 0.4
     },
     {
@@ -180,7 +180,7 @@
       "name": "CMake",
       "color": "#DA3434",
       "loc": 2444,
-      "percentage": 0.2
+      "percentage": 0.1
     },
     {
       "name": "HCL",
@@ -269,6 +269,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "An embedded, memory-mapped key-value engine providing lock-free concurrency & explicit sync barriers",
+      "has_banner": true,
       "commits": 924,
       "pull_requests": 1,
       "issues": 4,
@@ -321,6 +322,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Core utilities for frozen codebases.",
+      "has_banner": false,
       "commits": 571,
       "pull_requests": 43,
       "issues": 72,
@@ -356,6 +358,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 314,
       "pull_requests": 0,
       "issues": 0,
@@ -409,43 +412,98 @@
       "latest_release": null
     },
     {
+      "repository": "adityamotale/kalarang",
+      "tier": "personal",
+      "is_private": true,
+      "is_fork": false,
+      "is_archived": false,
+      "description": null,
+      "has_banner": false,
+      "commits": 246,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 131068,
+      "deletions": 29141,
+      "net_lines": 101927,
+      "total_contributions": 246,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "bytes": 1927639,
+          "percentage": 0
+        },
+        {
+          "name": "Svelte",
+          "color": "#ff3e00",
+          "bytes": 444815,
+          "percentage": 0
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "bytes": 124519,
+          "percentage": 0
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "bytes": 12952,
+          "percentage": 0
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "bytes": 572,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "latest_release": null
+    },
+    {
       "repository": "adityamotale/adityamotale",
       "tier": "personal",
       "is_private": false,
       "is_fork": false,
       "is_archived": false,
       "description": "Portfolio website",
-      "commits": 257,
+      "has_banner": false,
+      "commits": 232,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
       "additions": 60370,
       "deletions": 34111,
       "net_lines": 26259,
-      "total_contributions": 257,
+      "total_contributions": 232,
       "languages": [
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "bytes": 208087,
+          "bytes": 242761,
           "percentage": 0
         },
         {
           "name": "Astro",
           "color": "#ff5a03",
-          "bytes": 100134,
+          "bytes": 106741,
           "percentage": 0
         },
         {
           "name": "JavaScript",
           "color": "#f1e05a",
-          "bytes": 23679,
+          "bytes": 25022,
           "percentage": 0
         },
         {
           "name": "CSS",
           "color": "#663399",
-          "bytes": 7556,
+          "bytes": 9370,
           "percentage": 0
         },
         {
@@ -464,8 +522,7 @@
         "title": "Release of v0.4.4",
         "published_at": "2026-12-14T15:16:54Z",
         "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.4"
-      },
-      "has_banner": false
+      }
     },
     {
       "repository": "adityamotale/ocelot",
@@ -474,6 +531,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "SIMD™ powered PRNG lib.",
+      "has_banner": false,
       "commits": 215,
       "pull_requests": 0,
       "issues": 0,
@@ -503,6 +561,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 199,
       "pull_requests": 0,
       "issues": 0,
@@ -550,6 +609,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 156,
       "pull_requests": 0,
       "issues": 0,
@@ -597,19 +657,20 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Śyena is a Keyboard-first launcher and transient PowerShell automation runtime for Windows",
-      "commits": 135,
+      "has_banner": true,
+      "commits": 132,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
       "additions": 22057,
       "deletions": 7049,
       "net_lines": 15008,
-      "total_contributions": 135,
+      "total_contributions": 132,
       "languages": [
         {
           "name": "Rust",
           "color": "#dea584",
-          "bytes": 176381,
+          "bytes": 180835,
           "percentage": 0
         },
         {
@@ -628,8 +689,7 @@
         "title": "v0.0.103",
         "published_at": "2026-12-13T07:20:24Z",
         "url": "https://github.com/adityamotale/shyena/releases/tag/v0.0.103"
-      },
-      "has_banner": true
+      }
     },
     {
       "repository": "adityamotale/anvaya",
@@ -638,6 +698,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 131,
       "pull_requests": 0,
       "issues": 0,
@@ -685,6 +746,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 87,
       "pull_requests": 0,
       "issues": 0,
@@ -744,6 +806,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "A collection of projects and experiments in low-level and systems engineering.",
+      "has_banner": false,
       "commits": 71,
       "pull_requests": 0,
       "issues": 0,
@@ -791,6 +854,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "An in memory key value store written in pure x86 64-bit assembly",
+      "has_banner": false,
       "commits": 43,
       "pull_requests": 0,
       "issues": 0,
@@ -849,6 +913,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 41,
       "pull_requests": 0,
       "issues": 0,
@@ -884,6 +949,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Full text search engine to search supercars",
+      "has_banner": false,
       "commits": 40,
       "pull_requests": 0,
       "issues": 0,
@@ -919,6 +985,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 38,
       "pull_requests": 1,
       "issues": 1,
@@ -948,42 +1015,13 @@
       "latest_release": null
     },
     {
-      "repository": "adityamotale/manas",
-      "tier": "personal",
-      "is_private": false,
-      "is_fork": false,
-      "is_archived": false,
-      "description": null,
-      "commits": 39,
-      "pull_requests": 0,
-      "issues": 0,
-      "reviews": 0,
-      "additions": 5149,
-      "deletions": 750,
-      "net_lines": 4399,
-      "total_contributions": 39,
-      "languages": [
-        {
-          "name": "Rust",
-          "color": "#dea584",
-          "bytes": 39092,
-          "percentage": 0
-        }
-      ],
-      "primary_language": {
-        "name": "Rust",
-        "color": "#dea584"
-      },
-      "latest_release": null,
-      "has_banner": false
-    },
-    {
       "repository": "adityamotale/raven",
       "tier": "personal",
       "is_private": false,
       "is_fork": false,
       "is_archived": false,
       "description": "Crunch numbers with the intelligence of the namesake.",
+      "has_banner": false,
       "commits": 33,
       "pull_requests": 0,
       "issues": 0,
@@ -1042,6 +1080,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 30,
       "pull_requests": 0,
       "issues": 0,
@@ -1095,6 +1134,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 29,
       "pull_requests": 0,
       "issues": 0,
@@ -1130,12 +1170,55 @@
       "latest_release": null
     },
     {
+      "repository": "adityamotale/manas",
+      "tier": "personal",
+      "is_private": false,
+      "is_fork": false,
+      "is_archived": false,
+      "description": null,
+      "has_banner": false,
+      "commits": 28,
+      "pull_requests": 0,
+      "issues": 0,
+      "reviews": 0,
+      "additions": 5149,
+      "deletions": 750,
+      "net_lines": 4399,
+      "total_contributions": 28,
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "bytes": 108892,
+          "percentage": 0
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "bytes": 28161,
+          "percentage": 0
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "bytes": 1749,
+          "percentage": 0
+        }
+      ],
+      "primary_language": {
+        "name": "Rust",
+        "color": "#dea584"
+      },
+      "latest_release": null
+    },
+    {
       "repository": "adityamotale/setu",
       "tier": "personal",
       "is_private": false,
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 28,
       "pull_requests": 0,
       "issues": 0,
@@ -1177,6 +1260,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Learning x86 Assembly w/ Intel Syntax",
+      "has_banner": false,
       "commits": 26,
       "pull_requests": 0,
       "issues": 0,
@@ -1218,6 +1302,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 23,
       "pull_requests": 0,
       "issues": 0,
@@ -1247,6 +1332,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Content for Histral",
+      "has_banner": false,
       "commits": 23,
       "pull_requests": 0,
       "issues": 0,
@@ -1276,6 +1362,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 18,
       "pull_requests": 0,
       "issues": 0,
@@ -1329,6 +1416,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "A low-latency, SIMD-oriented, non-cryptographic hasher, optimized for short buffers",
+      "has_banner": false,
       "commits": 18,
       "pull_requests": 0,
       "issues": 0,
@@ -1364,6 +1452,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 18,
       "pull_requests": 0,
       "issues": 0,
@@ -1393,6 +1482,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 17,
       "pull_requests": 0,
       "issues": 0,
@@ -1446,6 +1536,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Benvenuto nel Vuoto",
+      "has_banner": false,
       "commits": 17,
       "pull_requests": 0,
       "issues": 0,
@@ -1487,6 +1578,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "A self-paced set of exercises to master python",
+      "has_banner": false,
       "commits": 16,
       "pull_requests": 0,
       "issues": 0,
@@ -1516,6 +1608,7 @@
       "is_fork": true,
       "is_archived": false,
       "description": "A self-paced set of exercises to master python",
+      "has_banner": false,
       "commits": 16,
       "pull_requests": 0,
       "issues": 0,
@@ -1545,6 +1638,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 12,
       "pull_requests": 0,
       "issues": 0,
@@ -1574,6 +1668,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "A web app that shows curated & trending movies, web-series and  TV shows. Made with ❤️ by parag  and help of @react-js ",
+      "has_banner": false,
       "commits": 11,
       "pull_requests": 0,
       "issues": 0,
@@ -1615,6 +1710,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Content for the courses of 1Code",
+      "has_banner": false,
       "commits": 10,
       "pull_requests": 0,
       "issues": 0,
@@ -1644,6 +1740,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 10,
       "pull_requests": 0,
       "issues": 0,
@@ -1673,6 +1770,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 9,
       "pull_requests": 0,
       "issues": 0,
@@ -1702,6 +1800,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 8,
       "pull_requests": 0,
       "issues": 0,
@@ -1743,6 +1842,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Calculate value of π till a specified range using ASM x86.",
+      "has_banner": false,
       "commits": 8,
       "pull_requests": 0,
       "issues": 0,
@@ -1784,6 +1884,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 7,
       "pull_requests": 0,
       "issues": 0,
@@ -1813,6 +1914,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 7,
       "pull_requests": 0,
       "issues": 0,
@@ -1854,6 +1956,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "kak is a durable append-only log engine optimized for sequential writes, re-playable event streams, and low-overhead IO for efficient storage.",
+      "has_banner": false,
       "commits": 5,
       "pull_requests": 0,
       "issues": 0,
@@ -1889,6 +1992,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Hash Table in rust from scratch with djb2 algorithm",
+      "has_banner": false,
       "commits": 5,
       "pull_requests": 0,
       "issues": 0,
@@ -1918,6 +2022,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 5,
       "pull_requests": 0,
       "issues": 0,
@@ -1947,6 +2052,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 2,
       "pull_requests": 2,
       "issues": 0,
@@ -1988,6 +2094,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 2,
       "pull_requests": 2,
       "issues": 0,
@@ -2029,6 +2136,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 3,
       "pull_requests": 0,
       "issues": 0,
@@ -2064,6 +2172,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 3,
       "pull_requests": 0,
       "issues": 0,
@@ -2093,6 +2202,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Starting code for Space Game Project made in 1Code's Python Level 0 Course",
+      "has_banner": false,
       "commits": 2,
       "pull_requests": 0,
       "issues": 0,
@@ -2122,6 +2232,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 1,
       "pull_requests": 1,
       "issues": 0,
@@ -2146,7 +2257,7 @@
         {
           "name": "HTML",
           "color": "#e34c26",
-          "bytes": 50320,
+          "bytes": 50354,
           "percentage": 0
         },
         {
@@ -2199,6 +2310,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 1,
       "pull_requests": 0,
       "issues": 0,
@@ -2282,6 +2394,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Histral Core Web App",
+      "has_banner": false,
       "commits": 1,
       "pull_requests": 0,
       "issues": 0,
@@ -2329,6 +2442,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": "Mobile app for Trustopay build with @Flutter",
+      "has_banner": false,
       "commits": 1,
       "pull_requests": 0,
       "issues": 0,
@@ -2400,6 +2514,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 0,
       "pull_requests": 0,
       "issues": 1,
@@ -2419,6 +2534,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 0,
       "pull_requests": 1,
       "issues": 0,
@@ -2438,6 +2554,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 0,
       "pull_requests": 1,
       "issues": 0,
@@ -2457,6 +2574,7 @@
       "is_fork": false,
       "is_archived": false,
       "description": null,
+      "has_banner": false,
       "commits": 0,
       "pull_requests": 0,
       "issues": 0,
@@ -2510,30 +2628,6 @@
       "has_banner": true
     },
     {
-      "repo": "adityamotale/adityamotale",
-      "tag_name": "v0.4.3",
-      "title": "Release of v0.4.3",
-      "published_at": "2026-12-05T02:46:21Z",
-      "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.3",
-      "has_banner": false
-    },
-    {
-      "repo": "adityamotale/adityamotale",
-      "tag_name": "v0.4.1",
-      "title": "Release of v0.4.1",
-      "published_at": "2026-11-25T18:19:15Z",
-      "url": "https://github.com/adityamotale/adityamotale/releases/tag/v0.4.1",
-      "has_banner": false
-    },
-    {
-      "repo": "adityamotale/shyena",
-      "tag_name": "v0.0.102",
-      "title": "v0.0.102",
-      "published_at": "2026-11-20T14:52:47Z",
-      "url": "https://github.com/adityamotale/shyena/releases/tag/v0.0.102",
-      "has_banner": true
-    },
-    {
       "repo": "pid7-org/turbofox",
       "tag_name": "v0.0.301",
       "title": "Release v0.0.301",
@@ -2584,12 +2678,12 @@
       },
       "commits": 272,
       "lines_of_code": {
-        "total_additions": 128015,
-        "total_deletions": 72175,
-        "net_lines": 55840
+        "total_additions": 136795,
+        "total_deletions": 73464,
+        "net_lines": 63331
       },
       "pull_requests": {
-        "total": 19,
+        "total": 18,
         "merged": 18,
         "closed_unmerged": 0,
         "open": 0,
@@ -2616,32 +2710,32 @@
         {
           "name": "Rust",
           "color": "#dea584",
-          "loc": 1162095,
-          "percentage": 72.2
+          "loc": 1163927,
+          "percentage": 66.6
         },
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "loc": 131675,
-          "percentage": 8.2
+          "loc": 236310,
+          "percentage": 13.5
         },
         {
           "name": "Assembly",
           "color": "#6E4C13",
           "loc": 63958,
-          "percentage": 4
+          "percentage": 3.7
+        },
+        {
+          "name": "Svelte",
+          "color": "#ff3e00",
+          "loc": 59015,
+          "percentage": 3.4
         },
         {
           "name": "Python",
           "color": "#3572A5",
           "loc": 56685,
-          "percentage": 3.5
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "loc": 48238,
-          "percentage": 3
+          "percentage": 3.2
         }
       ]
     },
@@ -2654,9 +2748,9 @@
       },
       "commits": 394,
       "lines_of_code": {
-        "total_additions": 185434,
-        "total_deletions": 104547,
-        "net_lines": 80887
+        "total_additions": 198152,
+        "total_deletions": 106415,
+        "net_lines": 91737
       },
       "pull_requests": {
         "total": 27,
@@ -2686,32 +2780,32 @@
         {
           "name": "Rust",
           "color": "#dea584",
-          "loc": 1162095,
-          "percentage": 72.2
+          "loc": 1163927,
+          "percentage": 66.6
         },
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "loc": 131675,
-          "percentage": 8.2
+          "loc": 236310,
+          "percentage": 13.5
         },
         {
           "name": "Assembly",
           "color": "#6E4C13",
           "loc": 63958,
-          "percentage": 4
+          "percentage": 3.7
+        },
+        {
+          "name": "Svelte",
+          "color": "#ff3e00",
+          "loc": 59015,
+          "percentage": 3.4
         },
         {
           "name": "Python",
           "color": "#3572A5",
           "loc": 56685,
-          "percentage": 3.5
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "loc": 48238,
-          "percentage": 3
+          "percentage": 3.2
         }
       ]
     },
@@ -2724,12 +2818,12 @@
       },
       "commits": 229,
       "lines_of_code": {
-        "total_additions": 107777,
-        "total_deletions": 60765,
-        "net_lines": 47012
+        "total_additions": 115169,
+        "total_deletions": 61851,
+        "net_lines": 53318
       },
       "pull_requests": {
-        "total": 16,
+        "total": 15,
         "merged": 15,
         "closed_unmerged": 0,
         "open": 0,
@@ -2756,32 +2850,32 @@
         {
           "name": "Rust",
           "color": "#dea584",
-          "loc": 1162095,
-          "percentage": 72.2
+          "loc": 1163927,
+          "percentage": 66.6
         },
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "loc": 131675,
-          "percentage": 8.2
+          "loc": 236310,
+          "percentage": 13.5
         },
         {
           "name": "Assembly",
           "color": "#6E4C13",
           "loc": 63958,
-          "percentage": 4
+          "percentage": 3.7
+        },
+        {
+          "name": "Svelte",
+          "color": "#ff3e00",
+          "loc": 59015,
+          "percentage": 3.4
         },
         {
           "name": "Python",
           "color": "#3572A5",
           "loc": 56685,
-          "percentage": 3.5
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "loc": 48238,
-          "percentage": 3
+          "percentage": 3.2
         }
       ]
     },
@@ -2794,13 +2888,13 @@
       },
       "commits": 518,
       "lines_of_code": {
-        "total_additions": 243793,
-        "total_deletions": 137450,
-        "net_lines": 106343
+        "total_additions": 260514,
+        "total_deletions": 139907,
+        "net_lines": 120607
       },
       "pull_requests": {
         "total": 35,
-        "merged": 35,
+        "merged": 34,
         "closed_unmerged": 0,
         "open": 0,
         "merge_rate_percentage": 97.4
@@ -2826,32 +2920,32 @@
         {
           "name": "Rust",
           "color": "#dea584",
-          "loc": 1162095,
-          "percentage": 72.2
+          "loc": 1163927,
+          "percentage": 66.6
         },
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "loc": 131675,
-          "percentage": 8.2
+          "loc": 236310,
+          "percentage": 13.5
         },
         {
           "name": "Assembly",
           "color": "#6E4C13",
           "loc": 63958,
-          "percentage": 4
+          "percentage": 3.7
+        },
+        {
+          "name": "Svelte",
+          "color": "#ff3e00",
+          "loc": 59015,
+          "percentage": 3.4
         },
         {
           "name": "Python",
           "color": "#3572A5",
           "loc": 56685,
-          "percentage": 3.5
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "loc": 48238,
-          "percentage": 3
+          "percentage": 3.2
         }
       ]
     },
@@ -2864,12 +2958,12 @@
       },
       "commits": 482,
       "lines_of_code": {
-        "total_additions": 226850,
-        "total_deletions": 127898,
-        "net_lines": 98952
+        "total_additions": 242409,
+        "total_deletions": 130183,
+        "net_lines": 112226
       },
       "pull_requests": {
-        "total": 33,
+        "total": 32,
         "merged": 32,
         "closed_unmerged": 0,
         "open": 0,
@@ -2896,32 +2990,32 @@
         {
           "name": "Rust",
           "color": "#dea584",
-          "loc": 1162095,
-          "percentage": 72.2
+          "loc": 1163927,
+          "percentage": 66.6
         },
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "loc": 131675,
-          "percentage": 8.2
+          "loc": 236310,
+          "percentage": 13.5
         },
         {
           "name": "Assembly",
           "color": "#6E4C13",
           "loc": 63958,
-          "percentage": 4
+          "percentage": 3.7
+        },
+        {
+          "name": "Svelte",
+          "color": "#ff3e00",
+          "loc": 59015,
+          "percentage": 3.4
         },
         {
           "name": "Python",
           "color": "#3572A5",
           "loc": 56685,
-          "percentage": 3.5
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "loc": 48238,
-          "percentage": 3
+          "percentage": 3.2
         }
       ]
     },
@@ -2930,20 +3024,20 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-14T17:49:37.615Z"
+        "to": "2026-12-15T08:43:03.247Z"
       },
-      "commits": 113,
+      "commits": 438,
       "lines_of_code": {
-        "total_additions": 15965,
-        "total_deletions": 6978,
-        "net_lines": 8987
+        "total_additions": 220280,
+        "total_deletions": 118299,
+        "net_lines": 101981
       },
       "pull_requests": {
-        "total": 1,
-        "merged": 1,
+        "total": 29,
+        "merged": 29,
         "closed_unmerged": 0,
         "open": 0,
-        "merge_rate_percentage": 100
+        "merge_rate_percentage": 97.4
       },
       "repositories": {
         "total": 6,
@@ -2952,10 +3046,10 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 14,
-        "current_streak_days": 14,
-        "active_days_count": 14,
-        "total_days_in_period": 14,
+        "longest_streak_days": 15,
+        "current_streak_days": 15,
+        "active_days_count": 15,
+        "total_days_in_period": 15,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-07",
@@ -2966,46 +3060,46 @@
         {
           "name": "Rust",
           "color": "#dea584",
-          "loc": 1162095,
-          "percentage": 72.2
+          "loc": 1163927,
+          "percentage": 66.6
         },
         {
           "name": "TypeScript",
           "color": "#3178c6",
-          "loc": 131675,
-          "percentage": 8.2
+          "loc": 236310,
+          "percentage": 13.5
         },
         {
           "name": "Assembly",
           "color": "#6E4C13",
           "loc": 63958,
-          "percentage": 4
+          "percentage": 3.7
+        },
+        {
+          "name": "Svelte",
+          "color": "#ff3e00",
+          "loc": 59015,
+          "percentage": 3.4
         },
         {
           "name": "Python",
           "color": "#3572A5",
           "loc": 56685,
-          "percentage": 3.5
-        },
-        {
-          "name": "JavaScript",
-          "color": "#f1e05a",
-          "loc": 48238,
-          "percentage": 3
+          "percentage": 3.2
         }
       ]
     }
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-07T00:00:00Z",
-      "to": "2026-12-14T17:49:37.615Z"
+      "from": "2026-12-06T00:00:00Z",
+      "to": "2026-12-12T23:59:59Z"
     },
-    "commits": 27,
+    "commits": 342,
     "lines_of_code": {
-      "total_additions": 3934,
-      "total_deletions": 551,
-      "net_lines": 3383
+      "total_additions": 172000,
+      "total_deletions": 92371,
+      "net_lines": 79629
     },
     "pull_requests": {
       "total": 0,
@@ -3016,15 +3110,15 @@
     },
     "repositories": {
       "total": 3,
-      "public": 3,
+      "public": 2,
       "private": 0,
-      "org": 0
+      "org": 2
     },
     "streaks_and_consistency": {
-      "longest_streak_days": 8,
-      "current_streak_days": 8,
-      "active_days_count": 8,
-      "total_days_in_period": 8,
+      "longest_streak_days": 7,
+      "current_streak_days": 7,
+      "active_days_count": 7,
+      "total_days_in_period": 7,
       "activity_rate_percentage": 100,
       "busiest_day": {
         "date": "2026-12-07",
@@ -3035,50 +3129,20 @@
       {
         "name": "Rust",
         "color": "#dea584",
-        "loc": 1667,
-        "percentage": 42.4
+        "loc": 1163927,
+        "percentage": 66.6
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 1141,
-        "percentage": 29
+        "loc": 236310,
+        "percentage": 13.5
       },
       {
-        "name": "JavaScript",
-        "color": "#f1e05a",
-        "loc": 518,
-        "percentage": 13.2
-      },
-      {
-        "name": "Astro",
-        "color": "#ff5a03",
-        "loc": 502,
-        "percentage": 12.8
-      },
-      {
-        "name": "CSS",
-        "color": "#663399",
-        "loc": 44,
-        "percentage": 1.1
-      },
-      {
-        "name": "PowerShell",
-        "color": "#012456",
-        "loc": 31,
-        "percentage": 0.8
-      },
-      {
-        "name": "HTML",
-        "color": "#e34c26",
-        "loc": 25,
-        "percentage": 0.6
-      },
-      {
-        "name": "Shell",
-        "color": "#89e051",
-        "loc": 7,
-        "percentage": 0.2
+        "name": "Assembly",
+        "color": "#6E4C13",
+        "loc": 63958,
+        "percentage": 3.7
       }
     ]
   },
@@ -5217,7 +5281,7 @@
     },
     {
       "year": 2026,
-      "total": 3020,
+      "total": 3025,
       "weeks": [
         2,
         26,
@@ -5410,7 +5474,7 @@
         515,
         515,
         523,
-        524,
+        523,
         533,
         541,
         541,
@@ -5618,7 +5682,8 @@
         2962,
         2976,
         2999,
-        3020
+        3020,
+        3025
       ]
     }
   ]
