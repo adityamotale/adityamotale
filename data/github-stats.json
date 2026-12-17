@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T13:38:59.027Z",
+  "generated_at": "2026-12-17T08:42:14.389Z",
   "period": {
     "from": "2021-01-20T10:50:26.000Z",
-    "to": "2026-12-16T13:38:45.369Z"
+    "to": "2026-12-17T08:42:02.318Z"
   },
   "user": {
     "login": "adityamotale",
@@ -50,7 +50,7 @@
     "reviews": 1,
     "issues": 93,
     "public": 3488,
-    "private": 2605
+    "private": 2614
   },
   "lines_of_code": {
     "total_additions": 1748588,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 16,
-    "active_days_count": 1056,
-    "total_days_in_period": 2157,
-    "activity_rate_percentage": 48.96,
+    "current_streak_days": 17,
+    "active_days_count": 1057,
+    "total_days_in_period": 2158,
+    "activity_rate_percentage": 48.98,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -3032,7 +3032,7 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-16T13:38:45.369Z"
+        "to": "2026-12-17T08:42:02.318Z"
       },
       "commits": 450,
       "lines_of_code": {
@@ -3054,10 +3054,10 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 16,
-        "current_streak_days": 16,
-        "active_days_count": 16,
-        "total_days_in_period": 16,
+        "longest_streak_days": 17,
+        "current_streak_days": 17,
+        "active_days_count": 17,
+        "total_days_in_period": 17,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-07",
@@ -3100,14 +3100,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-09T00:00:00Z",
-      "to": "2026-12-16T13:38:45.369Z"
+      "from": "2026-12-10T00:00:00Z",
+      "to": "2026-12-17T08:42:02.318Z"
     },
-    "commits": 33,
+    "commits": 19,
     "lines_of_code": {
-      "total_additions": 4360,
-      "total_deletions": 888,
-      "net_lines": 3472
+      "total_additions": 1972,
+      "total_deletions": 783,
+      "net_lines": 1189
     },
     "pull_requests": {
       "total": 0,
@@ -3117,8 +3117,8 @@
       "merge_rate_percentage": 0
     },
     "repositories": {
-      "total": 3,
-      "public": 3,
+      "total": 2,
+      "public": 2,
       "private": 0,
       "org": 0
     },
@@ -3135,52 +3135,46 @@
     },
     "languages": [
       {
-        "name": "Rust",
-        "color": "#dea584",
-        "loc": 1667,
-        "percentage": 38.2
-      },
-      {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 1410,
-        "percentage": 32.3
+        "loc": 1149,
+        "percentage": 58.3
       },
       {
         "name": "Astro",
         "color": "#ff5a03",
-        "loc": 619,
-        "percentage": 14.2
+        "loc": 504,
+        "percentage": 25.6
+      },
+      {
+        "name": "Rust",
+        "color": "#dea584",
+        "loc": 119,
+        "percentage": 6
       },
       {
         "name": "JavaScript",
         "color": "#f1e05a",
-        "loc": 546,
-        "percentage": 12.5
+        "loc": 118,
+        "percentage": 6
       },
       {
         "name": "CSS",
         "color": "#663399",
-        "loc": 54,
-        "percentage": 1.2
+        "loc": 44,
+        "percentage": 2.2
       },
       {
         "name": "PowerShell",
         "color": "#012456",
         "loc": 31,
-        "percentage": 0.7
-      },
-      {
-        "name": "HTML",
-        "color": "#e34c26",
-        "loc": 25,
-        "percentage": 0.6
+        "percentage": 1.6
       },
       {
         "name": "Shell",
         "color": "#89e051",
-        "loc": 8,
-        "percentage": 0.2
+        "loc": 7,
+        "percentage": 0.3
       }
     ]
   },
@@ -5319,7 +5313,7 @@
     },
     {
       "year": 2026,
-      "total": 3039,
+      "total": 3046,
       "weeks": [
         2,
         26,
@@ -5370,7 +5364,8 @@
         2437,
         2587,
         2614,
-        2898
+        2898,
+        3046
       ],
       "days": [
         2,
@@ -5722,7 +5717,8 @@
         2999,
         3020,
         3037,
-        3039
+        3044,
+        3046
       ]
     }
   ]
