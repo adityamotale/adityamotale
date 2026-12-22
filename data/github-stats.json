@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-21T09:22:55.764Z",
+  "generated_at": "2026-12-22T09:20:53.330Z",
   "period": {
     "from": "2021-01-20T10:50:26.000Z",
-    "to": "2026-12-21T09:22:42.561Z"
+    "to": "2026-12-22T09:20:28.862Z"
   },
   "user": {
     "login": "adityamotale",
@@ -50,7 +50,7 @@
     "reviews": 1,
     "issues": 93,
     "public": 3488,
-    "private": 2699
+    "private": 2715
   },
   "lines_of_code": {
     "total_additions": 1748588,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 21,
-    "active_days_count": 1061,
-    "total_days_in_period": 2162,
-    "activity_rate_percentage": 49.07,
+    "current_streak_days": 22,
+    "active_days_count": 1062,
+    "total_days_in_period": 2163,
+    "activity_rate_percentage": 49.1,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -2613,6 +2613,14 @@
   "releases": [
     {
       "repo": "adityamotale/kalarang",
+      "tag_name": "v1.3.0",
+      "title": "Release of v1.3.0",
+      "published_at": "2026-12-22T06:05:33Z",
+      "url": "https://github.com/adityamotale/kalarang/releases/tag/v1.3.0",
+      "has_banner": false
+    },
+    {
+      "repo": "adityamotale/kalarang",
       "tag_name": "v1.1.0",
       "title": "Release of v1.1.0",
       "published_at": "2026-12-21T06:44:48Z",
@@ -3040,7 +3048,7 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-21T09:22:42.561Z"
+        "to": "2026-12-22T09:20:28.862Z"
       },
       "commits": 450,
       "lines_of_code": {
@@ -3062,10 +3070,10 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 21,
-        "current_streak_days": 21,
-        "active_days_count": 21,
-        "total_days_in_period": 21,
+        "longest_streak_days": 22,
+        "current_streak_days": 22,
+        "active_days_count": 22,
+        "total_days_in_period": 22,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-07",
@@ -3108,14 +3116,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-14T00:00:00Z",
-      "to": "2026-12-21T09:22:42.561Z"
+      "from": "2026-12-15T00:00:00Z",
+      "to": "2026-12-22T09:20:28.862Z"
     },
-    "commits": 12,
+    "commits": 6,
     "lines_of_code": {
-      "total_additions": 1303,
-      "total_deletions": 563,
-      "net_lines": 740
+      "total_additions": 426,
+      "total_deletions": 337,
+      "net_lines": 89
     },
     "pull_requests": {
       "total": 0,
@@ -3145,31 +3153,31 @@
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "loc": 822,
+        "loc": 269,
         "percentage": 63
       },
       {
         "name": "Astro",
         "color": "#ff5a03",
-        "loc": 360,
+        "loc": 118,
         "percentage": 27.7
       },
       {
         "name": "JavaScript",
         "color": "#f1e05a",
-        "loc": 85,
+        "loc": 28,
         "percentage": 6.5
       },
       {
         "name": "CSS",
         "color": "#663399",
-        "loc": 32,
+        "loc": 10,
         "percentage": 2.4
       },
       {
         "name": "Shell",
         "color": "#89e051",
-        "loc": 5,
+        "loc": 2,
         "percentage": 0.4
       }
     ]
@@ -5309,7 +5317,7 @@
     },
     {
       "year": 2026,
-      "total": 3114,
+      "total": 3122,
       "weeks": [
         2,
         26,
@@ -5718,7 +5726,8 @@
         3063,
         3082,
         3106,
-        3114
+        3119,
+        3122
       ]
     }
   ]
