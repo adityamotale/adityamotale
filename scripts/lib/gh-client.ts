@@ -5,7 +5,7 @@ import type { GraphQLOptions } from "./types.ts";
 const execFileAsync = promisify(execFile);
 
 export function isTransientGraphQLError(message: string): boolean {
-  return /HTTP (403|429|499|500|502|503|504)|Something went wrong while executing your query|rate limit|secondary rate limit|was submitted too quickly|abuse detection|ETIMEDOUT|ECONNRESET|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|socket hang up|timed out|timeout|fetch failed|Service Unavailable|Gateway Timeout|Bad Gateway|Internal Server Error/i.test(
+  return /HTTP (403|429|499|500|502|503|504)|Something went wrong while executing your query|rate limit|secondary rate limit|was submitted too quickly|abuse detection|ETIMEDOUT|ECONNRESET|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|socket hang up|timed out|timeout|fetch failed|Service Unavailable|Gateway Timeout|Bad Gateway|Internal Server Error|unexpected end of JSON input/i.test(
     message,
   );
 }

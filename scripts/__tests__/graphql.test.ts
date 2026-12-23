@@ -35,6 +35,7 @@ describe("isTransientGraphQLError", () => {
       true,
     );
     assert.equal(isTransientGraphQLError("socket hang up"), true);
+    assert.equal(isTransientGraphQLError("unexpected end of JSON input"), true);
   });
 
   it("identifies non-transient errors correctly", () => {
