@@ -15,12 +15,12 @@
     <text x="0" y="16" fill="#d7827e" font-size="11" font-weight="700">&gt;</text>
     <text x="14" y="16" class="text" font-size="11" font-weight="700" letter-spacing="0.08em">LANGUAGES</text>
     <text x="0" y="40" class="muted" font-size="11">1.75M loc · 29 languages tracked</text>
-    <rect x="0" y="54" width="451" height="6" fill="#d7827e" fill-opacity="1" clip-path="url(#bar-clip)" />
-    <rect x="453" y="54" width="90" height="6" fill="#d7827e" fill-opacity="0.8" clip-path="url(#bar-clip)" />
-    <rect x="545" y="54" width="23" height="6" fill="#d7827e" fill-opacity="0.65" clip-path="url(#bar-clip)" />
-    <rect x="570" y="54" width="21" height="6" fill="#d7827e" fill-opacity="0.5" clip-path="url(#bar-clip)" />
-    <rect x="593" y="54" width="20" height="6" fill="#d7827e" fill-opacity="0.38" clip-path="url(#bar-clip)" />
-    <rect x="615" y="54" width="65" height="6" fill="#d7827e" fill-opacity="0.25" clip-path="url(#bar-clip)" />
-    <text x="0" y="80" font-size="10"><tspan class="subtle">Rust</tspan> <tspan class="muted">66.6%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">TypeScript</tspan> <tspan class="muted">13.5%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Assembly</tspan> <tspan class="muted">3.7%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Svelte</tspan> <tspan class="muted">3.4%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Python</tspan> <tspan class="muted">3.2%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Other</tspan> <tspan class="muted">9.6%</tspan></text>
+    <rect x="0" y="54" width="450" height="6" fill="#d7827e" fill-opacity="1" clip-path="url(#bar-clip)" />
+    <rect x="452" y="54" width="90" height="6" fill="#d7827e" fill-opacity="0.8" clip-path="url(#bar-clip)" />
+    <rect x="544" y="54" width="22" height="6" fill="#d7827e" fill-opacity="0.65" clip-path="url(#bar-clip)" />
+    <rect x="568" y="54" width="21" height="6" fill="#d7827e" fill-opacity="0.5" clip-path="url(#bar-clip)" />
+    <rect x="591" y="54" width="20" height="6" fill="#d7827e" fill-opacity="0.38" clip-path="url(#bar-clip)" />
+    <rect x="613" y="54" width="67" height="6" fill="#d7827e" fill-opacity="0.25" clip-path="url(#bar-clip)" />
+    <text x="0" y="80" font-size="10"><tspan class="subtle">Rust</tspan> <tspan class="muted">66.5%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">TypeScript</tspan> <tspan class="muted">13.5%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Assembly</tspan> <tspan class="muted">3.6%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Svelte</tspan> <tspan class="muted">3.4%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Python</tspan> <tspan class="muted">3.2%</tspan><tspan class="muted"> · </tspan><tspan class="subtle">Other</tspan> <tspan class="muted">9.8%</tspan></text>
   </g>
 </svg>
