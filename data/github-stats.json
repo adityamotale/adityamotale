@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-27T09:10:18.791Z",
+  "generated_at": "2026-12-28T10:06:22.721Z",
   "period": {
     "from": "2021-01-20T10:50:26.000Z",
-    "to": "2026-12-27T09:10:03.811Z"
+    "to": "2026-12-28T10:06:08.032Z"
   },
   "user": {
     "login": "adityamotale",
@@ -11,14 +11,14 @@
   "categories": {
     "personal": {
       "repositories_count": 30,
-      "commits": 1750,
+      "commits": 1753,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
       "additions": 1448571,
       "deletions": 770784,
       "net_lines": 677787,
-      "total_contributions": 1750
+      "total_contributions": 1753
     },
     "organization": {
       "repositories_count": 21,
@@ -44,13 +44,13 @@
     }
   },
   "contributions": {
-    "total": 3861,
-    "commits": 3532,
+    "total": 3864,
+    "commits": 3535,
     "pull_requests": 234,
     "reviews": 1,
     "issues": 94,
-    "public": 3532,
-    "private": 2784
+    "public": 3535,
+    "private": 2805
   },
   "lines_of_code": {
     "total_additions": 1783198,
@@ -78,8 +78,8 @@
     "longest_streak_days": 112,
     "current_streak_days": 27,
     "active_days_count": 1067,
-    "total_days_in_period": 2168,
-    "activity_rate_percentage": 49.22,
+    "total_days_in_period": 2169,
+    "activity_rate_percentage": 49.19,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -855,14 +855,14 @@
       "is_archived": false,
       "description": null,
       "has_banner": false,
-      "commits": 65,
+      "commits": 68,
       "pull_requests": 0,
       "issues": 0,
       "reviews": 0,
       "additions": 38645,
       "deletions": 9363,
       "net_lines": 29282,
-      "total_contributions": 65,
+      "total_contributions": 68,
       "languages": [
         {
           "name": "JavaScript",
@@ -3072,9 +3072,9 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-27T09:10:03.811Z"
+        "to": "2026-12-28T10:06:08.032Z"
       },
-      "commits": 494,
+      "commits": 497,
       "lines_of_code": {
         "total_additions": 255316,
         "total_deletions": 127181,
@@ -3097,8 +3097,8 @@
         "longest_streak_days": 27,
         "current_streak_days": 27,
         "active_days_count": 27,
-        "total_days_in_period": 27,
-        "activity_rate_percentage": 100,
+        "total_days_in_period": 28,
+        "activity_rate_percentage": 96.43,
         "busiest_day": {
           "date": "2026-12-07",
           "count": 105
@@ -3140,8 +3140,8 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-20T00:00:00Z",
-      "to": "2026-12-27T09:10:03.811Z"
+      "from": "2026-12-21T00:00:00Z",
+      "to": "2026-12-28T10:06:08.032Z"
     },
     "commits": 43,
     "lines_of_code": {
@@ -3163,11 +3163,11 @@
       "org": 1
     },
     "streaks_and_consistency": {
-      "longest_streak_days": 8,
-      "current_streak_days": 8,
-      "active_days_count": 8,
+      "longest_streak_days": 7,
+      "current_streak_days": 7,
+      "active_days_count": 7,
       "total_days_in_period": 8,
-      "activity_rate_percentage": 100,
+      "activity_rate_percentage": 87.5,
       "busiest_day": {
         "date": "2026-12-24",
         "count": 32
@@ -5359,7 +5359,7 @@
     },
     {
       "year": 2026,
-      "total": 3245,
+      "total": 3251,
       "weeks": [
         2,
         26,
@@ -5775,7 +5775,8 @@
         3182,
         3199,
         3227,
-        3245
+        3251,
+        3251
       ]
     }
   ]
