@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T10:06:22.721Z",
+  "generated_at": "2026-12-29T09:51:10.980Z",
   "period": {
     "from": "2021-01-20T10:50:26.000Z",
-    "to": "2026-12-28T10:06:08.032Z"
+    "to": "2026-12-29T09:50:43.662Z"
   },
   "user": {
     "login": "adityamotale",
@@ -50,7 +50,7 @@
     "reviews": 1,
     "issues": 94,
     "public": 3535,
-    "private": 2805
+    "private": 2842
   },
   "lines_of_code": {
     "total_additions": 1783198,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 27,
-    "active_days_count": 1067,
-    "total_days_in_period": 2169,
-    "activity_rate_percentage": 49.19,
+    "current_streak_days": 29,
+    "active_days_count": 1069,
+    "total_days_in_period": 2170,
+    "activity_rate_percentage": 49.26,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -3072,7 +3072,7 @@
       "month": 12,
       "period": {
         "from": "2026-12-01T00:00:00Z",
-        "to": "2026-12-28T10:06:08.032Z"
+        "to": "2026-12-29T09:50:43.662Z"
       },
       "commits": 497,
       "lines_of_code": {
@@ -3094,11 +3094,11 @@
         "org": 3
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 27,
-        "current_streak_days": 27,
-        "active_days_count": 27,
-        "total_days_in_period": 28,
-        "activity_rate_percentage": 96.43,
+        "longest_streak_days": 29,
+        "current_streak_days": 29,
+        "active_days_count": 29,
+        "total_days_in_period": 29,
+        "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2026-12-07",
           "count": 105
@@ -3140,8 +3140,8 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-21T00:00:00Z",
-      "to": "2026-12-28T10:06:08.032Z"
+      "from": "2026-12-22T00:00:00Z",
+      "to": "2026-12-29T09:50:43.662Z"
     },
     "commits": 43,
     "lines_of_code": {
@@ -3163,11 +3163,11 @@
       "org": 1
     },
     "streaks_and_consistency": {
-      "longest_streak_days": 7,
-      "current_streak_days": 7,
-      "active_days_count": 7,
+      "longest_streak_days": 8,
+      "current_streak_days": 8,
+      "active_days_count": 8,
       "total_days_in_period": 8,
-      "activity_rate_percentage": 87.5,
+      "activity_rate_percentage": 100,
       "busiest_day": {
         "date": "2026-12-24",
         "count": 32
@@ -5359,7 +5359,7 @@
     },
     {
       "year": 2026,
-      "total": 3251,
+      "total": 3290,
       "weeks": [
         2,
         26,
@@ -5775,8 +5775,9 @@
         3182,
         3199,
         3227,
-        3251,
-        3251
+        3253,
+        3266,
+        3290
       ]
     }
   ]
