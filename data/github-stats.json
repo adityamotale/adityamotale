@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T09:59:57.295Z",
+  "generated_at": "2027-01-02T09:27:29.218Z",
   "period": {
     "from": "2021-01-20T10:50:26.000Z",
-    "to": "2027-01-01T09:59:37.039Z"
+    "to": "2027-01-02T09:27:17.028Z"
   },
   "user": {
     "login": "adityamotale",
@@ -50,7 +50,7 @@
     "reviews": 1,
     "issues": 94,
     "public": 3535,
-    "private": 2950
+    "private": 2993
   },
   "lines_of_code": {
     "total_additions": 1783198,
@@ -76,10 +76,10 @@
   },
   "streaks_and_consistency": {
     "longest_streak_days": 112,
-    "current_streak_days": 1,
-    "active_days_count": 1071,
-    "total_days_in_period": 2173,
-    "activity_rate_percentage": 49.29,
+    "current_streak_days": 2,
+    "active_days_count": 1072,
+    "total_days_in_period": 2174,
+    "activity_rate_percentage": 49.31,
     "busiest_day": {
       "date": "2026-12-07",
       "count": 105
@@ -3080,7 +3080,7 @@
       "month": 1,
       "period": {
         "from": "2027-01-01T00:00:00Z",
-        "to": "2027-01-01T09:59:37.039Z"
+        "to": "2027-01-02T09:27:17.028Z"
       },
       "commits": 0,
       "lines_of_code": {
@@ -3102,14 +3102,14 @@
         "org": 0
       },
       "streaks_and_consistency": {
-        "longest_streak_days": 1,
-        "current_streak_days": 1,
-        "active_days_count": 1,
-        "total_days_in_period": 1,
+        "longest_streak_days": 2,
+        "current_streak_days": 2,
+        "active_days_count": 2,
+        "total_days_in_period": 2,
         "activity_rate_percentage": 100,
         "busiest_day": {
           "date": "2027-01-01",
-          "count": 20
+          "count": 29
         }
       },
       "languages": []
@@ -3117,14 +3117,14 @@
   ],
   "weekly_summary": {
     "period": {
-      "from": "2026-12-25T00:00:00Z",
-      "to": "2027-01-01T09:59:37.039Z"
+      "from": "2026-12-26T00:00:00Z",
+      "to": "2027-01-02T09:27:17.028Z"
     },
-    "commits": 13,
+    "commits": 7,
     "lines_of_code": {
-      "total_additions": 20610,
-      "total_deletions": 7392,
-      "net_lines": 13218
+      "total_additions": 13227,
+      "total_deletions": 4726,
+      "net_lines": 8501
     },
     "pull_requests": {
       "total": 0,
@@ -3140,8 +3140,8 @@
       "org": 0
     },
     "streaks_and_consistency": {
-      "longest_streak_days": 6,
-      "current_streak_days": 1,
+      "longest_streak_days": 5,
+      "current_streak_days": 2,
       "active_days_count": 7,
       "total_days_in_period": 8,
       "activity_rate_percentage": 87.5,
@@ -3154,7 +3154,7 @@
       {
         "name": "Rust",
         "color": "#dea584",
-        "loc": 20610,
+        "loc": 13227,
         "percentage": 100
       }
     ]
@@ -5720,12 +5720,13 @@
     },
     {
       "year": 2027,
-      "total": 20,
+      "total": 43,
       "weeks": [
-        20
+        29
       ],
       "days": [
-        20
+        29,
+        43
       ]
     }
   ]
